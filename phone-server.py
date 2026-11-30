@@ -6,7 +6,9 @@
 #   - 메일함: 서버는 아웃룩을 직접 읽지 않는다. 로그인한 사람의 요청을 그 사람 대기열에 넣어 두면,
 #     그 사람 회사 PC 의 도우미(mail-server.ps1 -Agent)가 "내 일 있나?" 하고 먼저 물어 와서 가져가고, 자기 PC 의 아웃룩으로 처리해 결과를 올린다.
 #     → 팀원 PC 로 밖에서 들어가는 연결은 하나도 없다. 내 일은 내 PC 도우미만 가져간다 (도우미 열쇠 ↔ 사람).
-#   - 메일 쓰기 · 보내기는 이 길로는 하지 않는다 (읽기만).
+#   - 메일 쓰기 · 보내기는 이 길로는 하지 않는다 (읽기만). 하나만 예외: INBOUND 송부 (phone-server.json 에 "inboundSend": true 일 때, 로그인한 사람만).
+#     폰은 '이 메일의 이 플랜 파일을 INBOUND 로 보내 줘' 와 정해진 선택지(머리말 · 수신 묶음 · 선박/항차/포트)만 넘긴다.
+#     받는 사람 · 본문 · 첨부는 전부 그 사람 회사 PC 의 도우미가 자기 설정(mail-rules.json)으로 만든다 → 폰 쪽에서 주소나 글을 넣을 길이 없다. 공유 링크로는 안 됨.
 # 127.0.0.1 에서만 듣는다. 켜고 끄기: phone-setup.ps1 (끄기는 -Off). 죽으면 phone-watch.py 가 2분 안에 다시 켠다.
 #
 # 사람 관리 (서버 PC 에서):
@@ -99,7 +101,7 @@ def init_config():
 class Config:
     def __init__(self):
         self.mt = None
-        self.d = {"port": 47800, "sessionDays": 180, "users": {}, "links": {}}
+        self.d = {"port": 47800, "sessionDays": 180, "users": {}, "links": {}, "inbound": False}
         self.lock = threading.Lock()
 
     def _load(self):
@@ -122,7 +124,8 @@ class Config:
                 tok, uid = str(k.get("token") or ""), str(k.get("user") or "").strip().lower()
                 if LINK_TOKEN.fullmatch(tok) and uid in users:
                     links[tok] = uid
-            self.d = {"port": int(j.get("port") or 47800), "sessionDays": int(j.get("sessionDays") or 180), "users": users, "links": links}
+            self.d = {"port": int(j.get("port") or 47800), "sessionDays": int(j.get("sessionDays") or 180), "users": users, "links": links,
+                      "inbound": j.get("inboundSend") is True}
         except Exception as e:                    # 잘못 고친 파일: 직전 값을 그대로 씀
             log("config: " + str(e))
 
@@ -313,7 +316,7 @@ class Hub:
     def online(self, uid):
         return self.busy[uid] > 0 or time.time() - (AGENTS.info(uid).get("seen") or 0) < 75
 
-    def submit(self, uid, name, q, timeout=300):
+    def submit(self, uid, name, q, timeout=300, verb="GET"):
         """(상태 코드, 형식, 내용). 같은 사람이 같은 것을 또 물으면(다시 시도) 먼저 맡긴 일의 결과를 같이 받음."""
         key = (uid, name, tuple(sorted(q.items())))
         with self.cv:
@@ -321,7 +324,7 @@ class Hub:
                 raise Offline()
             job = next((j for j in self.jobs.values() if j["key"] == key and j["res"] is None), None)
             if not job:
-                job = {"id": secrets.token_urlsafe(12), "key": key, "user": uid, "name": name, "q": q, "res": None, "taken": False, "t": time.time()}
+                job = {"id": secrets.token_urlsafe(12), "key": key, "user": uid, "name": name, "q": q, "verb": verb, "res": None, "taken": False, "t": time.time()}
                 self.jobs[job["id"]] = job
                 self.queue[uid].append(job)
                 self.cv.notify_all()
@@ -376,7 +379,8 @@ class Hub:
 
 
 HUB = Hub()
-GET_API = {"ping", "list", "rotation", "cbf", "bk", "cll", "closemail", "mailhint", "file"}     # 읽기만. 도우미 쪽에서도 이것만 받음
+GET_API = {"ping", "list", "rotation", "cbf", "bk", "cll", "closemail", "mailhint", "file", "inbprep"}     # 읽기만. 도우미 쪽에서도 이것만 받음 (inbprep = INBOUND 미리보기)
+INB_KEYS = {"id": 600, "i": 3, "vsl": 5, "voy": 5, "pol": 3, "tag": 1, "g": 120, "again": 1}       # INBOUND 송부 때 폰이 넘길 수 있는 것 전부 (이름: 최대 글자 수)
 
 # ---------- 내어 주는 파일 (여기 적힌 것만. 토큰 · 규칙 · 스크립트는 절대 나가지 않음) ----------
 PUBLIC = {       # 로그인 전에도 필요한 것: 앱 설치 정보 · 아이콘 · 서비스 워커
@@ -558,6 +562,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.out(200, json.dumps({"user": uid, "name": CFG.user(uid)["name"], "pc": "" if link else a.get("pc") or "", "online": HUB.online(uid), "link": link}), JSON_T)
         if name not in GET_API:
             return self.out(404, "not found")
+        if name == "inbprep" and (link or not CFG.get("inbound")):
+            return self.out(403, "이 길로는 INBOUND 송부를 쓸 수 없어요.")
         q = {k: v for k, v in urllib.parse.parse_qsl(query, keep_blank_values=True) if k != "t"}
         try:
             code, ctype, data = HUB.submit(uid, name, q)
@@ -623,7 +629,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/", "/index.html"):
             if not uid:
                 return self.login_page()
-            flag = "window.__PCSRV__=%s;" % json.dumps({"send": False, "user": uid})
+            flag = "window.__PCSRV__=%s;" % json.dumps({"send": False, "inb": bool(CFG.get("inbound")), "user": uid})
             return self.static("index.html", "private, no-cache", flag.encode("ascii"))
         if path in PRIVATE or path.startswith("/api/"):
             if not uid:
@@ -663,7 +669,7 @@ class Handler(BaseHTTPRequestHandler):
                 job = HUB.poll(uid)
                 if not job:
                     return self.out(204)
-                return self.out(200, json.dumps({"id": job["id"], "verb": "GET", "name": job["name"], "q": job["q"]}), JSON_T)
+                return self.out(200, json.dumps({"id": job["id"], "verb": job.get("verb") or "GET", "name": job["name"], "q": job["q"]}), JSON_T)
             if u.path == "/agent/result":
                 q = dict(urllib.parse.parse_qsl(u.query))
                 try:
@@ -674,10 +680,32 @@ class Handler(BaseHTTPRequestHandler):
                 return self.out(200 if ok else 410, "ok" if ok else "gone")
             return self.out(404, "not found")
         if u.path.startswith("/api/") or LINK_PATH.match(u.path):
-            if u.path.startswith("/api/") and not self.user():
+            uid = self.user() if u.path.startswith("/api/") else None
+            if u.path.startswith("/api/") and not uid:
                 return self.out(401, "login")
+            if u.path == "/api/inbsend" and uid and CFG.get("inbound"):
+                return self.inbound_send(uid, body)
             return self.out(403, "폰에서는 메일 쓰기 · 보내기를 하지 않아요. 회사 PC 의 뷰어에서 해 주세요.")
         self.out(404, "not found")
+
+    def inbound_send(self, uid, body):
+        """INBOUND 송부: 정해진 항목만 추려서 그 사람 회사 PC 도우미에게 맡김 (보내는 것은 그 PC 의 아웃룩)."""
+        try:
+            j = json.loads(body.decode("utf-8"))
+            q = {k: str(j[k]) for k in INB_KEYS if k in j and j[k] is not None}
+        except Exception:
+            return self.out(400, "bad request")
+        if not q.get("id") or any(len(v) > INB_KEYS[k] for k, v in q.items()):
+            return self.out(400, "bad request")
+        log("inbound send   %s  %s" % (uid, self.ip()))
+        a = AGENTS.info(uid)
+        try:
+            code, ctype, data = HUB.submit(uid, "inbsend", q, verb="POST")
+        except Offline:
+            return self.out(409, "내 회사 PC(%s)가 응답하지 않아요. PC 가 켜져 있고 윈도우에 로그인돼 있는지 확인해 주세요." % (a.get("pc") or ""))
+        except TimeoutError:
+            return self.out(504, "회사 PC 가 답하는 데 너무 오래 걸려요. 보냈는지는 메일함(부산 운항팀)에서 확인해 주세요.")
+        self.out(code, data, ctype)
 
     def login(self, body):
         ip = self.ip()

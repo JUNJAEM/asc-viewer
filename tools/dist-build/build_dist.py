@@ -6,7 +6,7 @@ CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 DIST = os.path.join(V, "dist"); PK = os.path.join(DIST, "asc-viewer")
 if os.path.exists(DIST): shutil.rmtree(DIST)
 os.makedirs(PK)
-for f in ["viewer.src.html", "ships.js", "open-asc.ps1", "install.bat", "uninstall.bat", "mail-config.js", "splash.jpg", "mail-server.ps1", "mail-rules.json", "mail-out.ps1"]:   # 폰은 공유 링크로 보므로 팀 묶음에 폰용 파일은 넣지 않음 (각자 PC 메일을 보게 하려면 phone-agent-setup.* 를 따로 줌)
+for f in ["viewer.src.html", "ships.js", "open-asc.ps1", "install.bat", "uninstall.bat", "mail-config.js", "splash.jpg", "mail-server.ps1", "mail-rules.json", "mail-out.ps1", "mail-in.ps1"]:   # 폰은 공유 링크로 보므로 팀 묶음에 폰용 파일은 넣지 않음 (각자 PC 메일을 보게 하려면 phone-agent-setup.* 를 따로 줌)
     if not os.path.exists(os.path.join(V, f)): continue   # mail-config.js 는 이 PC 에만 있음(깃허브 제외)
     shutil.copy2(os.path.join(V, f), os.path.join(PK, f))
 
@@ -110,6 +110,7 @@ kbd{border:1px solid #777;border-radius:3px;padding:0 4px;background:#f2f2f2;fon
 <tr><th>포트 색이 헷갈려요 / 바꾼 색을 되돌리고 싶어요</th><td>Summary의 <b>색정렬</b> 버튼을 누르세요. 양하항 개수에 맞춰 가장 잘 구분되는 색으로 다시 칠해요. 직접 바꾼 색은 내 PC 브라우저에만 저장돼요.</td></tr>
 <tr><th>화면이 작아요 / 커요</th><td>General Plan 제목줄의 <b>− % +</b> 또는 <kbd>Alt</kbd> + 휠. 창 오른쪽 · 아래 가장자리를 끌면 창 크기도 바뀌어요(더블클릭 = 원래대로).</td></tr>
 <tr><th>컨테이너를 찾고 싶어요</th><td><kbd>Alt</kbd> + <kbd>F</kbd>(또는 <b>컨테이너 찾기</b> 버튼)를 누르면 찾기 창이 떠요. 번호 일부만 넣어도 돼요. 여러 개는 띄어쓰기나 쉼표로 나눠 넣거나 엑셀에서 복사해 붙이면 한 번에 찾아요. <kbd>Enter</kbd>를 누르면 찾은 것만 담은 목록(Editor · Pivot)이 뜨고, 더 누르면 찾은 베이가 차례로 열려요. 그 목록 창의 버튼으로 찾은 컨테이너의 긴급양하 · COD 메일도 바로 만들 수 있어요.</td></tr>
+<tr><th>인바운드 플랜을 보내고 싶어요</th><td><b>메일함</b>에서 전포트가 보낸 플랜 메일의 <b>INBOUND 송부</b>를 누르세요. 양하 갯수(북항 · 신항) · 35톤 이상 · T/C 중량과 엑셀이 자동으로 만들어져요. 제목 · 숫자 · 받는 사람을 확인하고 <b>보내기</b>를 누르면 끝이에요.</td></tr>
 </table>
 </div><div>
 <h3 style="margin-top:0">선박 모양이 들어 있는 배 (SKR · HAS 운용 %(n)d척)</h3>

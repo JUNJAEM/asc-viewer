@@ -6,7 +6,8 @@
 #
 # -Agent : phone helper mode (set up by phone-agent-setup.ps1). No listener at all - nothing can connect to this PC.
 #   This PC asks the team server first ("any job for my PC?"), does the job with Outlook on this PC and uploads the answer; the phone of the same person shows it.
-#   Only this person's jobs come here (the server ties this PC's key to the login it was registered with), and only read jobs are accepted.
+#   Only this person's jobs come here (the server ties this PC's key to the login it was registered with), and only read jobs are accepted
+#   (the one exception is "send this mail's plan on as the INBOUND mail" - see Route; nothing of that mail can be chosen from outside but the plan file).
 #   Outlook is used through its COM object model only, on a narrow scope: received mail of the last days (at most 14) in the inbox tree
 #   and in the top-level folders that mail-rules.json names (mail filed there by Outlook rules). Sent / deleted / other stores are never opened.
 param([int]$Days = 7, [switch]$Agent)
@@ -81,6 +82,8 @@ $cache = @{}; $lastScan = [DateTime]::MinValue; $scanDays = 0
 function Outlook { try { return [Runtime.InteropServices.Marshal]::GetActiveObject('Outlook.Application') } catch { return (New-Object -ComObject Outlook.Application) } }
 # OUTBOUND mail writing (looks up the schedule, copies the style of an earlier mail, opens a new-mail window; never sends)
 $outOk = $false; try { . (Join-Path $dir 'mail-out.ps1'); $outOk = $true } catch { Log ('mail-out: ' + $_.Exception.Message) }
+# INBOUND mail (the plan of a mailbox mail goes on to the terminal and the others, with the counts worked out here). Needs mail-out.ps1 for the port schedule.
+$inOk = $false; if ($outOk) { try { . (Join-Path $dir 'mail-in.ps1'); $inOk = $true } catch { Log ('mail-in: ' + $_.Exception.Message) } }
 function OutPrep($q) {
     $pp = @($q.ports | Where-Object { $_ } | ForEach-Object { [string]$_ } | Select-Object -Unique)
     $r = Out-Rotation ([string]$q.vsl) ([string]$q.voy) $pp
@@ -213,8 +216,15 @@ $utf8 = New-Object Text.UTF8Encoding($false)
 function Answer($code, $type, $bytes) { return @{ code = $code; type = $type; bytes = [byte[]]$bytes } }
 function Route($verb, $path, $q, [byte[]]$body) {
     $J = 'application/json; charset=utf-8'
-    # phone helper: read jobs only, whatever the server asks for
-    if ($Agent -and ($verb -ne 'GET' -or @('/ping', '/list', '/file', '/mailhint', '/rotation', '/cbf', '/bk', '/cll', '/closemail') -notcontains $path)) { return (Answer '403 Forbidden' 'text/plain' @()) }
+    # phone helper: read jobs only, whatever the server asks for - with one exception: sending an INBOUND mail.
+    # That job only names a mail of the scanned list and a few fixed choices; the recipients, the text and the files are all made on this PC (mail-in.ps1).
+    if ($Agent -and -not (($verb -eq 'GET' -and @('/ping', '/list', '/file', '/mailhint', '/rotation', '/cbf', '/bk', '/cll', '/closemail', '/inbprep') -contains $path) -or ($verb -eq 'POST' -and $path -eq '/inbsend'))) { return (Answer '403 Forbidden' 'text/plain' @()) }
+    if ($path -eq '/inbprep' -and $inOk) { return (Answer '200 OK' $J ($utf8.GetBytes((In-PrepJson $q)))) }
+    if ($verb -eq 'POST' -and $path -eq '/inbsend' -and $inOk) {
+        $h = @{}; foreach ($k in $q.Keys) { $h[$k] = $q[$k] }      # phone helper: the choices come with the job. PC viewer: as JSON in the request body
+        if ($body -and $body.Length) { $j = [Text.Encoding]::UTF8.GetString($body) | ConvertFrom-Json; foreach ($p in $j.PSObject.Properties) { $h[$p.Name] = [string]$p.Value } }
+        return (Answer '200 OK' $J ($utf8.GetBytes((In-SendJson $h))))
+    }
     if ($path -eq '/ping') { return (Answer '200 OK' 'text/plain' ($utf8.GetBytes('ok'))) }
     if ($path -eq '/list') { $d = 7; $max = 30; if ($Agent) { $max = 14 }; if ($q['days'] -match '^\d+$') { $d = [Math]::Min($max, [Math]::Max(1, [int]$q['days'])) }; return (Answer '200 OK' $J ($utf8.GetBytes((ListJson $d)))) }
     if ($path -eq '/rotation' -and $outOk) { return (Answer '200 OK' $J ($utf8.GetBytes((RotJson $q)))) }

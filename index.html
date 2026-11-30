@@ -705,6 +705,22 @@ header.win .body{background:#fff}
 @media (hover:none){.tpl button{border-radius:2px;border-color:#c6c6c6}.tpl button[aria-pressed="true"],.tpl button.on{background:var(--acc);border-color:var(--acc)}.tpc .go{background:#107c10;border-color:#107c10}}
 /* ===== 설정: 화면 모드 — 어둡게 (설정 ▸ 화면 모드). 밝게는 위의 기본값 그대로 ===== */
 #outV{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.32);padding:16px}#outV[hidden]{display:none}
+#inbV{position:fixed;inset:0;z-index:61;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.32);padding:16px}#inbV[hidden]{display:none}
+.iwin{width:min(700px,100%)}
+.inb3{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.owr .inb3 input{width:92px;flex:0 0 92px;text-transform:uppercase;font-weight:700;text-align:center}.owr .inb3 input.bad{border-color:#c50f1f;background:#fff5f5}.inb3 small{flex:1 1 100%}
+.inbT{display:flex;gap:4px;flex-wrap:wrap}.inbT button{font:inherit;font-size:12.5px;font-weight:700;min-height:32px;padding:4px 11px;border:1px solid #707f96;border-radius:3px;background:var(--win);color:var(--fg);cursor:pointer}
+.inbT button[aria-pressed="true"]{background:var(--acc,#0078d4);border-color:var(--acc,#0078d4);color:#fff}
+.inbS{margin-top:7px;font-weight:700;word-break:break-word}
+.inbN{display:flex;gap:8px;flex-wrap:wrap}.inbN div{flex:1 1 92px;border:1px solid var(--line,#cfd8e3);border-radius:4px;padding:6px 8px;text-align:center}.inbN b{display:block;font-size:21px;line-height:1.25;font-variant-numeric:tabular-nums}.inbN span{font-size:12px;color:var(--fg2)}
+.inbN div.warn{border-color:#c50f1f}.inbN div.warn b{color:#c50f1f}
+.inbH{border-collapse:collapse;margin-top:8px;font-size:12.5px;width:auto}.inbH td,.inbH th{border:1px solid var(--line,#cfd8e3);padding:3px 9px;text-align:center;width:auto}
+.inbG{display:flex;gap:6px;flex-wrap:wrap}.inbG label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,#cfd8e3);border-radius:16px;padding:4px 11px 4px 8px;font-size:12.5px;cursor:pointer;min-height:32px}
+.inbG label.on{border-color:var(--acc,#0078d4);background:rgba(0,120,212,.09);font-weight:700}.inbG label{white-space:nowrap}.inbG label small{display:inline;margin:0;color:var(--fg2);font-weight:400}.owr .inbG input{width:16px;height:16px;flex:none;margin:0;padding:0}
+.iwin details{margin:2px 0 8px}.iwin details summary{cursor:pointer;font-size:12.5px;color:var(--fg2);padding:4px 0}.iwin .inbP{display:block;width:100%;height:320px;border:1px solid #8a94a6;border-radius:3px;background:#fff;margin-top:6px}
+.iwin .owf button.go{min-width:110px}
+.mli .fb.inb{border-style:dashed;font-weight:700}
+@media (max-width:700px){#inbV{padding:0;align-items:stretch}.iwin{border-radius:0;border:0;max-height:100%}.iwin .owr{grid-template-columns:62px 1fr}.iwin .owf button{min-height:42px;flex:1 1 auto}}
+[data-theme="dark"] .inb3 input.bad{background:#3a1f1f}
 #cbfV{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.32);padding:16px}#cbfV[hidden]{display:none}
 .llc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px 8px;border-bottom:1px solid var(--edge);font-size:11.5px;line-height:1.4}.llc[hidden]{display:none}.cbtip{cursor:pointer;border-bottom:1px dotted currentColor}
 #cbfP{padding:6px 9px;border-bottom:1px solid var(--edge);background:#fff6d6;color:#111;font-size:12.5px;font-weight:700;line-height:1.55;white-space:pre-line;cursor:pointer}#cbfP[hidden]{display:none}
@@ -838,7 +854,7 @@ header.win .body{background:#fff}
 [data-skin="new"] .hbar,[data-skin="new"] .mbar{background:#8592a6}
 [data-skin="new"] .mr,[data-skin="new"] .mt,[data-skin="new"] .rl,[data-skin="new"] .tl{color:var(--fg2)}
 /* 뜨는 창들 */
-[data-skin="new"] #bw,[data-skin="new"] #mailV,[data-skin="new"] #outV,[data-skin="new"] #cbfV,[data-skin="new"] #setV{background:rgba(16,24,40,.42)}
+[data-skin="new"] #bw,[data-skin="new"] #mailV,[data-skin="new"] #outV,[data-skin="new"] #inbV,[data-skin="new"] #cbfV,[data-skin="new"] #setV{background:rgba(16,24,40,.42)}
 [data-skin="new"] .bwin,[data-skin="new"] .hwin,[data-skin="new"] .mwin,[data-skin="new"] .owin{border-radius:14px;box-shadow:var(--nsh3);border-color:var(--line)}
 [data-skin="new"] .bwf,[data-skin="new"] .pvc,[data-skin="new"] .bpl,[data-skin="new"] .mlc,[data-skin="new"] #llForm,[data-skin="new"] .tpl{background:var(--np2);border-color:var(--line);color:var(--fg)}
 [data-skin="new"] #sheet{background:var(--win);border-color:var(--line)}[data-skin="new"] #sheet .edt{border-radius:0}
@@ -876,7 +892,7 @@ header.win .body{background:#fff}
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb">PLAN VIEWER <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">11-27 17:10 판</small></div>
+  <header class="win"><div class="tb">PLAN VIEWER <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">11-30 13:43 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -999,6 +1015,9 @@ header.win .body{background:#fff}
 <div id="outV" hidden><div class="win hwin owin" role="dialog" aria-label="OUTBOUND 메일 작성">
   <div class="tb">OUTBOUND 메일 작성<span class="sp"></span><button type="button" id="outX" aria-label="닫기">×</button></div>
   <div class="body" id="outB"></div></div></div>
+<div id="inbV" hidden><div class="win hwin owin iwin" role="dialog" aria-label="INBOUND 송부">
+  <div class="tb">INBOUND 송부<span class="sp"></span><button type="button" id="inbX" aria-label="닫기">×</button></div>
+  <div class="body" id="inbB"></div></div></div>
 <div id="cbfV" hidden><div class="win hwin owin" role="dialog" aria-label="CBF · 마감 점검">
   <div class="tb">CBF · 마감 점검<span class="sp"></span><button type="button" id="cbfX" aria-label="닫기">×</button></div>
   <div class="body" id="cbfB"></div></div></div>
@@ -3167,6 +3186,7 @@ function mlDraw(){
   R.slice(0,400).forEach(function(m){var d=mlDay(m.when);if(d!==day){day=d;o+='<div class="mld">'+d+'</div>'}
     o+='<div class="mli"><div class="mlfr">'+hl(m.from||"(보낸 사람 없음)")+'<small>'+hl(m.fd)+'</small></div><div class="mltm">'+esc(m.when.slice(11))+'</div><div class="mlsb">'+hl(m.sub||"(제목 없음)")+'</div>'+
       '<div class="mlfs">'+m.files.map(function(f){var edi=/\.edi$/i.test(f.n);return '<button type="button" class="fb'+(edi?' edi':'')+'" data-mid="'+esc(m.id)+'" data-mi="'+esc(String(f.i))+'" title="'+esc(f.n)+'">'+hl(f.n)+'</button>'}).join("")+
+      (inbOn()?'<button type="button" class="fb inb" data-inb="'+esc(m.id)+'" title="이 메일의 플랜을 INBOUND 메일로 보내요 — 양하 갯수 · 중량물 · T/C 중량과 엑셀을 만들어 붙이고, 받는 사람을 확인한 뒤 보내기">INBOUND 송부</button>':'')+
       '<span class="mltg">'+esc(m.c)+(mlShip(m)?" · "+mlShip(m):"")+'</span></div></div>'});
   B.innerHTML=o+(R.length>400?'<div class="msgbox">앞의 400건만 보여요. 기간을 줄이거나 검색으로 좁혀 주세요.</div>':'')+wider}
 function mlOpen(on){if(on==null)on=$("mailV").hidden;$("mailV").hidden=!on;if(on){if(!ML.items.length||ML.err)mlLoad();else mlDraw();setTimeout(function(){$("mlQ").focus()},50)}}
@@ -3580,6 +3600,108 @@ function outGo(send){
     if(e.target.id==="outT"){OUT.keepS=null;outPrep(e.target.value,"")}else if(e.target.id==="outS")OUT.keepS=e.target.value;else if(e.target.id==="outR"&&OUT.d&&OUT.d.mail){     // 로테이션 칸을 고치면 본문의 ROTATION 줄에 바로 반영 (본문에 고친 다른 내용은 그대로)
       var M=OUT.d.mail,dd=outDoc(),eff;outKeep();M.rot=e.target.value.trim();eff=M.rot||M.oldRot||"";
       if(dd&&dd.documentElement&&eff){outSetRot(dd,eff);if(!OUT.dirty)OUT.base=dd.documentElement.outerHTML}}})})();
+// ---------- INBOUND 송부 (메일함의 메일 하나 → 터미널 · 검수 · 고객지원팀으로 가는 BUSAN INBOUND PLAN 메일) ----------
+// 메일함에서 'INBOUND 송부'를 누르면 내 PC 의 메일 도우미(mail-in.ps1)가 그 메일의 플랜 파일을 읽어
+//   양하 갯수(북항 = POD PUS, 신항 = POD PNC) · 35톤 이상 · T/C 총중량 · 엑셀(피벗 + Container List) · 본문 · 받는 사람을 전부 만들어 미리 보여 주고,
+//   이 창에서 '보내기'를 누르면 그대로 아웃룩으로 보냄. 이 화면이 고를 수 있는 것은 파일 · 선박/항차/출항 포트 · 제목 머리말 · 추가 수신 묶음뿐
+//   (주소 · 본문 · 첨부를 화면에서 넣는 길이 없음 → 폰 서버를 거쳐도 같은 방식으로 안전하게 씀).
+var INB={m:null,i:"",d:null,busy:false,err:"",done:"",sent:false,ask:false,tag:0,g:null,edit:null};
+function inbOn(){if(window.__STATIC__||grOn()||!mlOn())return false;var P=window.__PCSRV__;return P?!!P.inb&&!P.link:true}
+function inbFiles(m){return (m&&m.files||[]).filter(function(f){return /\.(asc|edi)$/i.test(f.n)})}
+function inbPickFile(m){var F=inbFiles(m),a=F.filter(function(f){return /\.asc$/i.test(f.n)});return String((a[0]||F[0]||{}).i||"")}
+function inbSubject(){var d=INB.d;if(!d)return "";var t=(d.tags||[])[INB.tag]||"";return (t?t+" ":"")+d.vsl+" "+d.voy+" BUSAN INBOUND PLAN - "+d.pol+" DEP"}
+function inbRc(){   // 받는 사람 · 참조 = 늘 들어가는 목록 + 켜 둔 묶음
+  var d=INB.d,to=(d.baseTo||[]).slice(),cc=(d.baseCc||[]).slice();
+  (d.groups||[]).forEach(function(g){if(INB.g[g.k]){(g.to||[]).forEach(function(a){to.push(a)});(g.cc||[]).forEach(function(a){cc.push(a)})}});
+  function uq(L,no){var o=[],seen={};L.forEach(function(a){var k=String(a).toLowerCase();if(!seen[k]&&!(no&&no[k])){seen[k]=1;o.push(a)}});return o}
+  to=uq(to);var has={};to.forEach(function(a){has[String(a).toLowerCase()]=1});return {to:to,cc:uq(cc,has)}}
+function inbWhy(w){w=String(w||"");var m;
+  if((m=/^tmnl:(\S+)\s*(.*)$/.exec(w)))return "전산 스케줄 "+m[1]+(m[2]?" · "+m[2]:"");
+  if((m=/^tc:(\S+)\s+(\d+)$/.exec(w)))return m[1]+" 행 T/C "+m[2]+"개";
+  if((m=/^call:(\S+)$/.exec(w)))return m[1]+" 기항";
+  if(w==="default")return "기본 터미널";return ""}
+function inbNotes(d){var N=[];
+  (d.block||[]).forEach(function(c){N.push({bad:1,t:c==="novsl"?"선박 코드를 읽지 못했어요. 위 칸에 넣어 주세요.":c==="novoy"?"항차를 읽지 못했어요. 위 칸에 넣어 주세요 (예: 9016W).":c==="nopol"?"출항 포트를 읽지 못했어요. 위 칸에 세 글자로 넣어 주세요 (예: TYO).":c==="empty"?"이 파일에서 컨테이너를 읽지 못했어요.":c==="nobusan"?"부산(PUS · PNC) 양하가 0개예요. 인바운드 플랜이 맞는지 확인해 주세요.":c})});
+  (d.notes||[]).forEach(function(c){var m;
+    if(c==="polsched")N.push({t:"파일 이름에 출항 포트가 없어서, 전산 스케줄의 마지막 해외 포트 "+d.pol+" 로 넣었어요."});
+    else if((m=/^poldiff:(.+)$/.exec(c)))N.push({t:"전산 스케줄의 마지막 해외 포트는 "+m[1]+" 인데, 파일 이름에는 "+d.pol+" 로 적혀 있어요. 출항 포트를 확인해 주세요."});
+    else if(/^nosched:nokey/.test(c))N.push({t:"이 PC 에 전산 조회 키가 없어서 포트 스케줄을 보지 못했어요. 신항 터미널 · 사무소는 화물 기준으로만 골랐어요."});
+    else if(/^nosched:/.test(c))N.push({t:"전산 포트 스케줄에서 "+d.vsl+" "+d.voy+" 항차를 찾지 못했어요. 신항 터미널 · 사무소는 화물 기준으로만 골랐으니 ‘추가 수신’을 확인해 주세요."});
+    else if(c==="tmnlguess")N.push({t:"신항 양하가 있는데 전산에서 신항 터미널을 찾지 못해 기본 터미널로 넣었어요. ‘추가 수신’에서 터미널을 확인해 주세요."});
+    else if((m=/^tmnlunknown:(.+)$/.exec(c)))N.push({t:"전산의 신항 터미널이 "+m[1]+" 인데, 등록된 수신처가 없어요. 받는 사람을 확인해 주세요."});
+    else if((m=/^alias:(\S+)\s+(\d+)$/.exec(c)))N.push({t:"POD 가 "+m[1]+" 인 컨테이너 "+m[2]+"개는 부산 양하로 세지 않고 T/C 로 계산했어요 (북항 = PUS, 신항 = PNC 만 셈). 부산 양하 화물이면 숫자가 달라지니 확인해 주세요."})});
+  (d.dup||[]).forEach(function(x){N.push({t:"이 항차로 이미 나간 메일이 있어요: "+x.when.slice(5)+" · "+x.from+" · "+x.sub})});
+  return N}
+function inbDraw(){
+  var B=$("inbB"),d=INB.d,m=INB.m,h="";
+  if(INB.busy&&!d){B.innerHTML='<div class="msgbox">플랜을 읽고 전산 포트 스케줄을 보는 중이에요…<br>(10초쯤 걸릴 수 있어요)</div>';return}
+  if(!d){B.innerHTML='<div class="msgbox"><b>INBOUND 메일을 준비하지 못했어요.</b><br>'+esc(INB.err||"")+'<div class="owf"><button type="button" id="inbN2">닫기</button><button type="button" class="go" id="inbRe">다시 시도</button></div></div>';return}
+  var F=inbFiles(m),R=inbRc(),N=inbNotes(d),blk=(d.block||[]).length>0,sub=inbSubject(),E=INB.edit||{};
+  function chips(L){return L.map(function(a){return '<span>'+esc(a)+'</span>'}).join("")}
+  h+='<div class="owr"><b>원본 메일</b><div class="ro">'+esc(d.src.from)+' · '+esc(d.src.when.slice(5))+'<br>'+esc(d.src.sub)+'</div></div>';
+  h+='<div class="owr"><b>플랜 파일</b><div>'+(F.length>1?'<select id="inbF">'+F.map(function(f){return '<option value="'+esc(String(f.i))+'"'+(String(f.i)===INB.i?" selected":"")+'>'+esc(f.n)+'</option>'}).join("")+'</select>':'<div class="ro">'+esc((d.files||[])[0]||"")+'</div>')+'</div></div>';
+  h+='<div class="owr"><b>선박 · 항차</b><div class="inb3"><input id="inbVs" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="선박 코드" value="'+esc(E.vsl!=null?E.vsl:d.vsl)+'"><input id="inbVo" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="항차" value="'+esc(E.voy!=null?E.voy:d.voy)+'"><input id="inbPo" maxlength="3" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="출항 포트" value="'+esc(E.pol!=null?E.pol:d.pol)+'">'+
+    '<small>선박 코드 · 항차 · 출항 포트'+(d.name?" ("+esc(d.name)+")":"")+'. 틀렸으면 고쳐 주세요 — 고치면 다시 계산해요.</small></div></div>';
+  h+='<div class="owr"><b>제목</b><div><div class="inbT">'+(d.tags||[]).map(function(t,i){return '<button type="button" data-tg="'+i+'" aria-pressed="'+(i===INB.tag)+'">'+(t?esc(t):"머리말 없음")+'</button>'}).join("")+'</div><div class="inbS">'+esc(sub)+'</div></div></div>';
+  h+='<div class="owr"><b>본문 숫자</b><div><div class="inbN"><div><b>'+d.pus+'</b><span>북항 양하</span></div><div><b>'+d.pnc+'</b><span>신항 양하</span></div><div><b>'+Number(d.tc).toLocaleString("en-US")+'</b><span>T/C 총중량 (톤)</span></div><div'+(d.heavy.length?' class="warn"':'')+'><b>'+d.heavy.length+'</b><span>35톤 이상</span></div></div>'+
+    (d.heavy.length?'<table class="inbH"><tr><th>Cell</th><th>CntrNo</th><th>POL</th><th>POD</th><th>SzTp</th><th>Wgt</th></tr>'+d.heavy.map(function(x){return '<tr><td>'+esc(x.cell)+'</td><td>'+esc(x.no)+'</td><td>'+esc(x.pol)+'</td><td>'+esc(x.pod)+'</td><td>'+esc(x.type)+'</td><td>'+Number(x.wgt).toFixed(1)+'</td></tr>'}).join("")+'</table>':'')+
+    '<small>전체 '+d.total+'개 · POD별: '+(d.pods||[]).map(function(x){return esc(x.p||"?")+" "+x.n}).join(" · ")+'</small></div></div>';
+  h+='<div class="owr"><b>받는 사람</b><div class="ro">'+chips(R.to)+'</div></div><div class="owr"><b>참조</b><div class="ro">'+chips(R.cc)+'</div></div>';
+  h+='<div class="owr"><b>추가 수신</b><div><div class="inbG">'+(d.groups||[]).map(function(g){var on=!!INB.g[g.k],w=inbWhy(g.why);return '<label class="'+(on?"on":"")+'" title="'+esc((g.to||[]).concat(g.cc||[]).join(", "))+'"><input type="checkbox" data-gk="'+esc(g.k)+'"'+(on?" checked":"")+'>'+esc(g.name)+(g.auto&&w?' <small>'+esc(w)+'</small>':'')+'</label>'}).join("")+'</div><small>자동으로 켜진 것은 까닭이 옆에 적혀 있어요. 더 넣거나 빼려면 눌러 주세요.</small></div></div>';
+  h+='<div class="owr"><b>첨부</b><div class="ro">'+chips([(d.files||[])[0]||"", d.vsl+" "+d.voy+" "+d.pol+".xlsx"])+'</div></div>';
+  if(N.length)h+='<div class="own"><ul>'+N.map(function(n){return "<li>"+(n.bad?"<b>":"")+esc(n.t)+(n.bad?"</b>":"")+"</li>"}).join("")+'</ul></div>';
+  h+='<details id="inbDt"'+(INB.open?" open":"")+'><summary>본문 미리 보기</summary><iframe class="inbP" id="inbP" sandbox="" title="본문 미리 보기"></iframe></details>';
+  if(INB.ask&&!INB.sent)h+='<div class="owc"><b>같은 제목으로 이미 나간 메일이 있어요. 그래도 한 번 더 보낼까요?</b><div>제목 : '+esc(sub)+'</div><div class="owf"><span>수정본이면 제목 머리말을 (REVISED) 로 바꾸는 방법도 있어요.</span><button type="button" id="inbNo">취소</button><button type="button" class="danger" id="inbYes"'+(INB.busy?" disabled":"")+'>한 번 더 보내기</button></div></div>';
+  else h+='<div class="owf"><span>'+(INB.done?'<b>'+esc(INB.done)+'</b>':INB.busy?"처리하는 중이에요…":INB.err?'<b style="color:#c50f1f">'+esc(INB.err)+'</b>':blk?"위에 굵게 적힌 것을 먼저 해결해야 보낼 수 있어요.":"받는 사람 "+R.to.length+"명 · 참조 "+R.cc.length+"명에게, 위 제목과 숫자 그대로 보내요. 보낸 뒤에는 되돌릴 수 없어요.")+'</span><button type="button" id="inbN2">닫기</button>'+
+    (window.__PCSRV__?'':'<button type="button" id="inbShow"'+(INB.busy||INB.sent||blk?" disabled":"")+' title="보내지 않고 아웃룩에 새 메일 창으로 띄워요 (직접 고친 뒤 보낼 때)">아웃룩에서 열기</button>')+
+    '<button type="button" class="go" id="inbSend"'+(INB.busy||INB.sent||blk?" disabled":"")+'>보내기</button></div>';
+  B.innerHTML=h;var f=$("inbP");if(f)f.srcdoc=String(d.html||"")}
+function inbPrep(over){
+  var m=INB.m;if(!m||INB.busy)return;INB.busy=true;INB.err="";INB.done="";INB.ask=false;inbDraw();
+  var q="/inbprep?id="+encodeURIComponent(m.id)+"&i="+encodeURIComponent(INB.i);
+  if(over)["vsl","voy","pol"].forEach(function(k){if(over[k])q+="&"+k+"="+encodeURIComponent(over[k])});
+  mlGet(q).then(function(d){
+      if(!d||!d.ok){var w=d&&d.why||"";INB.d=null;throw new Error(w==="norules"?"이 PC 의 설정 파일(mail-rules.json)에 INBOUND 수신처가 없어요. 새 배포본으로 다시 설치해 주세요.":w==="nomail"?"그 메일을 회사 PC 에서 찾지 못했어요. 메일함을 새로고침한 뒤 다시 해 주세요.":w==="notplan"?"플랜 파일(.asc · .edi)이 아니에요.":/^bad/.test(w)?"선박 코드 · 항차 · 출항 포트의 모양이 맞지 않아요 (예: OSVY · 9016W · TYO).":"플랜을 읽지 못했어요 ("+w+")")}
+      INB.d=d;INB.tag=over&&INB.tagSet?INB.tag:(d.tag||0);INB.g={};(d.groups||[]).forEach(function(g){INB.g[g.k]=!!g.on});INB.edit=null})
+    .catch(function(e){var t=String(e&&e.message||e);INB.err=/^HTTP 40[34]/.test(t)?"회사 PC 의 뷰어가 예전 버전이라 INBOUND 송부를 못 해요. 회사 PC 에 새 배포본을 설치해 주세요.":t==="off"?"메일 도우미에 연결하지 못했어요. 아웃룩이 켜져 있는지 확인해 주세요.":t})
+    .then(function(){INB.busy=false;inbDraw()})}
+function inbOpen(id){var m=ML.items.filter(function(x){return x.id===id})[0];if(!m)return;
+  INB={m:m,i:inbPickFile(m),d:null,busy:false,err:"",done:"",sent:false,ask:false,tag:0,tagSet:false,g:{},edit:null,open:false};
+  $("inbV").hidden=false;inbPrep()}
+function inbClose(){$("inbV").hidden=true;INB.d=null;INB.m=null}
+function inbGo(mode,again){
+  var d=INB.d,m=INB.m;if(!d||!m||INB.busy||INB.sent)return;
+  var o={id:m.id,i:INB.i,vsl:d.vsl,voy:d.voy,pol:d.pol,tag:String(INB.tag),g:(d.groups||[]).filter(function(g){return INB.g[g.k]}).map(function(g){return g.k}).join(",")};
+  if(again)o.again="1";if(mode==="show")o.mode="show";
+  INB.busy=true;INB.err="";INB.done="";inbDraw();
+  mlPost("/inbsend",o).then(function(r){INB.ask=false;
+      if(mode==="show")INB.done="아웃룩에 새 메일 창을 띄웠어요. 작업 표시줄의 아웃룩을 확인해 주세요.";
+      else{INB.sent=true;INB.done="보냈어요 — 받는 사람 "+(r.to||0)+"명 · 참조 "+(r.cc||0)+"명. 메일함의 ‘부산 운항팀’에서 확인할 수 있어요."}})
+    .catch(function(e){var t=String(e&&e.message||e);
+      if(/already sent/.test(t)&&mode!=="show"){INB.ask=true;return}
+      INB.ask=false;INB.err=/needs review/.test(t)?"확인할 것이 남아 있어서 보내지 않았어요.":/recipient/.test(t)?"받는 사람 주소를 아웃룩이 확인하지 못해 보내지 않았어요.":/[가-힣]/.test(t)?t:"보내지 못했어요 ("+t.slice(0,160)+")"})
+    .then(function(){INB.busy=false;inbDraw()})}
+(function(){
+  if(window.__STATIC__)return;
+  $("inbX").onclick=inbClose;
+  $("inbV").addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Escape")inbClose();
+    else if(e.key==="Enter"&&/^inb(Vs|Vo|Po)$/.test(e.target.id)){e.preventDefault();e.target.blur()}});
+  $("inbB").addEventListener("toggle",function(e){if(e.target.id==="inbDt")INB.open=e.target.open},true);
+  $("inbB").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;
+    if(b.dataset.tg!=null){INB.tag=+b.dataset.tg;INB.tagSet=true;INB.ask=false;INB.err="";inbDraw();return}
+    if(b.id==="inbN2")inbClose();else if(b.id==="inbRe")inbPrep();else if(b.id==="inbSend")inbGo("send");else if(b.id==="inbShow")inbGo("show");
+    else if(b.id==="inbNo"){INB.ask=false;inbDraw()}else if(b.id==="inbYes")inbGo("send",true)});
+  $("inbB").addEventListener("change",function(e){var t=e.target,d=INB.d;
+    if(t.dataset&&t.dataset.gk&&d){INB.g[t.dataset.gk]=t.checked;INB.ask=false;inbDraw();return}
+    if(t.id==="inbF"){INB.i=t.value;INB.d=null;INB.tagSet=false;inbPrep();return}
+    if(/^inb(Vs|Vo|Po)$/.test(t.id)&&d){
+      var v={vsl:$("inbVs").value.trim().toUpperCase(),voy:$("inbVo").value.trim().toUpperCase(),pol:$("inbPo").value.trim().toUpperCase()};
+      var ok={vsl:/^[A-Z0-9]{3,5}$/.test(v.vsl),voy:/^\d{3,4}[NSEW]$/.test(v.voy),pol:/^[A-Z]{3}$/.test(v.pol)};
+      $("inbVs").className=ok.vsl?"":"bad";$("inbVo").className=ok.voy?"":"bad";$("inbPo").className=ok.pol?"":"bad";
+      INB.edit=v;if(!(ok.vsl&&ok.voy&&ok.pol))return;
+      if(v.vsl===d.vsl&&v.voy===d.voy&&v.pol===d.pol)return;
+      inbPrep(v)}});
+})();
 (function(){
   if(window.__STATIC__)return;
   $("mailBtn").hidden=false;
@@ -3604,6 +3726,7 @@ function outGo(send){
     if(b&&b.id==="mlConnSave"){var c=mcDecode(($("mlConnIn")||{}).value);if(!c){var i=$("mlConnIn");if(i)i.style.borderColor="#c50f1f";return}mcSet(c);location.reload();return}
     if(b&&b.id==="mlRetry"){mlLoad();return}
     if(b&&b.id==="mlWide"){ML.days=window.__PCSRV__?14:30;$("mlD").value=String(ML.days);mlLoad();return}
+    if(b&&b.dataset.inb){inbOpen(b.dataset.inb);return}
     if(b&&b.dataset.mid)mlPick(b.dataset.mid,b.dataset.mi,b)});
   $("mlB").addEventListener("keydown",function(e){if(e.target.id==="mlConnIn"){e.stopPropagation();if(e.key==="Enter"){var c=mcDecode(e.target.value);if(c){mcSet(c);location.reload()}}}});
   $("mailV").addEventListener("click",function(e){if(e.target.id==="mailV")mlOpen(false)});
@@ -4375,6 +4498,7 @@ function escClose(e){   // Esc 한 번에 떠 있는 창 하나를 닫음 — �
   if(mnShut())return true;                                       // 열린 드롭다운 메뉴
   if(!$("setV").hidden){$("setV").hidden=true;return true}       // 설정
   if(!$("help").hidden){helpBox(false);return true}              // 도움말
+  if(!$("inbV").hidden){inbClose();return true}                  // INBOUND 송부
   if(!$("outV").hidden){outOpen(false);return true}              // OUTBOUND 메일
   if(!$("cbfV").hidden){cbfOpen(false);return true}              // CBF 점검
   if(!$("mailV").hidden){mlOpen(false);return true}              // 메일함
