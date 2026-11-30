@@ -721,6 +721,14 @@ header.win .body{background:#fff}
 .iwin details{margin:2px 0 8px}.iwin details summary{cursor:pointer;font-size:12.5px;color:var(--fg2);padding:4px 0}.iwin .inbP{display:block;width:100%;height:320px;border:1px solid #8a94a6;border-radius:3px;background:#fff;margin-top:6px}
 .iwin .owf button.go{min-width:110px}
 .mli .fb.inb{border-style:dashed;font-weight:700}
+/* 부산 인바운드 판독 (전산 포트 스케줄의 로테이션과 맞춰 봄) */
+.inbR{margin:0 0 12px;padding:9px 11px;border:2px solid #8a94a6;border-radius:5px;font-size:12.5px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}.inbR>b{display:block;font-size:14px;margin-bottom:2px}
+.inbR.ok{border-color:#107c10;background:#f1faf1;color:#0b3d0b}.inbR.bad{border-color:#c50f1f;background:#fff5f5;color:#3b0a0a}.inbR.warn{border-color:#c19c00;background:#fff8e1;color:#5b4500}.inbR.none{border-style:dashed;border-width:1px;color:var(--fg2)}
+.inbL{display:flex;flex-wrap:wrap;gap:4px 3px;align-items:center;margin-top:8px;font-size:12px;color:#222}.inbL i{font-style:normal;color:#778}
+.inbL span{display:inline-block;padding:1px 6px;border:1px solid #b8c0cc;border-radius:3px;background:#fff;white-space:nowrap;line-height:1.45;text-align:center}.inbL span small{display:block;font-size:10.5px;color:#556;line-height:1.25;font-weight:400}
+.inbL span.pol{border:2px solid #0078d4;font-weight:700}.inbL span.bus{border:2px solid #107c10;font-weight:700;background:#e9f7e9}.inbL span.prv{background:#ececec;color:#555}.inbL span.via{border:2px solid #c50f1f}
+[data-theme="dark"] .inbR.ok{background:#16301a;color:#c9f0c9}[data-theme="dark"] .inbR.bad{background:#3a1f1f;color:#ffd6d6}[data-theme="dark"] .inbR.warn{background:#3a3110;color:#f3dc8a}
+[data-theme="dark"] .inbL span{background:#2b2b2b;color:#eee;border-color:#666}[data-theme="dark"] .inbL span.bus{background:#1d3b1d}[data-theme="dark"] .inbL span.prv{background:#333;color:#aaa}[data-theme="dark"] .inbL span small{color:#aaa}
 @media (max-width:700px){#inbV{padding:0;align-items:stretch}.iwin{border-radius:0;border:0;max-height:100%}.iwin .owr{grid-template-columns:62px 1fr}.iwin .owf button{min-height:44px;flex:1 1 auto}
   .inbF{padding:8px 10px max(8px,env(safe-area-inset-bottom,0px))}.inbF .owf{gap:6px 8px}.inbF .owf span{flex:1 1 100%;min-width:0;font-size:12px;line-height:1.45}.inbF .owf span:empty{display:none}}
 [data-theme="dark"] .inb3 input.bad{background:#3a1f1f}
@@ -895,7 +903,7 @@ header.win .body{background:#fff}
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb">PLAN VIEWER <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">11-30 16:44 판</small></div>
+  <header class="win"><div class="tb">PLAN VIEWER <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">11-30 17:38 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -3624,11 +3632,42 @@ function inbWhy(w){w=String(w||"");var m;
   if((m=/^tc:(\S+)\s+(\d+)$/.exec(w)))return m[1]+" 행 T/C "+m[2]+"개";
   if((m=/^call:(\S+)$/.exec(w)))return m[1]+" 기항";
   if(w==="default")return "기본 터미널";return ""}
+function inbRot(d){   /* 회사 PC 가 전산 포트 스케줄로 판독한 결과(d.rot)를 말로 풀어 줌 */
+  var r=d.rot||{},v=r.v||"",P=d.pol,V=d.voy,b=r.busan||{},po=r.pol||{},o={cls:"none",t:"",l:[],bad:false};
+  function md(x){return String(x||"").slice(0,5)}
+  function bz(){return "부산 "+(b.voy||"")+" 입항 ("+(b.at||"")+(b.tmnl?" · "+b.tmnl:"")+")"}
+  if(v==="ok"){o.cls="ok";o.t="✔ 부산 인바운드가 맞아요";o.l.push(P+" "+V+" 출항 ("+(po.at||"")+") 다음이 "+bz()+" 이에요. 그 사이에 다른 해외 포트가 없어요.")}
+  else if(v==="notlast"){var L=r.via||[],z=L[L.length-1]||{};o.cls="bad";o.t="✖ 부산 전출항지가 아니에요";
+    o.l.push(P+" "+V+" 다음에 "+L.map(function(x){return x.p}).join(" · ")+" 를 더 거친 뒤에 "+bz()+" 이에요.");
+    o.l.push("부산 전출항지는 "+z.p+" "+z.voy+" ("+(z.at||"")+" 출항) 이에요.")}
+  else if(v==="nobusan"){o.cls="bad";o.t="✖ 다음 기항이 부산이 아니에요";o.l.push("전산 스케줄에서 "+P+" "+V+" 출항 다음에 부산 입항이 없어요. 아래 로테이션을 확인해 주세요.")}
+  else if(v==="early"){var pv=r.prev||{},rt=r.right;o.cls="bad";o.t="✖ 이번 부산 입항의 인바운드가 아니에요";
+    o.l.push("부산 "+pv.voy+" 입항 ("+(pv.at||"")+") 이 아직 남아 있고, "+P+" "+V+" 출항 ("+(po.at||"")+") 은 그 뒤예요.");
+    if(rt)o.l.push("이번 부산 "+pv.voy+" 의 인바운드는 "+rt.p+" "+rt.voy+" 출항분 ("+(rt.at||"")+") 이에요.");
+    o.l.push("이 파일은 그 다음 "+bz()+" 것이에요.")}
+  else if(v==="frombusan"){o.cls="bad";o.t="✖ 부산에서 나가는 플랜이에요";o.l.push("출항 포트가 "+P+" (부산) 이에요. 부산 출항 플랜은 인바운드로 보내는 파일이 아니에요.")}
+  else if(v==="past"){o.cls="bad";o.t="✖ 이미 끝난 부산 입항의 플랜이에요";o.l.push(P+" "+V+" 출항분이 들어온 "+bz()+" 은 이미 지났어요. 지난 항차 파일이 아닌지 확인해 주세요.")}
+  else if(v==="nopolvoy"){var A=(r.alt||[]).slice(-6),VP=r.vp||[];
+    if(A.length){o.cls="bad";o.t="✖ 전산 스케줄에 "+P+" "+V+" 출항이 없어요";
+      o.l.push(P+" 기항은 "+A.map(function(x){return x.voy+" ("+md(x.at)+")"}).join(" · ")+" 항차에 있어요. 항차를 확인해 주세요.");
+      if(VP.length)o.l.push(V+" 항차의 포트는 "+VP.join(" · ")+" 이에요.")}
+    else if(VP.length){o.cls="warn";o.t="? 전산 스케줄에 "+P+" 라는 포트가 없어요";
+      o.l.push(V+" 항차의 포트는 전산에 "+VP.join(" · ")+" 로 있어요."+(r.last?" 부산 바로 앞은 "+r.last.p+" ("+(r.last.at||"")+" 출항) 이고, 그 다음이 "+bz()+" 이에요.":""));
+      o.l.push("같은 포트를 다른 코드로 적은 것인지, 포트가 틀린 것인지 확인해 주세요.")}
+    else{o.cls="warn";o.t="? 전산 스케줄에 "+V+" 항차가 없어요";o.l.push("이 선박 ("+d.vsl+") 의 "+V+" 항차를 찾지 못해, 부산 인바운드인지 판독하지 못했어요. 선박 코드 · 항차를 확인해 주세요.")}}
+  else o.t="전산 포트 스케줄을 보지 못해, 부산 인바운드인지 판독하지 못했어요.";
+  o.bad=o.cls==="bad";
+  o.strip=(r.legs||[]).map(function(x){var k=x.k==="pol"?"pol":x.k==="bus"?"bus":x.k==="pb"?"prv":x.k==="via"?"via":"";
+    var nm=x.k==="bus"||x.k==="pb"?(x.p==="PNC"?"부산 신항":"부산")+(x.k==="bus"&&x.tmnl?" "+x.tmnl:""):x.p;
+    return '<span'+(k?' class="'+k+'"':'')+'>'+esc(nm)+'<small>'+esc(x.voy)+" · "+esc(md(x.at))+'</small></span>'}).join("<i>›</i>");
+  return o}
+function inbRotHtml(d){var o=inbRot(d);
+  return '<div class="inbR '+o.cls+'" id="inbR"><b>'+esc(o.t)+'</b>'+o.l.map(function(t){return '<div>'+esc(t)+'</div>'}).join("")+(o.strip?'<div class="inbL" aria-label="로테이션">'+o.strip+'</div>':'')+'</div>'}
 function inbNotes(d){var N=[];
   (d.block||[]).forEach(function(c){N.push({bad:1,t:c==="novsl"?"선박 코드를 읽지 못했어요. 위 칸에 넣어 주세요.":c==="novoy"?"항차를 읽지 못했어요. 위 칸에 넣어 주세요 (예: 9016W).":c==="nopol"?"출항 포트를 읽지 못했어요. 위 칸에 세 글자로 넣어 주세요 (예: TYO).":c==="empty"?"이 파일에서 컨테이너를 읽지 못했어요.":c==="nobusan"?"부산(PUS · PNC) 양하가 0개예요. 인바운드 플랜이 맞는지 확인해 주세요.":c})});
   (d.notes||[]).forEach(function(c){var m;
     if(c==="polsched")N.push({t:"파일 이름에 출항 포트가 없어서, 전산 스케줄의 마지막 해외 포트 "+d.pol+" 로 넣었어요."});
-    else if((m=/^poldiff:(.+)$/.exec(c)))N.push({t:"전산 스케줄의 마지막 해외 포트는 "+m[1]+" 인데, 파일 이름에는 "+d.pol+" 로 적혀 있어요. 출항 포트를 확인해 주세요."});
+    else if((m=/^poldiff:(.+)$/.exec(c))){if(!(d.rot&&d.rot.v))N.push({t:"전산 스케줄의 마지막 해외 포트는 "+m[1]+" 인데, 파일 이름에는 "+d.pol+" 로 적혀 있어요. 출항 포트를 확인해 주세요."})}
     else if(/^nosched:nokey/.test(c))N.push({t:"이 PC 에 전산 조회 키가 없어서 포트 스케줄을 보지 못했어요. 신항 터미널 · 사무소는 화물 기준으로만 골랐어요."});
     else if(/^nosched:/.test(c))N.push({t:"전산 포트 스케줄에서 "+d.vsl+" "+d.voy+" 항차를 찾지 못했어요. 신항 터미널 · 사무소는 화물 기준으로만 골랐으니 ‘추가 수신’을 확인해 주세요."});
     else if(c==="tmnlguess")N.push({t:"신항 양하가 있는데 전산에서 신항 터미널을 찾지 못해 기본 터미널로 넣었어요. ‘추가 수신’에서 터미널을 확인해 주세요."});
@@ -3642,6 +3681,7 @@ function inbDraw(){
   if(!d){B.innerHTML='<div class="msgbox"><b>INBOUND 메일을 준비하지 못했어요.</b><br>'+esc(INB.err||"")+'</div>';Ft.innerHTML='<div class="owf"><span></span><button type="button" id="inbN2">닫기</button><button type="button" class="go" id="inbRe">다시 시도</button></div>';return}
   var F=inbFiles(m),R=inbRc(),N=inbNotes(d),blk=(d.block||[]).length>0,sub=inbSubject(),E=INB.edit||{};
   function chips(L){return L.map(function(a){return '<span>'+esc(a)+'</span>'}).join("")}
+  h+=inbRotHtml(d);
   h+='<div class="owr"><b>원본 메일</b><div class="ro">'+esc(d.src.from)+' · '+esc(d.src.when.slice(5))+'<br>'+esc(d.src.sub)+'</div></div>';
   h+='<div class="owr"><b>플랜 파일</b><div>'+(F.length>1?'<select id="inbF">'+F.map(function(f){return '<option value="'+esc(String(f.i))+'"'+(String(f.i)===INB.i?" selected":"")+'>'+esc(f.n)+'</option>'}).join("")+'</select>':'<div class="ro">'+esc((d.files||[])[0]||"")+'</div>')+'</div></div>';
   h+='<div class="owr"><b>선박 · 항차</b><div class="inb3"><input id="inbVs" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="선박 코드" value="'+esc(E.vsl!=null?E.vsl:d.vsl)+'"><input id="inbVo" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="항차" value="'+esc(E.voy!=null?E.voy:d.voy)+'"><input id="inbPo" maxlength="3" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="출항 포트" value="'+esc(E.pol!=null?E.pol:d.pol)+'">'+
@@ -3656,13 +3696,14 @@ function inbDraw(){
   h+='<div class="owr"><b>첨부</b><div class="ro">'+chips([(d.files||[])[0]||"", d.vsl+" "+d.voy+" "+d.pol+".xlsx"])+'</div></div>';
   if(N.length)h+='<div class="own"><ul>'+N.map(function(n){return "<li>"+(n.bad?"<b>":"")+esc(n.t)+(n.bad?"</b>":"")+"</li>"}).join("")+'</ul></div>';
   h+='<details id="inbDt"'+(INB.open?" open":"")+'><summary>본문 미리 보기</summary><iframe class="inbP" id="inbP" sandbox="" title="본문 미리 보기"></iframe></details>';
-  if(INB.ask&&!INB.sent)ft='<div class="owc"><b>같은 제목으로 이미 나간 메일이 있어요. 그래도 한 번 더 보낼까요?</b><div>제목 : '+esc(sub)+'</div><div class="owf"><span>수정본이면 제목 머리말을 (REVISED) 로 바꾸는 방법도 있어요.</span><button type="button" id="inbNo">취소</button><button type="button" class="danger" id="inbYes"'+(INB.busy?" disabled":"")+'>한 번 더 보내기</button></div></div>';
+  if(INB.warn&&!INB.sent)ft='<div class="owc"><b>전산 스케줄로는 이번 부산 인바운드가 아닌 것으로 보여요. 그래도 보낼까요?</b><div>'+esc(inbRot(d).t.replace(/^\S+\s/,""))+' · 제목 : '+esc(sub)+'</div><div class="owf"><span>스케줄이 바뀌었거나 전산이 틀린 때에만 보내 주세요.</span><button type="button" id="inbNo2">취소</button><button type="button" class="danger" id="inbSure"'+(INB.busy?" disabled":"")+'>그래도 보내기</button></div></div>';
+  else if(INB.ask&&!INB.sent)ft='<div class="owc"><b>같은 제목으로 이미 나간 메일이 있어요. 그래도 한 번 더 보낼까요?</b><div>제목 : '+esc(sub)+'</div><div class="owf"><span>수정본이면 제목 머리말을 (REVISED) 로 바꾸는 방법도 있어요.</span><button type="button" id="inbNo">취소</button><button type="button" class="danger" id="inbYes"'+(INB.busy?" disabled":"")+'>한 번 더 보내기</button></div></div>';
   else ft='<div class="owf"><span>'+(INB.done?'<b>'+esc(INB.done)+'</b>':INB.busy?"처리하는 중이에요…":INB.err?'<b style="color:#c50f1f">'+esc(INB.err)+'</b>':blk?"위에 굵게 적힌 것을 먼저 해결해야 보낼 수 있어요.":"받는 사람 "+R.to.length+"명 · 참조 "+R.cc.length+"명에게, 위 제목과 숫자 그대로 보내요. 보낸 뒤에는 되돌릴 수 없어요.")+'</span><button type="button" id="inbN2">닫기</button>'+
     (window.__PCSRV__?'':'<button type="button" id="inbShow"'+(INB.busy||INB.sent||blk?" disabled":"")+' title="보내지 않고 아웃룩에 새 메일 창으로 띄워요 (직접 고친 뒤 보낼 때)">아웃룩에서 열기</button>')+
     '<button type="button" class="go" id="inbSend"'+(INB.busy||INB.sent||blk?" disabled":"")+'>보내기</button></div>';
   B.innerHTML=h;Ft.innerHTML=ft;var f=$("inbP");if(f)f.srcdoc=String(d.html||"")}
 function inbPrep(over){
-  var m=INB.m;if(!m||INB.busy)return;INB.busy=true;INB.err="";INB.done="";INB.ask=false;inbDraw();
+  var m=INB.m;if(!m||INB.busy)return;INB.busy=true;INB.err="";INB.done="";INB.ask=false;INB.warn=false;INB.sure=false;inbDraw();
   var q="/inbprep?id="+encodeURIComponent(m.id)+"&i="+encodeURIComponent(INB.i);
   if(over)["vsl","voy","pol"].forEach(function(k){if(over[k])q+="&"+k+"="+encodeURIComponent(over[k])});
   mlGet(q).then(function(d){
@@ -3680,6 +3721,7 @@ function inbFit(){   /* 터치 화면: 창을 ‘지금 실제로 보이는 화�
   st.top=Math.round(vv.offsetTop)+"px";st.bottom="auto";st.height=Math.round(vv.height)+"px"}
 function inbGo(mode,again){
   var d=INB.d,m=INB.m;if(!d||!m||INB.busy||INB.sent)return;
+  if(mode==="send"&&!again&&!INB.sure&&inbRot(d).bad){INB.warn=true;INB.err="";inbDraw();return}   /* 판독이 ‘아님’이면 한 번 더 물어봄 */
   var o={id:m.id,i:INB.i,vsl:d.vsl,voy:d.voy,pol:d.pol,tag:String(INB.tag),g:(d.groups||[]).filter(function(g){return INB.g[g.k]}).map(function(g){return g.k}).join(",")};
   if(again)o.again="1";if(mode==="show")o.mode="show";
   INB.busy=true;INB.err="";INB.done="";inbDraw();
@@ -3698,9 +3740,10 @@ function inbGo(mode,again){
     else if(e.key==="Enter"&&/^inb(Vs|Vo|Po)$/.test(e.target.id)){e.preventDefault();e.target.blur()}});
   $("inbB").addEventListener("toggle",function(e){if(e.target.id==="inbDt")INB.open=e.target.open},true);
   $("inbV").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;
-    if(b.dataset.tg!=null){INB.tag=+b.dataset.tg;INB.tagSet=true;INB.ask=false;INB.err="";inbDraw();return}
+    if(b.dataset.tg!=null){INB.tag=+b.dataset.tg;INB.tagSet=true;INB.ask=false;INB.warn=false;INB.err="";inbDraw();return}
     if(b.id==="inbN2")inbClose();else if(b.id==="inbRe")inbPrep();else if(b.id==="inbSend")inbGo("send");else if(b.id==="inbShow")inbGo("show");
-    else if(b.id==="inbNo"){INB.ask=false;inbDraw()}else if(b.id==="inbYes")inbGo("send",true)});
+    else if(b.id==="inbNo"){INB.ask=false;inbDraw()}else if(b.id==="inbYes")inbGo("send",true)
+    else if(b.id==="inbNo2"){INB.warn=false;inbDraw()}else if(b.id==="inbSure"){INB.warn=false;INB.sure=true;inbGo("send")}});
   $("inbB").addEventListener("change",function(e){var t=e.target,d=INB.d;
     if(t.dataset&&t.dataset.gk&&d){INB.g[t.dataset.gk]=t.checked;INB.ask=false;inbDraw();return}
     if(t.id==="inbF"){INB.i=t.value;INB.d=null;INB.tagSet=false;inbPrep();return}
