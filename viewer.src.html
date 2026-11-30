@@ -3604,7 +3604,7 @@ function outGo(send){
 //   이 창에서 '보내기'를 누르면 그대로 아웃룩으로 보냄. 이 화면이 고를 수 있는 것은 파일 · 선박/항차/출항 포트 · 제목 머리말 · 추가 수신 묶음뿐
 //   (주소 · 본문 · 첨부를 화면에서 넣는 길이 없음 → 폰 서버를 거쳐도 같은 방식으로 안전하게 씀).
 var INB={m:null,i:"",d:null,busy:false,err:"",done:"",sent:false,ask:false,tag:0,g:null,edit:null};
-function inbOn(){if(window.__STATIC__||grOn()||!mlOn())return false;var P=window.__PCSRV__;return P?!!P.inb&&!P.link:true}
+function inbOn(){if(window.__STATIC__||grOn()||!mlOn())return false;var P=window.__PCSRV__;return P?!!P.inb:true}   // 폰 서버판: 서버가 켜 준 때만 (공유 링크는 서버에서 따로 켠 때만)
 function inbFiles(m){return (m&&m.files||[]).filter(function(f){return /\.(asc|edi)$/i.test(f.n)})}
 function inbPickFile(m){var F=inbFiles(m),a=F.filter(function(f){return /\.asc$/i.test(f.n)});return String((a[0]||F[0]||{}).i||"")}
 function inbSubject(){var d=INB.d;if(!d)return "";var t=(d.tags||[])[INB.tag]||"";return (t?t+" ":"")+d.vsl+" "+d.voy+" BUSAN INBOUND PLAN - "+d.pol+" DEP"}
@@ -3644,6 +3644,7 @@ function inbDraw(){
   h+='<div class="owr"><b>본문 숫자</b><div><div class="inbN"><div><b>'+d.pus+'</b><span>북항 양하</span></div><div><b>'+d.pnc+'</b><span>신항 양하</span></div><div><b>'+Number(d.tc).toLocaleString("en-US")+'</b><span>T/C 총중량 (톤)</span></div><div'+(d.heavy.length?' class="warn"':'')+'><b>'+d.heavy.length+'</b><span>35톤 이상</span></div></div>'+
     (d.heavy.length?'<table class="inbH"><tr><th>Cell</th><th>CntrNo</th><th>POL</th><th>POD</th><th>SzTp</th><th>Wgt</th></tr>'+d.heavy.map(function(x){return '<tr><td>'+esc(x.cell)+'</td><td>'+esc(x.no)+'</td><td>'+esc(x.pol)+'</td><td>'+esc(x.pod)+'</td><td>'+esc(x.type)+'</td><td>'+Number(x.wgt).toFixed(1)+'</td></tr>'}).join("")+'</table>':'')+
     '<small>전체 '+d.total+'개 · POD별: '+(d.pods||[]).map(function(x){return esc(x.p||"?")+" "+x.n}).join(" · ")+'</small></div></div>';
+  h+='<div class="owr"><b>보내는 사람</b><div class="ro">'+(d.from?esc(d.from)+' 이름으로':esc(d.sender||"회사 PC 의 아웃룩 계정")+' (회사 PC 의 아웃룩 계정)')+(d.replyTo?' · 답장은 '+esc(d.replyTo)+' 로 가요':'')+' · 본문은 팀 네임카드</div></div>';
   h+='<div class="owr"><b>받는 사람</b><div class="ro">'+chips(R.to)+'</div></div><div class="owr"><b>참조</b><div class="ro">'+chips(R.cc)+'</div></div>';
   h+='<div class="owr"><b>추가 수신</b><div><div class="inbG">'+(d.groups||[]).map(function(g){var on=!!INB.g[g.k],w=inbWhy(g.why);return '<label class="'+(on?"on":"")+'" title="'+esc((g.to||[]).concat(g.cc||[]).join(", "))+'"><input type="checkbox" data-gk="'+esc(g.k)+'"'+(on?" checked":"")+'>'+esc(g.name)+(g.auto&&w?' <small>'+esc(w)+'</small>':'')+'</label>'}).join("")+'</div><small>자동으로 켜진 것은 까닭이 옆에 적혀 있어요. 더 넣거나 빼려면 눌러 주세요.</small></div></div>';
   h+='<div class="owr"><b>첨부</b><div class="ro">'+chips([(d.files||[])[0]||"", d.vsl+" "+d.voy+" "+d.pol+".xlsx"])+'</div></div>';

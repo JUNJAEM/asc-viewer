@@ -8,7 +8,9 @@
 #     → 팀원 PC 로 밖에서 들어가는 연결은 하나도 없다. 내 일은 내 PC 도우미만 가져간다 (도우미 열쇠 ↔ 사람).
 #   - 메일 쓰기 · 보내기는 이 길로는 하지 않는다 (읽기만). 하나만 예외: INBOUND 송부 (phone-server.json 에 "inboundSend": true 일 때, 로그인한 사람만).
 #     폰은 '이 메일의 이 플랜 파일을 INBOUND 로 보내 줘' 와 정해진 선택지(머리말 · 수신 묶음 · 선박/항차/포트)만 넘긴다.
-#     받는 사람 · 본문 · 첨부는 전부 그 사람 회사 PC 의 도우미가 자기 설정(mail-rules.json)으로 만든다 → 폰 쪽에서 주소나 글을 넣을 길이 없다. 공유 링크로는 안 됨.
+#     받는 사람 · 본문 · 첨부는 전부 그 사람 회사 PC 의 도우미가 자기 설정(mail-rules.json)으로 만든다 → 폰 쪽에서 주소나 글을 넣을 길이 없다.
+#     공유 링크로는 안 됨 — "inboundLink": true 를 따로 켠 때만 됨 (2026-11-30 사용 결정: 로그인 없이도 보내게).
+#     그때는 링크를 가진 사람 누구나, 링크 주인의 회사 PC 아웃룩으로 INBOUND 메일(정해진 받는 사람에게, 팀 네임카드 본문)을 보낼 수 있다.
 # 127.0.0.1 에서만 듣는다. 켜고 끄기: phone-setup.ps1 (끄기는 -Off). 죽으면 phone-watch.py 가 2분 안에 다시 켠다.
 #
 # 사람 관리 (서버 PC 에서):
@@ -101,7 +103,7 @@ def init_config():
 class Config:
     def __init__(self):
         self.mt = None
-        self.d = {"port": 47800, "sessionDays": 180, "users": {}, "links": {}, "inbound": False}
+        self.d = {"port": 47800, "sessionDays": 180, "users": {}, "links": {}, "inbound": False, "inboundLink": False}
         self.lock = threading.Lock()
 
     def _load(self):
@@ -125,7 +127,7 @@ class Config:
                 if LINK_TOKEN.fullmatch(tok) and uid in users:
                     links[tok] = uid
             self.d = {"port": int(j.get("port") or 47800), "sessionDays": int(j.get("sessionDays") or 180), "users": users, "links": links,
-                      "inbound": j.get("inboundSend") is True}
+                      "inbound": j.get("inboundSend") is True, "inboundLink": j.get("inboundSend") is True and j.get("inboundLink") is True}
         except Exception as e:                    # 잘못 고친 파일: 직전 값을 그대로 씀
             log("config: " + str(e))
 
@@ -562,7 +564,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.out(200, json.dumps({"user": uid, "name": CFG.user(uid)["name"], "pc": "" if link else a.get("pc") or "", "online": HUB.online(uid), "link": link}), JSON_T)
         if name not in GET_API:
             return self.out(404, "not found")
-        if name == "inbprep" and (link or not CFG.get("inbound")):
+        if name == "inbprep" and not CFG.get("inboundLink" if link else "inbound"):
             return self.out(403, "이 길로는 INBOUND 송부를 쓸 수 없어요.")
         q = {k: v for k, v in urllib.parse.parse_qsl(query, keep_blank_values=True) if k != "t"}
         try:
@@ -595,7 +597,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.redirect("/t/%s/" % tok)   # 끝에 / 가 있어야 화면 안의 주소들이 이 링크 아래로 풀림
         if rest in ("/", "/index.html"):
             log("link open      %s  %s" % (owner, ip))
-            flag = "window.__PCSRV__=%s;" % json.dumps({"send": False, "user": owner, "link": True})
+            flag = "window.__PCSRV__=%s;" % json.dumps({"send": False, "inb": bool(CFG.get("inboundLink")), "user": owner, "link": True})
             return self.static("index.html", "private, no-cache", flag.encode("ascii"))
         if rest in PUBLIC:
             return self.static(PUBLIC[rest], "private, max-age=3600")
@@ -685,10 +687,21 @@ class Handler(BaseHTTPRequestHandler):
                 return self.out(401, "login")
             if u.path == "/api/inbsend" and uid and CFG.get("inbound"):
                 return self.inbound_send(uid, body)
+            lm = LINK_PATH.match(u.path)
+            if lm and lm.group(2) == "/api/inbsend" and CFG.get("inboundLink"):      # 공유 링크로 INBOUND 송부 (따로 켠 때만)
+                ip = self.ip()
+                if GUARD.blocked(ip):
+                    return self.out(429, "잠시 뒤에 다시 해 주세요.")
+                owner = CFG.link_user(lm.group(1))
+                if not owner:
+                    GUARD.fail(ip)
+                    log("link REJECTED  " + ip)
+                    return self.out(410, "이 링크는 더 이상 쓸 수 없어요. 새 링크를 받아 주세요.")
+                return self.inbound_send(owner, body, True)
             return self.out(403, "폰에서는 메일 쓰기 · 보내기를 하지 않아요. 회사 PC 의 뷰어에서 해 주세요.")
         self.out(404, "not found")
 
-    def inbound_send(self, uid, body):
+    def inbound_send(self, uid, body, link=False):
         """INBOUND 송부: 정해진 항목만 추려서 그 사람 회사 PC 도우미에게 맡김 (보내는 것은 그 PC 의 아웃룩)."""
         try:
             j = json.loads(body.decode("utf-8"))
@@ -697,11 +710,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.out(400, "bad request")
         if not q.get("id") or any(len(v) > INB_KEYS[k] for k, v in q.items()):
             return self.out(400, "bad request")
-        log("inbound send   %s  %s" % (uid, self.ip()))
+        log("inbound send%s  %s  %s" % (" (link)" if link else "   ", uid, self.ip()))
         a = AGENTS.info(uid)
         try:
             code, ctype, data = HUB.submit(uid, "inbsend", q, verb="POST")
         except Offline:
+            if link:
+                return self.out(409, "메일을 보내 줄 회사 PC 가 응답하지 않아요. 그 PC 가 켜져 있어야 해요.")
             return self.out(409, "내 회사 PC(%s)가 응답하지 않아요. PC 가 켜져 있고 윈도우에 로그인돼 있는지 확인해 주세요." % (a.get("pc") or ""))
         except TimeoutError:
             return self.out(504, "회사 PC 가 답하는 데 너무 오래 걸려요. 보냈는지는 메일함(부산 운항팀)에서 확인해 주세요.")
