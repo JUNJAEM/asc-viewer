@@ -421,7 +421,20 @@ body.planning #gp .m[data-s]{cursor:crosshair}body.planning #gp .m[data-s]:hover
 #llBox .llw{overflow:auto;flex:1 1 auto;min-height:40px}#llT{border-collapse:collapse;width:100%}
 #llT td,#llT th{padding:2px 6px;border-bottom:1px solid #e3e8f0;text-align:left;white-space:nowrap}#llT th{position:sticky;top:0;background:#eef3fa}
 #llT td.n{text-align:right}.lls{display:inline-block;margin-right:4px;padding:0 4px;border-radius:3px;background:#7a00c8;color:#fff;font-size:10px;font-weight:700;line-height:14px;vertical-align:1px}
-.et.pv td.sfc,.et.pv th.sfc{color:#7a00c8;font-weight:700;background:#f7f0ff}.et.pv td.sfc.z{color:#bbb;font-weight:400;cursor:default}.et.sft td.arr{color:#7a00c8;font-weight:700;text-align:center}.et.sft small{color:var(--fg2)}.et.pv td.sfc,.et.pv th.sfc{border-left:3px double #7a00c8}[data-theme="dark"] .et.pv td.sfc,[data-theme="dark"] .et.pv th.sfc{background:#2d2140;color:#cfa6ff}#cbfPo{font:inherit;font-size:12px;font-weight:700;padding:1px 4px;margin-right:6px;border:1px solid #8a8a8a;border-radius:3px}#llT tbody tr{cursor:pointer}#llT tr.on td{background:#ffd9d9}#llT td.msgbox{color:#667;white-space:normal;cursor:default}
+.et.pv td.sfc,.et.pv th.sfc{color:#7a00c8;font-weight:700;background:#f7f0ff}.et.pv td.sfc.z{color:#bbb;font-weight:400;cursor:default}.et.sft td.arr{color:#7a00c8;font-weight:700;text-align:center}
+/* Compare 탭: 달라진 칸은 검은 테두리 + 작은 표시, 나머지는 흐리게 */
+.m.ckA,.m.ckM,.m.ckC,.m.ckG{box-shadow:inset 0 0 0 1.5px #000,inset 0 0 0 2.5px #fff;z-index:1}
+.m i.mk{left:50%;top:50%;transform:translate(-50%,-50%);background:#000;color:#fff;padding:0 1.5px;border-radius:2px;font-size:calc(var(--ms,15px) * .52)}
+.c.ckA,.c.ckM,.c.ckC,.c.ckG{box-shadow:inset 0 0 0 2px #000,inset 0 0 0 3.5px #fff}
+.c .ckb{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:8px;font-weight:700;line-height:10px;padding:0 3px;background:#000;color:#fff;border-radius:0 0 3px 3px;white-space:nowrap;z-index:1}
+.c.sf .ckb{top:10px;border-radius:3px}.c.ckA .ckb{background:#107c10}.c.ckM .ckb{background:#0b4fc4}.c.ckC .ckb{background:#c05a00}
+.pvc b.ckbad{color:#c50f1f}.pvc b.ckok{color:#107c10}
+.cknote{padding:6px 10px;font-size:12px;border-bottom:1px solid var(--edge);background:#fff8e1;color:#5b4500;line-height:1.6}
+.et.ckt td{white-space:nowrap}.et.ckt tr[data-gb] td{color:var(--fg2)}
+.cktag{display:inline-block;min-width:54px;text-align:center;padding:0 6px;border-radius:3px;font-size:11.5px;font-weight:700;color:#fff;background:#666}
+.cktag.ckA{background:#107c10}.cktag.ckR{background:#c50f1f}.cktag.ckM{background:#0b4fc4}.cktag.ckC{background:#c05a00}.cktag.ckG{background:#666}
+[data-theme="dark"] .cknote{background:#3a3110;color:#f3dc8a}
+[data-theme="dark"] .pvc b.ckbad{color:#ff8a8a}[data-theme="dark"] .pvc b.ckok{color:#7bd97b}.et.sft small{color:var(--fg2)}.et.pv td.sfc,.et.pv th.sfc{border-left:3px double #7a00c8}[data-theme="dark"] .et.pv td.sfc,[data-theme="dark"] .et.pv th.sfc{background:#2d2140;color:#cfa6ff}#cbfPo{font:inherit;font-size:12px;font-weight:700;padding:1px 4px;margin-right:6px;border:1px solid #8a8a8a;border-radius:3px}#llT tbody tr{cursor:pointer}#llT tr.on td{background:#ffd9d9}#llT td.msgbox{color:#667;white-space:normal;cursor:default}
 #llBox .llf{padding:5px 8px;border-top:1px solid var(--edge);color:#445;font-size:11px;line-height:1.35}
 .llp{display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap;padding:4px 8px;border-bottom:1px solid var(--edge);font-size:11.5px}
 .llp #llPv{display:inline-flex;gap:4px 6px;align-items:center;flex-wrap:wrap}.llp #llPv[hidden]{display:none}
@@ -959,7 +972,7 @@ header.win .body{background:#fff}
       <button type="button" id="zF" title="모든 베이가 보이는 가장 큰 비율로 다시 맞춰요">맞춤</button></span></div>
     <div class="gpx"><aside class="gi" id="gpInfo"></aside><div class="gpw" id="gpw"><div class="gp" id="gp"></div></div></div>
     <div class="rz rzr" data-rz="r" title="끌어서 너비 조절 (더블클릭: 원래대로)"></div><div class="rz rzb" data-rz="b" title="끌어서 높이 조절 (더블클릭: 원래대로)"></div><div class="rz rzc" data-rz="c" title="끌어서 크기 조절 (더블클릭: 원래대로)"></div></section>
-  <section class="win" id="edWin" hidden><div class="tb"><span class="etab"><button type="button" id="tabP">Pivot</button><button type="button" id="tabE">Editor</button><button type="button" id="tabS" title="쉬프팅한 컨테이너만 모아 봐요 (원래 자리 → 지금 자리)">Shifting</button></span>
+  <section class="win" id="edWin" hidden><div class="tb"><span class="etab"><button type="button" id="tabP">Pivot</button><button type="button" id="tabE">Editor</button><button type="button" id="tabS" title="쉬프팅한 컨테이너만 모아 봐요 (원래 자리 → 지금 자리)">Shifting</button><button type="button" id="tabC" title="플랜 비교: 탭으로 열어 둔 다른 플랜과 견주어 달라진 칸만 보여요 (PRE PLAN ↔ FINAL)">Compare</button></span>
       <small id="edCnt"></small><button type="button" id="edQ" hidden title="컨테이너 찾기에 넣은 번호의 컨테이너만 보여 주는 중이에요. 누르면 찾기를 지우고 전체를 보여 줘요"></button><span id="edMail" hidden><button type="button" id="edMU" title="찾은 컨테이너 전부로 BPT 긴급양하 요청 메일을 만들어요 (그 컨테이너들이 지정돼요)"></button><button type="button" id="edMC" title="찾은 컨테이너 전부로 COD NOTICE 메일을 만들어요. POD를 바꾼 컨테이너여야 해요 (그 컨테이너들이 지정돼요)"></button></span><span class="sp"></span>
       <label class="fo" title="고른 컨테이너만 진하게, 나머지는 흐리게 (cCASP의 Highlight · Fade Out)"><input type="checkbox" id="edFade"> Fade Out</label>
       <button type="button" id="edCS" title="정렬 지우기 (Clear Sorters)">정렬 지우기</button><button type="button" id="edCF" title="조건 지우기 (Clear Filters)">조건 지우기</button></div>
@@ -1371,16 +1384,17 @@ function render(){
       '<h4>LOADING</h4><table><tr><th>POL</th><th>TEU</th><th>TON</th></tr>'+
         po.map(function(k){return lrow(k,pg[k],hexL[k]||CUSTOM[k]||POLFIX[k]||"#8c8c8c")}).join("")+lrow("TOTAL",{n20:n20,n40:n40,kg:kg})+'</table></div></div>';
   })();
+  ckCalc();
   var QT=qTerms(st.q), QF=QT.length?qFind(B,QT):null, q=!!QF, hits=0, GH=[];
   function qHit(b){return QF.hit[b.i]===1}
   QHIT=QF?QF.hit:null;QN=QF?QF.n:0;
   if(!QF&&QED){ES.on=false;ES.tab=QED.tab;QED=null}   // 찾기가 띄웠던 PIVOT / EDITOR 창은 찾기를 지우면 같이 닫힘 (직접 켠 창은 그대로)
   BP={};ORD=[];HITB=[];PANELS={};BOXP={};
   function kc(b){return ' k'+b.pod.replace(/\W/g,"_")+' l'+b.pol.replace(/\W/g,"_")}
-  function dimmed(b){return (FD.length&&FD.indexOf(keyOf(b))<0)||(FL.length&&FL.indexOf(b.pol)<0)||(q&&!qHit(b))||(ES.fade&&st.pick.length&&st.pick.indexOf(b.i)<0)}
+  function dimmed(b){return (FD.length&&FD.indexOf(keyOf(b))<0)||(FL.length&&FL.indexOf(b.pol)<0)||(q&&!qHit(b))||(ES.fade&&st.pick.length&&st.pick.indexOf(b.i)<0)||ckDim(b)}
   function marks(b){var d=b.dgno?((P.dg[b.dgno]||[])[0]||{}).cls||"DG":"";   // General Plan 칸 구석 표시 (Bay Plan 과 같은 자리)
     return (b.hc?'<i class="mh">H</i>':'')+(d?'<i class="md">'+esc(d)+'</i>':'')+
-      (b.tk||b.fe==="E"?'<i class="me">'+(b.tk?"T":"")+(b.fe==="E"?"E":"")+'</i>':'')+(b.rf?'<i class="mrr">R</i>':'')}
+      (b.tk||b.fe==="E"?'<i class="me">'+(b.tk?"T":"")+(b.fe==="E"?"E":"")+'</i>':'')+(b.rf?'<i class="mrr">R</i>':'')+ckMini(b)}
   hatches(B,sh).forEach(function(H){
     var X=panels(H,sh), rs=X.rs, T=X.T, hk=0,teu=0;
     H.boxes.forEach(function(b){hk+=b.kg;teu+=b.size===20?1:2});
@@ -1388,7 +1402,7 @@ function render(){
     GH.push('<div class="gh">'+X.P.map(function(p){
       function line(ts){return ts.map(function(t){return rs.map(function(r){var c=p.cell(r,t);
         if(c.b){var mh=q&&qHit(c.b);
-          return '<div class="m b'+(PP?' pp':'')+(c.f40?' f40':'')+(mh?' hit':'')+(dimmed(c.b)?' dim':'')+(st.pick.indexOf(c.b.i)>=0?' pk':'')+(fromOf(c.b)?' sf':'')+kc(c.b)+'" data-i="'+c.b.i+'" style="'+sty(c.b)+'">'+marks(c.b)+'</div>'}
+          return '<div class="m b'+(PP?' pp':'')+(c.f40?' f40':'')+(mh?' hit':'')+(dimmed(c.b)?' dim':'')+(st.pick.indexOf(c.b.i)>=0?' pk':'')+(fromOf(c.b)?' sf':'')+ckCls(c.b)+kc(c.b)+'" data-i="'+c.b.i+'" style="'+sty(c.b)+'">'+marks(c.b)+'</div>'}
         return c.x?'<div class="m">×</div>':'<div class="m'+(c.slot?'':' n')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+'></div>'}).join("")+'<div class="mt">'+pad(t)+'</div>'}).join("")}
       var mrow=rs.map(function(r){return '<div class="mr">'+pad(r)+'</div>'}).join("")+'<div class="mr"></div>';
       return '<button type="button" class="mini'+(p.id===st.open?' cur':'')+'" data-go="'+p.id+'" aria-label="BAY '+p.name+'"><span>BAY '+p.name+'</span><div class="mg" style="--n:'+rs.length+'">'+
@@ -1403,11 +1417,11 @@ function render(){
         if(!b)return c.x?'<div class="c xx">×</div>':'<div class="c'+(!c.slot?' no':c.slot===3?' rp':'')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+'></div>';
         var fr=fromOf(b);
         var cls="c b"+(PP?" pp":"")+(c.f40?" f40":"")+(c.out?" out":"")+kc(b), hit=q&&qHit(b);
-        if(hit){cls+=" hit";hits++} if(dimmed(b))cls+=" dim"; if(b.i===st.sel)cls+=" sel"; if(st.pick.indexOf(b.i)>=0)cls+=" pk"; if(st.lines&&st.lines[b.li]!==st.orig[b.li])cls+=" ed"; if(fr)cls+=" sf";
+        if(hit){cls+=" hit";hits++} if(dimmed(b))cls+=" dim"; if(b.i===st.sel)cls+=" sel"; if(st.pick.indexOf(b.i)>=0)cls+=" pk"; if(st.lines&&st.lines[b.li]!==st.orig[b.li])cls+=" ed"; if(fr)cls+=" sf"; cls+=ckCls(b);
         if(!(b.i in BOXP))BOXP[b.i]=p.id;
         var d=b.dgno?((P.dg[b.dgno]||[])[0]||{}).cls||"DG":"";
         return '<button type="button" class="'+cls+'" data-i="'+b.i+'" style="'+sty(b)+'" aria-label="'+esc(b.cntr+" "+b.pod)+'">'+
-          (fr?'<span class="sfm" title="쉬프팅: 원래 자리 '+p6d(fr)+'">S</span>':'')+(b.hc?'<span class="h">H</span>':'')+(d?'<span class="dgm">'+esc(d)+'</span>':'')+(b.rf?'<span class="r">R</span>':'')+(b.tk||b.fe==="E"?'<span class="e">'+(b.tk?"T":"")+(b.fe==="E"?"E":"")+'</span>':'')+
+          (fr?'<span class="sfm" title="쉬프팅: 원래 자리 '+p6d(fr)+'">S</span>':'')+ckBadge(b)+(b.hc?'<span class="h">H</span>':'')+(d?'<span class="dgm">'+esc(d)+'</span>':'')+(b.rf?'<span class="r">R</span>':'')+(b.tk||b.fe==="E"?'<span class="e">'+(b.tk?"T":"")+(b.fe==="E"?"E":"")+'</span>':'')+
           '<span class="w">'+ton(b.kg)+'</span><span class="p">'+esc(st.color==="line"?(b.line||"-").slice(0,4):PP?b.pol:b.pod)+'</span></button>'
       }).join("")+'<div class="tl">'+pad(t)+'</div>'}).join("")}
       var g='<div class="bay" id="'+p.id+'" style="--w:'+(rs.length*48+24)+'px"><div class="g" style="--n:'+rs.length+'">';
@@ -1555,6 +1569,7 @@ function edDraw(){
   $("edMail").hidden=!QN;$("edMU").textContent="긴급양하 메일 ("+QN+")";$("edMC").textContent="COD 메일 ("+QN+")";
   var em=$("edMsg");if(em.dataset.q!==st.q){em.innerHTML="";em.dataset.q=st.q}   // 메일 안내 글은 찾기가 바뀌면 지움
   $("tabE").className=ES.tab==="E"?"on":"";$("tabP").className=ES.tab==="P"?"on":"";$("edFade").checked=ES.fade;
+  $("tabC").className=ES.tab==="C"?"on":"";
   var nSf=sftRows().length;$("tabS").className=(ES.tab==="S"?"on":"")+(nSf?" has":"");$("tabS").textContent="Shifting"+(nSf?" !":"");   // 개수는 안 붙임. 쉬프팅이 있을 때만 'CNTR 지정중 !' 처럼 강조(사용자 지시)
   var body=$("edBody");
   if(ES.tab==="E"){
@@ -1566,6 +1581,9 @@ function edDraw(){
     edRows();
   }else if(ES.tab==="S"){
     body.innerHTML=sftHtml();
+  }else if(ES.tab==="C"){
+    if(!CK.r||CK.r.t!==ES.tab)ckCalc();
+    $("edCnt").textContent="";var ksc=body.querySelector(".edw"),kst=ksc?ksc.scrollTop:0;body.innerHTML=ckHtml();ksc=body.querySelector(".edw");if(ksc)ksc.scrollTop=kst;
   }else{
     pvSnap();var pf=EF.filter(function(f){return f[5]}),L=edRows()||edList();
     var opt=function(sel){return pf.map(function(f){return '<option value="'+f[0]+'"'+(f[0]===sel?' selected':'')+'>'+f[1]+'</option>'}).join("")};
@@ -1595,19 +1613,25 @@ function edDraw(){
 (function(){
   var W=$("edWin");
   $("edBtn").onclick=function(){QED=null;ES.on=!ES.on;try{localStorage.setItem("ascEdOn",ES.on?"1":"0")}catch(_){}
-    if(!ES.on&&ES.fade){ES.fade=false;render()}else edDraw();
+    if(!ES.on&&ES.fade){ES.fade=false;render()}else if(ES.tab==="C")render();else edDraw();   // Compare 탭은 플랜 칸의 표시도 같이 바뀜
     if(ES.on)W.scrollIntoView({block:"nearest"})};
-  $("tabE").onclick=function(){ES.tab="E";edDraw()};$("tabP").onclick=function(){ES.tab="P";edDraw()};$("tabS").onclick=function(){ES.tab="S";edDraw()};
+  function tabTo(k){return function(){var was=ckTab();ES.tab=k;if(was||ckTab())render();else edDraw()}}
+  $("tabE").onclick=tabTo("E");$("tabP").onclick=tabTo("P");$("tabS").onclick=tabTo("S");$("tabC").onclick=tabTo("C");
   $("edFade").onchange=function(e){ES.fade=e.target.checked;render()};
   $("edCS").onclick=function(){ES.sort=[];edDraw()};$("edCF").onclick=function(){ES.flt={};edDraw()};
   W.addEventListener("input",function(e){var t=e.target;if(!t.classList.contains("ef"))return;ES.flt[t.dataset.k]=t.value.trim();t.classList.toggle("on",!!t.value.trim());edRows()});
-  W.addEventListener("change",function(e){var id=e.target.id;if(id==="pvR"){ES.pr=e.target.value;edDraw()}else if(id==="pvC"){ES.pc=e.target.value;edDraw()}else if(id==="pvV"){ES.pv=e.target.value;edDraw()}});
+  W.addEventListener("change",function(e){var id=e.target.id,ct=e.target;
+    if(id==="ckCt"){CK.ct=ct.value;render();return}
+    if(id==="ckCw"){CK.cw=ct.checked;render();return}
+    if(id==="pvR"){ES.pr=e.target.value;edDraw()}else if(id==="pvC"){ES.pc=e.target.value;edDraw()}else if(id==="pvV"){ES.pv=e.target.value;edDraw()}});
   W.addEventListener("click",function(e){
     if(e.target.id==="edQ"){QED=null;$("q").value="";st.q="";render();return}
     if(e.target.id==="edMU"||e.target.id==="edMC"){var em=$("edMsg");em.innerHTML="";em.dataset.q=st.q;mailGo(e.target.id==="edMC"?"cod":"urgent",true,em);return}   // 찾은 것 전부로 메일   // 전체 보기: 찾기를 지움 (창은 그대로 둠)
     if(e.target.id==="pvX"){var t=ES.pr;ES.pr=ES.pc;ES.pc=t;edDraw();return}
     if(e.target.id==="pvS"){ES.tab="S";edDraw();return}
     if(e.target.id==="sfCopy"){sftCopy();return}
+    if(e.target.id==="ckCopy"){ckCopy();return}
+    var kg=e.target.closest("tbody tr[data-gb]");if(kg){var gid=BAY2P[+kg.dataset.gb];if(gid)openBay(gid);return}
     var lr=e.target.closest("tbody tr[data-ll]");if(lr){PL.lsel=[+lr.dataset.ll];plDraw();return}      // Shifting 탭에서 아직 LOAD LIST 에 있는 줄 → LOAD LIST 에서 고름
     var th=e.target.closest("thead th[data-k]"),tr=e.target.closest("tbody tr[data-i]"),pc=e.target.closest("[data-pr]");
     if(th&&!e.target.classList.contains("ef")){var k=th.dataset.k,i=-1;ES.sort.forEach(function(s,j){if(s.k===k)i=j});
@@ -1628,6 +1652,70 @@ function edDraw(){
   });
   W.addEventListener("dblclick",function(e){var tr=e.target.closest("tbody tr[data-i]");if(tr&&BOXP[+tr.dataset.i])openBay(BOXP[+tr.dataset.i])});
 })();
+// ---------- Compare 탭 (PIVOT / EDITOR 창): 탭으로 열어 둔 다른 플랜과 견줌 ----------
+// 탭이 켜져 있는 동안만 계산하고, 달라진 컨테이너만 진하게(나머지는 흐리게) + 칸에 작은 표시를 붙임. 플랜 파일은 건드리지 않음(보기 전용).
+// 번호가 같으면 같은 컨테이너, 번호가 없는 쪽이 있으면 같은 자리끼리 짝(PRE PLAN ↔ FINAL).
+var CK={r:null,cw:false,ct:"",copy:null};
+function ckTab(){return ES.on&&ES.tab==="C"?"C":""}
+function ckCalc(){var t=ckTab();CK.r=null;if(!t||!st.plan)return;
+  try{CK.r=ckCmp();CK.r.t=t}catch(e){CK.r={t:t,mk:{},err:String(e&&e.message||e)}}}
+function ckMk(b){return CK.r&&CK.r.mk?CK.r.mk[b.i]||"":""}
+function ckDim(b){return !!(CK.r&&CK.r.any&&!CK.r.mk[b.i])}
+function ckCls(b){var m=ckMk(b);return m?" ck ck"+m.charAt(0):""}
+var CKBADGE={A:"＋",M:"→",C:"Δ",G:"kg"};
+function ckBadge(b){var m=ckMk(b),t=CKBADGE[m]||"";return t?'<span class="ckb">'+t+'</span>':''}
+function ckMini(b){var m=ckMk(b),t={A:"+",M:"→",C:"Δ"}[m]||"";return t?'<i class="mk">'+t+'</i>':''}
+function ckCmpTabs(){var L=[];TABS.forEach(function(T,i){if(i!==CUR&&T&&T.plan&&T.plan.boxes)L.push({i:i,name:T.name||("플랜 "+(i+1)),plan:T.plan,ship:T.ship||""})});return L}
+function ckCmp(){
+  var L=ckCmpTabs(),R={mk:{},list:L,add:[],del:[],mov:[],chg:[],wgt:[],same:0};if(!L.length){R.none=true;return R}
+  var o=L.filter(function(x){return x.name===CK.ct})[0]||L[0];CK.ct=o.name;R.other=o;
+  var A=st.plan.boxes,Bx=o.plan.boxes,byNo={},used={},rest=[];
+  function pos(b){return p6(b.bay,b.row,b.tier)}
+  Bx.forEach(function(b,j){if(b.cntr&&!(b.cntr in byNo))byNo[b.cntr]=j});
+  function diff(a,b){var d=[];if(a.pod!==b.pod)d.push("POD "+b.pod+" → "+a.pod);if(a.pol!==b.pol)d.push("POL "+b.pol+" → "+a.pol);
+    if((a.type||"")!==(b.type||""))d.push("SzTp "+(b.type||"-")+" → "+(a.type||"-"));if(a.fe!==b.fe)d.push("F/E "+b.fe+" → "+a.fe);return d}
+  function put(a,b){var d=diff(a,b),dw=a.kg-b.kg,x={a:a,b:b,d:d,dw:dw};
+    if(pos(a)!==pos(b)){R.mov.push(x);R.mk[a.i]="M"}else if(d.length){R.chg.push(x);R.mk[a.i]="C"}
+    else if(Math.abs(dw)>=1000){R.wgt.push(x);if(CK.cw)R.mk[a.i]="G"}else R.same++}
+  A.forEach(function(a){var j=a.cntr?byNo[a.cntr]:undefined;if(j!==undefined&&!used[j]){used[j]=1;put(a,Bx[j])}else rest.push(a)});
+  var slot={};Bx.forEach(function(b,j){if(!used[j])slot[pos(b)]=j});
+  rest.forEach(function(a){var j=slot[pos(a)];
+    if(j!==undefined&&!used[j]&&(!a.cntr||!Bx[j].cntr)){used[j]=1;put(a,Bx[j])}   // 번호가 없는 쪽이 있으면 같은 자리끼리 짝
+    else{R.add.push({a:a});R.mk[a.i]="A"}});
+  Bx.forEach(function(b,j){if(!used[j])R.del.push({b:b})});
+  var pd={};function cnt(bs,sg){bs.forEach(function(b){var g=pd[b.pod]||(pd[b.pod]={n20:0,n40:0,kg:0});if(b.size===20)g.n20+=sg;else g.n40+=sg;g.kg+=sg*b.kg})}
+  cnt(A,1);cnt(Bx,-1);R.pod=Object.keys(pd).filter(function(p){return pd[p].n20||pd[p].n40}).sort().map(function(p){return {p:p,g:pd[p]}});
+  R.nA=A.length;R.nB=Bx.length;R.any=Object.keys(R.mk).length>0;return R}
+function ckPos(b){return pad(b.bay)+"-"+pad(b.row)+"-"+pad(b.tier)}
+function ckSg(n){return (n>0?"+":n<0?"−":"")+Math.abs(n)}
+function ckHtml(){
+  var R=CK.r,h="",C=[],MAX=600;CK.copy=null;
+  if(!R)return '<div class="msgbox">플랜을 먼저 열어 주세요.</div>';
+  if(R.err)return '<div class="msgbox">계산하지 못했어요 ('+esc(R.err)+').</div>';
+  function tr(attr,cells,cls){return '<tr'+(attr||"")+(cls?' class="'+cls+'"':'')+'>'+cells.map(function(c){return typeof c==="object"?'<td class="n">'+esc(c.v)+'</td>':'<td>'+c+'</td>'}).join("")+'</tr>'}
+  function pk(i){return st.pick.indexOf(i)>=0?"pk":""}
+  if(R.none)return '<div class="msgbox"><b>비교할 플랜을 하나 더 열어 주세요.</b><br>IMPORT PLAN 이나 메일함에서 다른 플랜(예: PRE PLAN 과 FINAL PLAN)을 열면 위쪽에 탭이 생겨요. 그 뒤 이 탭에서 견줄 플랜을 고르면, 지금 보는 플랜에서 달라진 칸만 진하게 보여요.</div>';
+  var tag=function(k){return '<span class="cktag ck'+k+'">'+{A:"추가",R:"삭제",M:"자리 이동",C:"내용 변경",G:"무게"}[k]+'</span>'};
+  h='<div class="pvc"><label>견줄 플랜 (이전 것) <select id="ckCt">'+R.list.map(function(x){return '<option value="'+esc(x.name)+'"'+(x.name===CK.ct?' selected':'')+'>'+esc(x.name)+' ('+x.plan.boxes.length+'개)</option>'}).join("")+'</select></label>'+
+    '<b class="'+(R.add.length+R.del.length+R.mov.length+R.chg.length?"ckbad":"ckok")+'">추가 '+R.add.length+' · 삭제 '+R.del.length+' · 자리 이동 '+R.mov.length+' · 내용 변경 '+R.chg.length+'</b>'+
+    '<span>무게만 1 t 넘게 달라진 것 '+R.wgt.length+'개</span><label class="fo"><input type="checkbox" id="ckCw"'+(CK.cw?" checked":"")+'> 무게 차이도 표에 넣기</label>'+
+    '<button type="button" class="x" id="ckCopy" title="이 표를 복사해요 — 엑셀이나 메일에 붙이면 표가 돼요">리스트 복사</button>'+
+    '<span class="hint">지금 보는 플랜 '+R.nA+'개 ↔ 견줄 플랜 '+R.nB+'개 (같은 것 '+R.same+'개). 칸의 ＋ = 새로 생김, → = 자리 이동, Δ = POD · SzTp 등이 바뀜. 삭제된 것은 지금 플랜에 없어서 표에만 나와요 (줄을 누르면 그 베이가 열려요). 번호가 없는 컨테이너는 같은 자리끼리 견줘요.</span></div>';
+  if(R.pod.length)h+='<div class="cknote">POD별 증감 : '+R.pod.map(function(x){return '<b>'+esc(x.p||"(없음)")+'</b> 20\' '+ckSg(x.g.n20)+' · 40\' '+ckSg(x.g.n40)}).join("   /   ")+'</div>';
+  C.push(["구분","CNTR NO","SZTP","POL","POD","TON","이전 자리","지금 자리","바뀐 내용"]);var rows2="",m=0;
+  function row(k,a,b,d,dw){var x=a||b,dt=(d||[]).slice();if(dw&&Math.abs(dw)>=1000)dt.push("무게 "+(dw>0?"+":"−")+ton(Math.abs(dw))+" t");
+    C.push([{A:"추가",R:"삭제",M:"자리 이동",C:"내용 변경",G:"무게"}[k],x.cntr||"",x.type||"",x.pol,x.pod,ton(x.kg),b?ckPos(b):"",a?ckPos(a):"",dt.join(", ")]);
+    if(m++<MAX)rows2+=tr(a?' data-i="'+a.i+'"':' data-gb="'+b.bay+'"',[tag(k),esc(x.cntr||"(번호 없음)"),esc(x.type||""),esc(x.pol),esc(x.pod),{v:ton(x.kg)},b?ckPos(b):"",a?ckPos(a):"",esc(dt.join(", "))],a?pk(a.i):"")}
+  R.add.forEach(function(x){row("A",x.a,null)});R.del.forEach(function(x){row("R",null,x.b)});
+  R.mov.forEach(function(x){row("M",x.a,x.b,x.d,x.dw)});R.chg.forEach(function(x){row("C",x.a,x.b,x.d,x.dw)});
+  if(CK.cw)R.wgt.forEach(function(x){row("G",x.a,x.b,x.d,x.dw)});
+  h+='<div class="edw"><table class="et ckt"><thead><tr><th>구분</th><th>Cntr No</th><th>SzTp</th><th>POL</th><th>POD</th><th class="n">t</th><th>이전 자리</th><th>지금 자리</th><th>바뀐 내용</th></tr></thead><tbody>'+
+    (m?rows2:'<tr class="more"><td colspan="9">두 플랜이 같아요'+(R.wgt.length?" (무게만 달라진 것 "+R.wgt.length+"개는 위 칸을 켜면 보여요)":"")+'.</td></tr>')+
+    (m>MAX?'<tr class="more"><td colspan="9">… '+(m-MAX)+'줄 더 있어요. ‘리스트 복사’에는 전부 들어가요.</td></tr>':'')+'</tbody></table></div>';
+  $("edCnt").textContent="추가 "+R.add.length+" · 삭제 "+R.del.length+" · 이동 "+R.mov.length+" · 변경 "+R.chg.length;CK.copy=C;return h}
+function ckCopy(){var C=CK.copy;if(!C||!C.length)return;var t=C.map(function(r){return r.join("\t")}).join("\n"),done=function(){say("표 "+(C.length-1)+"줄을 복사했어요. 엑셀이나 메일에 붙여 넣으면 표가 돼요.")};
+  function old(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(_){say("복사하지 못했어요.",true)}a.remove()}
+  try{navigator.clipboard.writeText(t).then(done,old)}catch(_){old()}}
 // ---------- 긴급양하 메일 ----------
 function pickTip(){   // 지정중 버튼에 마우스를 올렸을 때: 고른 컨테이너의 SzTp 별 개수
   var B=st.plan?st.plan.boxes:[],m={},ks,n=0,teu=0;
