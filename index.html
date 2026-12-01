@@ -926,10 +926,127 @@ header.win .body{background:#fff}
 /* 폰 도구 막대 */
 @media (hover:none){[data-skin="new"] .tpl button{border-radius:10px;border-color:var(--edge);background:var(--btn);color:var(--fg)}[data-skin="new"] .tpl button[aria-pressed="true"],[data-skin="new"] .tpl button.on{background:var(--acc);border-color:var(--acc);color:#fff}}
 #skSeg button{padding:6px 14px;font-size:13px}
+/* ===== NEW VERSION 다듬기 (2026-12): 시작 화면과 같은 결 — 옅은 회색 바탕, 흰 납작한 패널, 그림자 대신 얇은 선, 4px 버튼, 주요 동작만 파랑, 짙은 글자, 밑줄 탭.
+   위 NEW VERSION 묶음의 값(색 · 둥글기 · 그림자)을 여기서 덮어씀. 플랜 칸의 포트 색 · 표시는 그대로. ===== */
+:root[data-skin="new"]{
+  --desk:#f4f4f4; --win:#ffffff; --chrome:#f4f4f4; --edge:#d0d1d2; --shade:#d0d1d2; --fg:#171a20; --fg2:#5c5e62;
+  --num:#3e6ae1; --title:#171a20; --title-fg:#ffffff; --acc:#3e6ae1; --acc2:#3457b1; --line:#e2e3e3; --cell:#a2a3a5;
+  --glass:#ffffff; --btn:#f4f4f4; --btn-h:#e2e3e3; --nsoft:#eef1fb; --nink:#3457b1; --np2:#f4f4f4; --nslot:#f4f4f4;
+  --nsh1:none; --nsh2:0 2px 10px rgba(0,0,0,.08); --nsh3:0 18px 48px rgba(0,0,0,.2);
+}
+:root[data-skin="new"][data-theme="dark"]{
+  --desk:#111317; --win:#1b1e24; --chrome:#22262e; --edge:#3a3f49; --shade:#3a3f49; --fg:#f4f5f7; --fg2:#a7abb3;
+  --num:#7da0ff; --title:#f4f5f7; --title-fg:#111317; --acc:#5b82f0; --acc2:#7da0ff; --line:#2b3038; --cell:#5f6672;
+  --glass:#1b1e24; --btn:#262a33; --btn-h:#323743; --nsoft:#20294a; --nink:#b3c6ff; --np2:#22262e; --nslot:#22262e;
+  --nsh1:none; --nsh2:0 2px 10px rgba(0,0,0,.4); --nsh3:0 18px 48px rgba(0,0,0,.6);
+}
+[data-skin="new"] body{letter-spacing:0}
+/* 패널: 테두리 · 그림자 없이 흰 판 */
+[data-skin="new"] .win{border:0;border-radius:8px;box-shadow:none}
+[data-skin="new"] .win>.tb,[data-skin="new"] #sheet .edt{border-radius:8px 8px 0 0;padding:12px 16px;font-weight:600;font-size:14px;letter-spacing:0}
+[data-skin="new"] .win>.body:last-child,[data-skin="new"] .win>.gpw,[data-skin="new"] #edBody,[data-skin="new"] #edBody .edw:last-child,[data-skin="new"] .bwf{border-radius:0 0 8px 8px}
+/* 맨 위 줄: 왼쪽 글자표(자간 넓게) + 메뉴 */
+[data-skin="new"] header.win>.tb{border-bottom:0;padding:14px 18px 0;font-size:13px;font-weight:700;letter-spacing:.3em}
+[data-skin="new"] header.win>.tb small{letter-spacing:.1em;font-size:10.5px;font-weight:500}
+[data-skin="new"] header.win .body{border-radius:0 0 8px 8px;padding:8px 14px 12px}
+[data-skin="new"] #logo{border-radius:6px}[data-skin="new"] .note{border-radius:6px}
+/* 버튼: 회색 바탕 · 테두리 없음 · 4px. 주요 동작만 파랑 */
+[data-skin="new"] .btn,[data-skin="new"] .x,[data-skin="new"] .tb button,[data-skin="new"] .bwin .tb button,[data-skin="new"] .bwf button,[data-skin="new"] #eMsg button,[data-skin="new"] #imgBtn,[data-skin="new"] #v3 .tb button,[data-skin="new"] .mwin .tb button,[data-skin="new"] .askb button,[data-skin="new"] .seg button,[data-skin="new"] #llForm button,[data-skin="new"] .llc button,[data-skin="new"] .owt button,[data-skin="new"] .owf button{
+  border-color:transparent;border-radius:4px;font-weight:500}
+[data-skin="new"] .btn:hover,[data-skin="new"] .x:hover,[data-skin="new"] .tb button:hover,[data-skin="new"] .bwin .tb button:hover,[data-skin="new"] .bwf button:hover,[data-skin="new"] #imgBtn:hover,[data-skin="new"] #v3 .tb button:hover,[data-skin="new"] .mwin .tb button:hover,[data-skin="new"] .askb button:hover,[data-skin="new"] .seg button:hover{background:var(--btn-h);border-color:transparent}
+[data-skin="new"] .btn{padding:8px 16px;font-weight:500;font-size:13.5px}
+[data-skin="new"] .tb button{border-radius:4px;font-weight:500}
+[data-skin="new"] #openBtn,[data-skin="new"] .owf button.go,[data-skin="new"] .seg button[aria-pressed="true"]{background:var(--acc);border-color:transparent;color:#fff;font-weight:600;box-shadow:none}
+[data-skin="new"] #openBtn:hover,[data-skin="new"] .owf button.go:hover{background:var(--acc2);filter:none}
+[data-skin="new"] .owf button.danger{background:#c50f1f;color:#fff}
+[data-skin="new"] #edBtn[aria-pressed="true"],[data-skin="new"] #v3 .tb button[aria-pressed="true"],[data-skin="new"] #v3Btn[aria-pressed="true"],[data-skin="new"] #rcBtn[aria-pressed="true"],[data-skin="new"] .mn.open>.mnb{border-color:transparent;background:var(--fg);color:var(--win)}
+[data-skin="new"] #saveBtn,[data-skin="new"] #bwM{border-color:transparent}[data-skin="new"] #bwC{border-color:transparent}
+[data-skin="new"] #bwX,[data-skin="new"] #v3X,[data-skin="new"] .hwin .tb button{background:transparent;border-color:transparent;color:var(--fg);border-radius:4px;font-size:16px}
+[data-skin="new"] #bwX:hover,[data-skin="new"] #v3X:hover,[data-skin="new"] .hwin .tb button:hover{background:var(--btn-h)}
+[data-skin="new"] .seg{gap:0;background:var(--btn);border-radius:4px;padding:2px}
+[data-skin="new"] .seg button{background:transparent;margin-right:0}
+[data-skin="new"] .seg button:first-child,[data-skin="new"] .seg button:last-child,[data-skin="new"] .seg button:not(:first-child):not(:last-child){border-radius:3px}
+[data-skin="new"] .chips #sortCol{border-radius:4px}
+/* 입력칸: 회색 바탕, 눌렀을 때만 선 */
+[data-skin="new"] #ship,[data-skin="new"] #q,[data-skin="new"] .tb select,[data-skin="new"] .pvc select,[data-skin="new"] .ef,[data-skin="new"] .ei,[data-skin="new"] .mwin .tb select,[data-skin="new"] .mwin .tb input,[data-skin="new"] .plBrush input,[data-skin="new"] .plBrush select,[data-skin="new"] #llForm input,[data-skin="new"] #llForm select,[data-skin="new"] .owr input,[data-skin="new"] .owr select,[data-skin="new"] #mcIn,[data-skin="new"] #cbfPo{
+  border-color:transparent;border-radius:4px;background:var(--btn)}
+[data-skin="new"] #ship:focus,[data-skin="new"] #q:focus,[data-skin="new"] .tb select:focus,[data-skin="new"] .pvc select:focus,[data-skin="new"] .ei:focus,[data-skin="new"] .ef:focus,[data-skin="new"] .owr input:focus{border-color:#8e8e8e;box-shadow:none}
+[data-skin="new"] .owr .inb3 input.bad,[data-skin="new"] .owr .ro input.bad{border-color:#c50f1f}
+/* Summary: 알약 대신 글자만 — 작은 회색 이름, 큰 값 */
+[data-skin="new"] .kv{gap:8px 28px}
+[data-skin="new"] .kv div{background:none;border:0;border-radius:0;padding:0;gap:7px}
+[data-skin="new"] .kv span{font-size:12px}[data-skin="new"] .kv b{font-size:17px;font-weight:600;letter-spacing:0}
+[data-skin="new"] .rot b{color:var(--fg);font-weight:700}
+[data-skin="new"] .chip{border-radius:4px;border-color:var(--line)}[data-skin="new"] .chip.on{box-shadow:0 0 0 2px var(--fg)}
+/* 플랜: 지금 보는 베이 이름표 */
+[data-skin="new"] .mini.cur span{background:var(--fg);color:var(--win);border-radius:3px}
+[data-skin="new"] .hbar,[data-skin="new"] .mbar{background:#6f7277}
+/* 뜨는 창 · 메뉴 */
+[data-skin="new"] #bw,[data-skin="new"] #mailV,[data-skin="new"] #outV,[data-skin="new"] #inbV,[data-skin="new"] #cbfV,[data-skin="new"] #setV,[data-skin="new"] #help{background:rgba(0,0,0,.4)}
+[data-skin="new"] .bwin,[data-skin="new"] .hwin,[data-skin="new"] .mwin,[data-skin="new"] .owin{border:0;border-radius:8px}
+[data-skin="new"] #expMenu,[data-skin="new"] #pkTip,[data-skin="new"] #llBox,[data-skin="new"] #fbox,[data-skin="new"] #v3Tip,[data-skin="new"] .mnp{border-radius:8px}
+[data-skin="new"] .mn:not(.one) .mnp>button{border-radius:4px}
+[data-skin="new"] #llBox .llh{background:var(--fg);color:var(--win)}
+[data-skin="new"] #plStrip{border:0;border-radius:8px;box-shadow:none}
+[data-skin="new"] #rc{border-radius:12px 12px 0 0}[data-skin="new"] #rc .rct{border-radius:11px 11px 0 0;background:var(--fg);color:var(--win)}[data-skin="new"] #rc button{border-radius:6px}
+/* 탭: 밑줄 */
+[data-skin="new"] .etab{gap:20px;padding:0;background:none;border:0;border-radius:0}
+[data-skin="new"] .etab button{border-radius:0;height:30px;padding:0 1px;color:var(--fg2);font-weight:500}
+[data-skin="new"] .etab button:hover{background:none;color:var(--fg)}
+[data-skin="new"] .etab button.on{background:none;color:var(--fg);box-shadow:inset 0 -2px 0 var(--fg);font-weight:600}
+[data-skin="new"] #tabs .tab{border-radius:6px 6px 0 0;border-color:transparent;background:transparent}[data-skin="new"] #tabs .tab.on{background:var(--win);border-color:transparent;box-shadow:inset 0 -2px 0 var(--fg);font-weight:600}
+/* 메일함 */
+[data-skin="new"] .mlc button{border-radius:4px}[data-skin="new"] .mlc button[aria-pressed="true"]{background:var(--btn-h);color:var(--fg);font-weight:600}[data-skin="new"] .mlc button .mlct{color:var(--fg2)}
+[data-skin="new"] .mli .mlsb{color:var(--fg)}
+[data-skin="new"] .mli .fb,[data-skin="new"] .mlb .fb{border-radius:4px;border-color:var(--edge);color:var(--fg)}[data-skin="new"] .mli .fb:hover{background:var(--fg);border-color:var(--fg);color:var(--win)}
+@media (max-width:700px){[data-skin="new"] .mlc button{border-radius:4px}[data-skin="new"] .mlc button[aria-pressed="true"]{background:var(--fg);color:var(--win);border-color:var(--fg)}[data-skin="new"] .mlc button[aria-pressed="true"] .mlct{color:var(--win)}}
+[data-skin="new"] .hwin kbd{border-radius:4px}
+@media (hover:none){[data-skin="new"] .tpl button{border-radius:6px;border-color:transparent}[data-skin="new"] .tpl button[aria-pressed="true"],[data-skin="new"] .tpl button.on{background:var(--fg);border-color:var(--fg);color:var(--win)}}
+[data-skin="new"] .inbR{border-width:1px;border-radius:6px}[data-skin="new"] .own,[data-skin="new"] .owc{border-radius:6px}
+[data-skin="new"] .et thead th,[data-skin="new"] .et.pv th.rh,[data-skin="new"] .et thead tr.efr th,[data-skin="new"] .et.pv .tot,[data-skin="new"] #llT th{font-weight:600}
+/* ===== 시작 화면 (플랜을 열기 전): 화면 전체를 쓰는 한 장 — 얇은 윗줄 · 큰 제목 · 가운데 그림 · 아래 버튼 두 개 ===== */
+#hero{display:none}
+body.empty{padding:0!important;background:linear-gradient(180deg,#ffffff 0%,#f4f6f9 42%,#e4e9f0 100%)!important;background-attachment:fixed!important}
+body.empty .wrap{height:100vh;height:100dvh;min-height:0;gap:0;overflow:hidden}
+body.empty .cr{display:none!important}
+body.empty header.win{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) 0 max(26px,env(safe-area-inset-left,0px))}
+body.empty header.win>.tb{flex:1 1 auto;min-width:0;background:none!important;color:#171a20!important;text-shadow:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;
+  font-size:15px!important;font-weight:700!important;letter-spacing:.34em;align-items:baseline;cursor:default}
+body.empty header.win>.tb small{letter-spacing:.12em;font-size:10.5px;font-weight:500;color:#5c5e62;opacity:1!important}
+body.empty header.win>.body{flex:none;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;gap:4px}
+body.empty header.win .mn[data-mn="plan"],body.empty header.win .mn[data-mn="mail"],body.empty header.win .mn[data-mn="tool"],body.empty #fname,body.empty #logo{display:none!important}
+body.empty header.win .btn{background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;color:#171a20!important;font-weight:600!important;font-size:13.5px!important;padding:7px 14px!important;border-radius:4px!important;height:auto!important;min-height:0}
+body.empty header.win .btn:hover,body.empty header.win .btn[aria-expanded="true"]{background:rgba(0,0,0,.06)!important}
+body.empty header.win .mnp{background:#fff!important;border:1px solid #e2e5ea!important;border-radius:8px!important;box-shadow:0 12px 32px rgba(16,24,40,.14)!important;padding:6px!important}
+body.empty #hero{display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:1 1 auto;min-height:0;text-align:center;color:#171a20;
+  padding:clamp(20px,7vh,84px) 20px calc(clamp(18px,4.5vh,48px) + env(safe-area-inset-bottom,0px));gap:clamp(12px,3vh,28px)}
+#hero h1{margin:0;font-size:clamp(34px,5.4vw,62px);font-weight:600;letter-spacing:.01em;line-height:1.1}
+#hero .hTop p{margin:10px 0 0;font-size:clamp(13px,1.25vw,16px);color:#393c41;letter-spacing:.02em}
+#hero .hLk{margin-top:12px}#hero .hLk button{font:inherit;font-size:13px;color:#393c41;background:none;border:0;border-bottom:1px solid #393c41;padding:0 0 2px;cursor:pointer}#hero .hLk button:hover{border-bottom-width:2px;color:#171a20}
+#hero .hArt{flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}#hero .hTop,#hero .hBot{flex:none}
+#hero .hArt svg{width:100%;height:100%;max-width:1080px;max-height:330px;display:block}
+#hero .hBtns{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center}
+#hero .hBtns button{font:inherit;font-size:14px;font-weight:600;letter-spacing:.03em;width:264px;max-width:86vw;height:42px;border-radius:4px;border:0;cursor:pointer;transition:background .2s,box-shadow .2s}
+#hero .hb1{background:#3e6ae1;color:#fff}#hero .hb1:hover{background:#3457b1}
+#hero .hb2{background:rgba(255,255,255,.9);color:#393c41;box-shadow:inset 0 0 0 1px #d0d5dd}#hero .hb2:hover{background:#fff;box-shadow:inset 0 0 0 2px #393c41}
+#hero .hBtns button:focus-visible,#hero .hLk button:focus-visible{outline:2px solid #171a20;outline-offset:3px}
+#hero .hTip{margin:16px 0 0;font-size:12.5px;color:#5c5e62}#hero .hCr{margin:10px 0 0;font-size:10.5px;letter-spacing:.2em;color:#8e9197;user-select:none;-webkit-user-select:none}
+@media (max-width:700px){body.empty header.win{padding-left:18px;padding-right:10px}body.empty header.win>.tb{font-size:13px!important;letter-spacing:.26em}body.empty header.win>.tb small{display:none}
+  #hero .hBtns{flex-direction:column;align-items:center;gap:10px}#hero .hBtns button{width:min(340px,88vw);height:44px}#hero .hTip{display:none}}
+@media (max-height:520px){body.empty #hero{padding-top:8px;gap:6px}#hero h1{font-size:30px}#hero .hLk,#hero .hTip{display:none}}
+[data-theme="dark"] body.empty{background:linear-gradient(180deg,#0f1115 0%,#171a20 45%,#22262e 100%)!important}
+[data-theme="dark"] body.empty #hero,[data-theme="dark"] body.empty header.win>.tb,[data-theme="dark"] body.empty header.win .btn{color:#f4f5f7!important}
+[data-theme="dark"] body.empty header.win>.tb small,[data-theme="dark"] #hero .hTop p,[data-theme="dark"] #hero .hTip{color:#b4b8c0}
+[data-theme="dark"] #hero .hLk button{color:#d5d8de;border-bottom-color:#d5d8de}[data-theme="dark"] #hero .hLk button:hover{color:#fff}
+[data-theme="dark"] body.empty header.win .btn:hover,[data-theme="dark"] body.empty header.win .btn[aria-expanded="true"]{background:rgba(255,255,255,.1)!important}
+[data-theme="dark"] body.empty header.win .mnp{background:#22262e!important;border-color:#3a3f49!important}
+[data-theme="dark"] #hero .hb2{background:rgba(255,255,255,.1);color:#f4f5f7;box-shadow:inset 0 0 0 1px #5a606c}[data-theme="dark"] #hero .hb2:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 2px #f4f5f7}
+[data-theme="dark"] #hero .hBtns button:focus-visible,[data-theme="dark"] #hero .hLk button:focus-visible{outline-color:#fff}
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb">PLAN VIEWER <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-01 09:04 판</small></div>
+  <header class="win"><div class="tb">PLAN VIEWER <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-01 09:55 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -955,6 +1072,12 @@ header.win .body{background:#fff}
       <input type="file" id="file" accept="application/octet-stream,text/plain,.asc,.edi" hidden>
     </div>
   </header>
+  <section id="hero" aria-label="시작 화면">
+    <div class="hTop"><h1>PLAN VIEWER</h1><p>Container Stowage Plan Viewer</p><div class="hLk"><button type="button" id="heroHelp">단축키 · 도움말</button></div></div>
+    <div class="hArt" aria-hidden="true"><svg viewBox="0 0 1200 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label=""><defs><linearGradient id="hgH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27324a"/><stop offset="1" stop-color="#161d2e"/></linearGradient><radialGradient id="hgS" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="hgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3e7ee"/></linearGradient></defs><ellipse cx="600" cy="296" rx="520" ry="20" fill="url(#hgS)"/><path d="M132 214 H1010 L1092 214 L1050 282 H176 Q140 282 134 250 Z" fill="url(#hgH)"/><path d="M150 268 H1067 L1050 282 H176 Q156 282 150 268 Z" fill="#a8323c"/><path d="M132 214 H1092" stroke="#3a4763" stroke-width="2"/><rect x="196" y="118" width="84" height="96" rx="2" fill="url(#hgW)" stroke="#c9d0da"/><rect x="186" y="104" width="104" height="16" rx="2" fill="#fff" stroke="#c9d0da"/><rect x="196" y="110" width="84" height="4" fill="#2c3a55"/><rect x="204" y="132" width="68" height="3" fill="#b9c2cf"/><rect x="204" y="146" width="68" height="3" fill="#b9c2cf"/><rect x="204" y="160" width="68" height="3" fill="#b9c2cf"/><rect x="204" y="174" width="68" height="3" fill="#b9c2cf"/><rect x="204" y="188" width="68" height="3" fill="#b9c2cf"/><rect x="228" y="72" width="22" height="34" rx="2" fill="#27324a"/><rect x="228" y="80" width="22" height="7" fill="#a8323c"/><path d="M239 72 V52" stroke="#27324a" stroke-width="2"/><path d="M1040 214 V170" stroke="#27324a" stroke-width="2"/><rect x="318.0" y="199.4" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="318.0" y="184.8" width="30" height="13" rx="1.2" fill="#5b8fd9"/><rect x="318.0" y="170.2" width="30" height="13" rx="1.2" fill="#e9c93a"/><rect x="351.4" y="199.4" width="30" height="13" rx="1.2" fill="#2aa79b"/><rect x="351.4" y="184.8" width="30" height="13" rx="1.2" fill="#c9ced6"/><rect x="351.4" y="170.2" width="30" height="13" rx="1.2" fill="#e58f2c"/><rect x="351.4" y="155.6" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="384.8" y="199.4" width="30" height="13" rx="1.2" fill="#8a6fd1"/><rect x="384.8" y="184.8" width="30" height="13" rx="1.2" fill="#d9534f"/><rect x="384.8" y="170.2" width="30" height="13" rx="1.2" fill="#49a35b"/><rect x="384.8" y="155.6" width="30" height="13" rx="1.2" fill="#2aa79b"/><rect x="384.8" y="141.0" width="30" height="13" rx="1.2" fill="#c9ced6"/><rect x="418.2" y="199.4" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="418.2" y="184.8" width="30" height="13" rx="1.2" fill="#5b8fd9"/><rect x="418.2" y="170.2" width="30" height="13" rx="1.2" fill="#e9c93a"/><rect x="418.2" y="155.6" width="30" height="13" rx="1.2" fill="#8a6fd1"/><rect x="418.2" y="141.0" width="30" height="13" rx="1.2" fill="#d9534f"/><rect x="451.6" y="199.4" width="30" height="13" rx="1.2" fill="#e58f2c"/><rect x="451.6" y="184.8" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="451.6" y="170.2" width="30" height="13" rx="1.2" fill="#5b8fd9"/><rect x="451.6" y="155.6" width="30" height="13" rx="1.2" fill="#e9c93a"/><rect x="451.6" y="141.0" width="30" height="13" rx="1.2" fill="#8a6fd1"/><rect x="451.6" y="126.4" width="30" height="13" rx="1.2" fill="#d9534f"/><rect x="485.0" y="199.4" width="30" height="13" rx="1.2" fill="#49a35b"/><rect x="485.0" y="184.8" width="30" height="13" rx="1.2" fill="#2aa79b"/><rect x="485.0" y="170.2" width="30" height="13" rx="1.2" fill="#c9ced6"/><rect x="485.0" y="155.6" width="30" height="13" rx="1.2" fill="#e58f2c"/><rect x="485.0" y="141.0" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="485.0" y="126.4" width="30" height="13" rx="1.2" fill="#5b8fd9"/><rect x="518.4" y="199.4" width="30" height="13" rx="1.2" fill="#e9c93a"/><rect x="518.4" y="184.8" width="30" height="13" rx="1.2" fill="#8a6fd1"/><rect x="518.4" y="170.2" width="30" height="13" rx="1.2" fill="#d9534f"/><rect x="518.4" y="155.6" width="30" height="13" rx="1.2" fill="#49a35b"/><rect x="518.4" y="141.0" width="30" height="13" rx="1.2" fill="#2aa79b"/><rect x="518.4" y="126.4" width="30" height="13" rx="1.2" fill="#c9ced6"/><rect x="561.8" y="199.4" width="30" height="13" rx="1.2" fill="#e58f2c"/><rect x="561.8" y="184.8" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="561.8" y="170.2" width="30" height="13" rx="1.2" fill="#5b8fd9"/><rect x="561.8" y="155.6" width="30" height="13" rx="1.2" fill="#e9c93a"/><rect x="561.8" y="141.0" width="30" height="13" rx="1.2" fill="#8a6fd1"/><rect x="595.2" y="199.4" width="30" height="13" rx="1.2" fill="#c9ced6"/><rect x="595.2" y="184.8" width="30" height="13" rx="1.2" fill="#e58f2c"/><rect x="595.2" y="170.2" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="595.2" y="155.6" width="30" height="13" rx="1.2" fill="#5b8fd9"/><rect x="595.2" y="141.0" width="30" height="13" rx="1.2" fill="#e9c93a"/><rect x="595.2" y="126.4" width="30" height="13" rx="1.2" fill="#8a6fd1"/><rect x="628.6" y="199.4" width="30" height="13" rx="1.2" fill="#d9534f"/><rect x="628.6" y="184.8" width="30" height="13" rx="1.2" fill="#49a35b"/><rect x="628.6" y="170.2" width="30" height="13" rx="1.2" fill="#2aa79b"/><rect x="628.6" y="155.6" width="30" height="13" rx="1.2" fill="#c9ced6"/><rect x="628.6" y="141.0" width="30" height="13" rx="1.2" fill="#e58f2c"/><rect x="628.6" y="126.4" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="662.0" y="199.4" width="30" height="13" rx="1.2" fill="#5b8fd9"/><rect x="662.0" y="184.8" width="30" height="13" rx="1.2" fill="#e9c93a"/><rect x="662.0" y="170.2" width="30" height="13" rx="1.2" fill="#8a6fd1"/><rect x="662.0" y="155.6" width="30" height="13" rx="1.2" fill="#d9534f"/><rect x="662.0" y="141.0" width="30" height="13" rx="1.2" fill="#49a35b"/><rect x="695.4" y="199.4" width="30" height="13" rx="1.2" fill="#c9ced6"/><rect x="695.4" y="184.8" width="30" height="13" rx="1.2" fill="#e58f2c"/><rect x="695.4" y="170.2" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="695.4" y="155.6" width="30" height="13" rx="1.2" fill="#5b8fd9"/><rect x="695.4" y="141.0" width="30" height="13" rx="1.2" fill="#e9c93a"/><rect x="695.4" y="126.4" width="30" height="13" rx="1.2" fill="#8a6fd1"/><rect x="728.8" y="199.4" width="30" height="13" rx="1.2" fill="#2aa79b"/><rect x="728.8" y="184.8" width="30" height="13" rx="1.2" fill="#c9ced6"/><rect x="728.8" y="170.2" width="30" height="13" rx="1.2" fill="#e58f2c"/><rect x="728.8" y="155.6" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="728.8" y="141.0" width="30" height="13" rx="1.2" fill="#5b8fd9"/><rect x="728.8" y="126.4" width="30" height="13" rx="1.2" fill="#e9c93a"/><rect x="762.2" y="199.4" width="30" height="13" rx="1.2" fill="#8a6fd1"/><rect x="762.2" y="184.8" width="30" height="13" rx="1.2" fill="#d9534f"/><rect x="762.2" y="170.2" width="30" height="13" rx="1.2" fill="#49a35b"/><rect x="762.2" y="155.6" width="30" height="13" rx="1.2" fill="#2aa79b"/><rect x="762.2" y="141.0" width="30" height="13" rx="1.2" fill="#c9ced6"/><rect x="805.6" y="199.4" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="805.6" y="184.8" width="30" height="13" rx="1.2" fill="#5b8fd9"/><rect x="805.6" y="170.2" width="30" height="13" rx="1.2" fill="#e9c93a"/><rect x="805.6" y="155.6" width="30" height="13" rx="1.2" fill="#8a6fd1"/><rect x="805.6" y="141.0" width="30" height="13" rx="1.2" fill="#d9534f"/><rect x="839.0" y="199.4" width="30" height="13" rx="1.2" fill="#2aa79b"/><rect x="839.0" y="184.8" width="30" height="13" rx="1.2" fill="#c9ced6"/><rect x="839.0" y="170.2" width="30" height="13" rx="1.2" fill="#e58f2c"/><rect x="839.0" y="155.6" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="872.4" y="199.4" width="30" height="13" rx="1.2" fill="#49a35b"/><rect x="872.4" y="184.8" width="30" height="13" rx="1.2" fill="#2aa79b"/><rect x="872.4" y="170.2" width="30" height="13" rx="1.2" fill="#c9ced6"/><rect x="872.4" y="155.6" width="30" height="13" rx="1.2" fill="#e58f2c"/><rect x="872.4" y="141.0" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="905.8" y="199.4" width="30" height="13" rx="1.2" fill="#e9c93a"/><rect x="905.8" y="184.8" width="30" height="13" rx="1.2" fill="#8a6fd1"/><rect x="905.8" y="170.2" width="30" height="13" rx="1.2" fill="#d9534f"/><rect x="905.8" y="155.6" width="30" height="13" rx="1.2" fill="#49a35b"/><rect x="939.2" y="199.4" width="30" height="13" rx="1.2" fill="#e58f2c"/><rect x="939.2" y="184.8" width="30" height="13" rx="1.2" fill="#24418f"/><rect x="939.2" y="170.2" width="30" height="13" rx="1.2" fill="#5b8fd9"/><rect x="972.6" y="199.4" width="30" height="13" rx="1.2" fill="#49a35b"/><rect x="972.6" y="184.8" width="30" height="13" rx="1.2" fill="#2aa79b"/><rect x="972.6" y="170.2" width="30" height="13" rx="1.2" fill="#c9ced6"/></svg></div>
+    <div class="hBot"><div class="hBtns"><button type="button" class="hb1" id="heroOpen">IMPORT PLAN</button><button type="button" class="hb2" id="heroMail" hidden>메일함</button></div>
+      <p class="hTip">ASC · EDI 파일을 이 화면에 끌어다 놓아도 열려요</p><p class="hCr">copyright by junjae</p></div>
+  </section>
   <div id="tabs" hidden role="tablist" aria-label="열어 둔 플랜"></div>
   <div id="plStrip" hidden><b id="plName"></b><span class="plBrush" hidden>POL<select data-b="pol" aria-label="팔레트 POL"></select><input data-b="pol" maxlength="5" list="palPolL" aria-label="팔레트 POL 직접 입력" hidden><datalist id="palPolL"></datalist> POD<select data-b="pod" aria-label="팔레트 POD"></select><input data-b="pod" maxlength="5" list="palPodL" aria-label="팔레트 POD 직접 입력" hidden><datalist id="palPodL"></datalist> SzTp<select data-b="type" aria-label="팔레트 SzTp"></select> ton<input data-bt="1" maxlength="5" class="w" inputmode="decimal" aria-label="팔레트 무게 톤" title="무게를 톤으로 (예: 14 또는 14.5)">
       <select data-b="fe" aria-label="팔레트 F/E"><option>F</option><option>E</option></select></span><span class="plMsg"></span></div>
@@ -1043,8 +1166,8 @@ header.win .body{background:#fff}
   <div class="mlb" id="mlB"></div></div></div></div>
 <div id="setV" hidden><div class="win hwin" role="dialog" aria-label="설정">
   <div class="tb">설정<span class="sp"></span><button type="button" id="setX" aria-label="닫기">×</button></div>
-  <div class="body"><div class="setr"><b>양식</b><span class="seg" id="skSeg"><button type="button" data-sk="casp">CASP6.9 VERSION</button><button type="button" data-sk="new">NEW VERSION</button></span></div>
-    <p class="seth">CASP6.9 VERSION 은 지금까지 쓰던 모습, NEW VERSION 은 둥근 패널 · 알약 모양 수치 칩의 새 모습이에요. 누르면 바로 바뀌고 이 기기에 기억돼요. 플랜 칸의 포트 색은 같아요.</p>
+  <div class="body"><div class="setr"><b>양식</b><span class="seg" id="skSeg"><button type="button" data-sk="new">NEW VERSION</button><button type="button" data-sk="casp">CASP6.9 VERSION</button></span></div>
+    <p class="seth">NEW VERSION 은 흰 바탕 · 얇은 선 · 납작한 버튼의 새 모습(기본), CASP6.9 VERSION 은 예전에 쓰던 모습이에요. 누르면 바로 바뀌고 이 기기에 기억돼요. 플랜 칸의 포트 색은 같아요.</p>
     <div class="setr"><b>화면 모드</b><span class="seg" id="thSeg"><button type="button" data-th="light">밝게</button><button type="button" data-th="dark">어둡게</button></span></div>
     <p class="seth">고른 모드는 이 기기에 기억돼요. 플랜 칸의 포트 색은 두 모드에서 같아요. ‘이미지로 저장’은 항상 밝은 바탕으로 저장돼요.</p>
     <div class="setr"><b>폰 메일 연결</b> <span id="mcInfo"></span>
@@ -2257,7 +2380,9 @@ var MN=[].slice.call(document.querySelectorAll("header.win .mn"));
 function mnShut(){var was=false;MN.forEach(function(m){var p=m.querySelector(".mnp");if(!p.hidden){if(!m.classList.contains("one"))was=true;p.hidden=true}
   var b=m.querySelector(".mnb");if(b.getAttribute("aria-expanded")!=="false")b.setAttribute("aria-expanded","false")});return was}   // 열려 있던 메뉴가 있었으면 true
 function mnSync(){MN.forEach(function(m){var p=m.querySelector(".mnp"),n=[].filter.call(p.children,function(b){return b.tagName==="BUTTON"&&!b.hidden&&getComputedStyle(b).display!=="none"}).length;
-  m.classList.toggle("one",n===1);m.classList.toggle("none",n===0);if(n<2&&!p.hidden)p.hidden=true})}
+  m.classList.toggle("one",n===1);m.classList.toggle("none",n===0);if(n<2&&!p.hidden)p.hidden=true});
+  var hm=$("heroMail");if(hm)hm.hidden=$("mailBtn").hidden}
+(function(){var o=$("heroOpen");if(!o)return;o.onclick=function(){$("openBtn").click()};$("heroMail").onclick=function(){$("mailBtn").click()};$("heroHelp").onclick=function(){$("helpBtn").click()}})();
 (function(){
   MN.forEach(function(m){var b=m.querySelector(".mnb"),p=m.querySelector(".mnp");
     b.onclick=function(e){e.stopPropagation();var on=p.hidden;mnShut();if(on){p.hidden=false;p.classList.remove("r");if(p.getBoundingClientRect().right>window.innerWidth-4)p.classList.add("r");b.setAttribute("aria-expanded","true")}};
@@ -3985,7 +4110,8 @@ function setTheme(t,keep){t=t==="dark"?"dark":"light";if(t==="dark")document.doc
   [].forEach.call(document.querySelectorAll("#thSeg button"),function(b){b.setAttribute("aria-pressed",b.dataset.th===t)})}
 (function(){var t="light";try{t=localStorage.getItem("ascTheme")||"light"}catch(_){}
   setTheme(window.__STATIC__?"light":t);
-  var sk="casp";try{sk=localStorage.getItem("ascSkin")||"casp"}catch(_){}setSkin(window.__STATIC__?"casp":sk);
+  var sk="new";try{if(localStorage.getItem("ascSkinV")==="2")sk=localStorage.getItem("ascSkin")||"new";else{localStorage.setItem("ascSkinV","2");localStorage.setItem("ascSkin","new")}}catch(_){}   // 2026-12: 새 모습이 기본. 기기마다 한 번만 새 모습으로 바꿔 주고, 그 뒤로는 고른 대로
+  setSkin(window.__STATIC__?"casp":sk);
   $("skSeg").addEventListener("click",function(e){var b=e.target.closest("button[data-sk]");if(b)setSkin(b.dataset.sk,true)});
   if(window.__STATIC__){$("setBtn").hidden=true;return}
   function box(on){var v=$("setV");if(on==null)on=v.hidden;v.hidden=!on}
