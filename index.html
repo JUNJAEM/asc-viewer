@@ -424,6 +424,19 @@ body.planning #gp .m[data-s]{cursor:crosshair}body.planning #gp .m[data-s]:hover
 #llT td,#llT th{padding:2px 6px;border-bottom:1px solid #e3e8f0;text-align:left;white-space:nowrap}#llT th{position:sticky;top:0;background:#eef3fa}
 #llT td.n{text-align:right}.lls{display:inline-block;margin-right:4px;padding:0 4px;border-radius:3px;background:#7a00c8;color:#fff;font-size:10px;font-weight:700;line-height:14px;vertical-align:1px}
 .et.pv td.sfc,.et.pv th.sfc{color:#7a00c8;font-weight:700;background:#f7f0ff}.et.pv td.sfc.z{color:#bbb;font-weight:400;cursor:default}.et.sft td.arr{color:#7a00c8;font-weight:700;text-align:center}
+/* OOG: 넘치는 쪽 분홍 막대(흰 테두리로 어떤 포트 색 위에서도 보임), DEAD 칸 = 빗금, 겹치게 실린 것 = 빨간 점선 */
+.c .ogH,.c .ogP,.c .ogS{position:absolute;background:#e3008c;box-shadow:0 0 0 1px #fff;z-index:2;pointer-events:none}
+.c .ogH{left:0;right:0;top:0;height:4px}.c .ogP{left:0;top:0;bottom:0;width:4px}.c .ogS{right:0;top:0;bottom:0;width:4px}
+.c .ogn{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:7.5px;font-weight:700;line-height:9px;padding:0 3px;background:#e3008c;color:#fff;border-radius:0 0 3px 3px;z-index:2;white-space:nowrap}
+.c.sf .ogn,.c.ck .ogn{top:10px;border-radius:3px}
+.m i.ogH,.m i.ogP,.m i.ogS{background:#e3008c;box-shadow:0 0 0 .5px #fff;z-index:1}
+.m i.ogH{left:0;right:0;top:0;height:2px}.m i.ogP{left:0;top:0;bottom:0;width:2px}.m i.ogS{right:0;top:0;bottom:0;width:2px}
+.c.dd,.m.dd,.lg.dd{background:repeating-linear-gradient(45deg,rgba(227,0,140,.42) 0 2px,transparent 2px 6px),var(--win)}
+.c.dd4,.m.dd4{background:repeating-linear-gradient(45deg,rgba(227,0,140,.2) 0 1px,transparent 1px 7px),var(--win)}
+.c .ddx{font-size:8px;font-weight:700;color:#a0005f;background:var(--win);padding:0 2px;border-radius:2px;line-height:1.2;pointer-events:none}
+.c.ogx,.lg.ogx{outline:3px dashed #e00000;outline-offset:-3px;z-index:3}.m.ogx{outline:2px dashed #e00000;outline-offset:-1px;z-index:2}
+.lg.ogl{box-shadow:inset 3px 0 0 #e3008c,inset 0 3px 0 #e3008c;background:var(--p0,#ddd)}
+[data-theme="dark"] .c .ddx{color:#ff8ad0}
 /* Compare 탭: 달라진 칸은 검은 테두리 + 작은 표시, 나머지는 흐리게 */
 .m.ckA,.m.ckM,.m.ckC,.m.ckG{box-shadow:inset 0 0 0 1.5px #000,inset 0 0 0 2.5px #fff;z-index:1}
 .m i.mk{left:50%;top:50%;transform:translate(-50%,-50%);background:#000;color:#fff;padding:0 1.5px;border-radius:2px;font-size:calc(var(--ms,15px) * .52)}
@@ -916,7 +929,7 @@ header.win .body{background:#fff}
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb">PLAN VIEWER <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-01 08:39 판</small></div>
+  <header class="win"><div class="tb">PLAN VIEWER <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-01 09:04 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -1004,7 +1017,8 @@ header.win .body{background:#fff}
   <div class="tb">도움말<span class="sp"></span><button type="button" id="hX" aria-label="닫기">×</button></div>
   <div class="body"><h4 class="hh">플랜 칸의 표시</h4>
   <div class="hlg"><span><b>H</b> 하이큐빅</span><span><b>R</b> 냉동</span><span><b>E</b> 공컨</span><span><b>T</b> 탱크</span>
-    <span><b style="color:var(--warn)">3</b> 위험물 등급</span><span><b style="color:#7a00c8">S</b> 쉬프팅한 컨테이너</span><span><i class="lg out"></i>선박 구조에 없는 칸</span></div>
+    <span><b style="color:var(--warn)">3</b> 위험물 등급</span><span><b style="color:#7a00c8">S</b> 쉬프팅한 컨테이너</span><span><i class="lg out"></i>선박 구조에 없는 칸</span>
+    <span><i class="lg ogl"></i>OOG — 분홍 막대 = 넘치는 쪽 (위 · 좌현 · 우현)</span><span><i class="lg dd"></i>DEAD — OOG 때문에 못 쓰는 칸</span><span><i class="lg ogx"></i>OOG 와 겹치게 실린 컨테이너</span></div>
   <h4 class="hh">아이폰: 메일 첨부를 바로 열기 (한 번만 설정)</h4>
   <div class="hsc">단축어 앱 ▸ ＋ ▸ 아래 검색창에서 동작을 이름으로 찾아 차례로 넣어요.
     <ol><li><b>아카이브 만들기</b> — 입력: 단축어 입력, 형식 zip</li>
@@ -1101,7 +1115,7 @@ var $=function(id){return document.getElementById(id)};
 var st={plan:null,name:"",example:false,color:"podpol",filter:[],q:"",sel:-1,open:null,ship:"",shipBad:false,pick:[],lines:null,orig:null,eol:"\r\n",plan0:null,saved:""};   // lines·orig: 편집용 원본 줄(바이트 그대로), plan0: 고치기 전 값
 var SHIPS=window.ASC_SHIPS||null;
 var LAYOUT="wrap";   // 플랜을 열면 항상 여러 줄 배열 (2026-11 사용자 요청). 한 줄로 바꾼 것은 그 플랜을 보는 동안만
-var BP={},ORD=[],HITB=[],PANELS={},BOXP={};
+var BP={},ORD=[],HITB=[],PANELS={},BOXP={},OGN={n:0,bad:0};
 // 찾기 결과: QHIT = 찾은 컨테이너(없으면 null), QN = 개수, QED = 찾기가 띄운 PIVOT / EDITOR 창(닫을 때 돌려놓을 탭)
 var QHIT=null,QN=0,QED=null;   // PANELS·BOXP: 긴급양하 메일 그림용 (베이 그림 재료, 컨테이너가 있는 베이)   // Bay Plan 창에 넣을 그림(베이별), 베이 순서, 검색에 걸린 베이들
 // 양하항 색 (색정렬): 양하항이 N개면 이 목록의 앞 N색을 기항 순서대로. 앞 N색이 곧 'N개일 때 가장 잘 구분되는 묶음'
@@ -1356,7 +1370,7 @@ function render(){
     '<div><span>20\' / 40\'</span><b>'+n20+' / '+n40+'</b></div>'+
     '<div><span>TEU</span><b>'+(n20+n40*2)+'</b></div>'+
     '<div><span>무게</span><b>'+Math.round(kg/1000).toLocaleString()+' t</b></div>'+
-    '<div><span>DG</span><b>'+dg+'</b></div><div><span>RF</span><b>'+rf+'</b></div><div><span>Empty</span><b>'+em+'</b></div>'+
+    '<div><span>DG</span><b>'+dg+'</b></div><div><span>RF</span><b>'+rf+'</b></div><div><span>Empty</span><b>'+em+'</b></div>'+'<div id="ogSum"></div>'+
     (nout?'<div><span>구조에 없는 칸</span><b style="color:var(--warn)">'+nout+'</b></div>':'')+'</div>'+
     (SR?'<div class="rot" title="'+esc("전산 포트 스케줄"+(SR.svc?" ("+SR.svc+")":"")+" :  "+SR.calls.map(function(c){return c.p+(c.skip?" 스킵":" "+c.eta)}).join("  →  ")+(rot?"\n파일에 적힌 순서 :  "+rot:""))+'">Port Rotation: '+
         SR.calls.map(function(c){return c.skip?"<s>"+esc(c.p)+"</s>":(!c.next&&c.p===SRP?"<b>"+esc(c.p)+"</b>":esc(c.p))}).join(" › ")+'<small>전산 포트 스케줄 기준</small></div>':(rot?'<div class="rot">Port Rotation: '+esc(rot)+'</div>':''))+
@@ -1391,21 +1405,24 @@ function render(){
   function qHit(b){return QF.hit[b.i]===1}
   QHIT=QF?QF.hit:null;QN=QF?QF.n:0;
   if(!QF&&QED){ES.on=false;ES.tab=QED.tab;QED=null}   // 찾기가 띄웠던 PIVOT / EDITOR 창은 찾기를 지우면 같이 닫힘 (직접 켠 창은 그대로)
-  BP={};ORD=[];HITB=[];PANELS={};BOXP={};
+  BP={};ORD=[];HITB=[];PANELS={};BOXP={};OGN={n:0,bad:0};
   function kc(b){return ' k'+b.pod.replace(/\W/g,"_")+' l'+b.pol.replace(/\W/g,"_")}
   function dimmed(b){return (FD.length&&FD.indexOf(keyOf(b))<0)||(FL.length&&FL.indexOf(b.pol)<0)||(q&&!qHit(b))||(ES.fade&&st.pick.length&&st.pick.indexOf(b.i)<0)||ckDim(b)}
   function marks(b){var d=b.dgno?((P.dg[b.dgno]||[])[0]||{}).cls||"DG":"";   // General Plan 칸 구석 표시 (Bay Plan 과 같은 자리)
     return (b.hc?'<i class="mh">H</i>':'')+(d?'<i class="md">'+esc(d)+'</i>':'')+
       (b.tk||b.fe==="E"?'<i class="me">'+(b.tk?"T":"")+(b.fe==="E"?"E":"")+'</i>':'')+(b.rf?'<i class="mrr">R</i>':'')+ckMini(b)}
   hatches(B,sh).forEach(function(H){
-    var X=panels(H,sh), rs=X.rs, T=X.T, hk=0,teu=0;
+    var X=panels(H,sh), rs=X.rs, T=X.T, hk=0,teu=0, OG=oogHatch(H,rs);
+    function dead(p2,r,t){var y=p2.kind==="f"?p2.f:p2.a,a2=OG.dead[y+"_"+r+"_"+t],a4=OG.dead[p2.h+"_"+r+"_"+t];return a2?{c:" dd",t:a2}:(a4&&p2.kind!=="f"?{c:" dd4",t:a4}:null)}
+    H.boxes.forEach(function(b){if(isOog(b))OGN.n++;if(OG.bad[b.i])OGN.bad++});
     H.boxes.forEach(function(b){hk+=b.kg;teu+=b.size===20?1:2});
     // General Plan (축소)
     GH.push('<div class="gh">'+X.P.map(function(p){
       function line(ts){return ts.map(function(t){return rs.map(function(r){var c=p.cell(r,t);
         if(c.b){var mh=q&&qHit(c.b);
-          return '<div class="m b'+(PP?' pp':'')+(c.f40?' f40':'')+(mh?' hit':'')+(dimmed(c.b)?' dim':'')+(st.pick.indexOf(c.b.i)>=0?' pk':'')+(fromOf(c.b)?' sf':'')+ckCls(c.b)+kc(c.b)+'" data-i="'+c.b.i+'" style="'+sty(c.b)+'">'+marks(c.b)+'</div>'}
-        return c.x?'<div class="m">×</div>':'<div class="m'+(c.slot?'':' n')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+'></div>'}).join("")+'<div class="mt">'+pad(t)+'</div>'}).join("")}
+          return '<div class="m b'+(PP?' pp':'')+(c.f40?' f40':'')+(mh?' hit':'')+(dimmed(c.b)?' dim':'')+(st.pick.indexOf(c.b.i)>=0?' pk':'')+(fromOf(c.b)?' sf':'')+(OG.bad[c.b.i]?' ogx':'')+ckCls(c.b)+kc(c.b)+'" data-i="'+c.b.i+'" style="'+sty(c.b)+'">'+marks(c.b)+ogMarks(c.b,1)+'</div>'}
+        var dz=c.slot&&!c.x?dead(p,r,t):null;
+        return c.x?'<div class="m">×</div>':'<div class="m'+(c.slot?'':' n')+(dz?dz.c:'')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+'></div>'}).join("")+'<div class="mt">'+pad(t)+'</div>'}).join("")}
       var mrow=rs.map(function(r){return '<div class="mr">'+pad(r)+'</div>'}).join("")+'<div class="mr"></div>';
       return '<button type="button" class="mini'+(p.id===st.open?' cur':'')+'" data-go="'+p.id+'" aria-label="BAY '+p.name+'"><span>BAY '+p.name+'</span><div class="mg" style="--n:'+rs.length+'">'+
         mrow+line(T.D)+(T.D.length&&T.H.length?'<div class="mbar"></div>':'')+line(T.H)+mrow+'</div></button>'}).join("")+'</div>');
@@ -1416,13 +1433,14 @@ function render(){
         return '<div class="sw'+(s?'':' z')+'">'+(s?ton(s):'0')+'</div>'}).join("")+'<div class="sw">t</div>'}
       function tierRows(ts){return ts.map(function(t){return rs.map(function(r){
         var c=p.cell(r,t),b=c.b;
-        if(!b)return c.x?'<div class="c xx">×</div>':'<div class="c'+(!c.slot?' no':c.slot===3?' rp':'')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+'></div>';
+        var dz=!b&&c.slot&&!c.x?dead(p,r,t):null;
+        if(!b)return c.x?'<div class="c xx">×</div>':'<div class="c'+(!c.slot?' no':c.slot===3?' rp':'')+(dz?dz.c:'')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+(dz?' title="'+esc((dz.c===" dd4"?"40' 는 못 싣는 칸 — ":"못 쓰는 칸(DEAD) — ")+dz.t.join(" / "))+'"':'')+'>'+(dz?'<span class="ddx">'+(dz.c===" dd4"?"40' ✕":"DEAD")+'</span>':'')+'</div>';
         var fr=fromOf(b);
         var cls="c b"+(PP?" pp":"")+(c.f40?" f40":"")+(c.out?" out":"")+kc(b), hit=q&&qHit(b);
-        if(hit){cls+=" hit";hits++} if(dimmed(b))cls+=" dim"; if(b.i===st.sel)cls+=" sel"; if(st.pick.indexOf(b.i)>=0)cls+=" pk"; if(st.lines&&st.lines[b.li]!==st.orig[b.li])cls+=" ed"; if(fr)cls+=" sf"; cls+=ckCls(b);
+        if(hit){cls+=" hit";hits++} if(dimmed(b))cls+=" dim"; if(b.i===st.sel)cls+=" sel"; if(st.pick.indexOf(b.i)>=0)cls+=" pk"; if(st.lines&&st.lines[b.li]!==st.orig[b.li])cls+=" ed"; if(fr)cls+=" sf"; cls+=ckCls(b); var og=isOog(b),ob=OG.bad[b.i]; if(og)cls+=" og"; if(ob)cls+=" ogx";
         if(!(b.i in BOXP))BOXP[b.i]=p.id;
         var d=b.dgno?((P.dg[b.dgno]||[])[0]||{}).cls||"DG":"";
-        return '<button type="button" class="'+cls+'" data-i="'+b.i+'" style="'+sty(b)+'" aria-label="'+esc(b.cntr+" "+b.pod)+'">'+
+        return '<button type="button" class="'+cls+'" data-i="'+b.i+'" style="'+sty(b)+'" aria-label="'+esc(b.cntr+" "+b.pod)+'"'+(og||ob?' title="'+esc((og?ogTxt(b):"")+(ob?(og?"\n":"")+"✗ "+ob:""))+'"':'')+'>'+ogMarks(b,0)+
           (fr?'<span class="sfm" title="쉬프팅: 원래 자리 '+p6d(fr)+'">S</span>':'')+ckBadge(b)+(b.hc?'<span class="h">H</span>':'')+(d?'<span class="dgm">'+esc(d)+'</span>':'')+(b.rf?'<span class="r">R</span>':'')+(b.tk||b.fe==="E"?'<span class="e">'+(b.tk?"T":"")+(b.fe==="E"?"E":"")+'</span>':'')+
           '<span class="w">'+ton(b.kg)+'</span><span class="p">'+esc(st.color==="line"?(b.line||"-").slice(0,4):PP?b.pol:b.pod)+'</span></button>'
       }).join("")+'<div class="tl">'+pad(t)+'</div>'}).join("")}
@@ -1458,6 +1476,7 @@ function render(){
   if(st.saved){nt.hidden=false;nt.className="note";nt.textContent=st.saved}
   $("ship").value=st.ship;
   BAY2P={};ORD.forEach(function(id){var nm=PANELS[id].p.name.match(/\d+/g)||[];nm.forEach(function(n){if(!(+n in BAY2P))BAY2P[+n]=id})});
+  var oe=$("ogSum");if(oe){if(OGN.n||OGN.bad)oe.innerHTML='<span>OOG</span><b>'+OGN.n+(OGN.bad?' <small style="color:var(--warn)" title="DEAD 칸에 실렸거나, 폭 · 높이 초과 화물과 겹치는 컨테이너예요. 플랜에서 빨간 테두리로 보여요">✗ 겹침 '+OGN.bad+'</small>':'')+'</b>';else oe.remove()}
   pvSnap(); edDraw(); pickFlag(); if(!$("v3").hidden)v3Build();
 }
 
@@ -1496,6 +1515,7 @@ var EF=[   // [키, 제목, 숫자?, 값, 목록에 보임?, 피벗 항목?]
   ["kg","WGT",1,function(b){return b.kg},1,0],
   ["fe","FE",0,function(b){return b.fe},1,1],
   ["lab","CGT",0,function(b){return b.lab||""},1,1],
+  ["oog","OOG",0,function(b){return ogShort(b)},1,0],
   ["temp","RF",0,function(b){return evOf(b,"temp")},1,1],
   ["imdg","IMDG",0,function(b){return dg0(b).cls||""},1,1],
   ["un","UNNO",0,function(b){return dg0(b).un||""},1,1],
@@ -1718,6 +1738,76 @@ function ckHtml(){
 function ckCopy(){var C=CK.copy;if(!C||!C.length)return;var t=C.map(function(r){return r.join("\t")}).join("\n"),done=function(){say("표 "+(C.length-1)+"줄을 복사했어요. 엑셀이나 메일에 붙여 넣으면 표가 돼요.")};
   function old(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(_){say("복사하지 못했어요.",true)}a.remove()}
   try{navigator.clipboard.writeText(t).then(done,old)}catch(_){old()}}
+// ---------- OOG (폭 · 높이 초과 화물: 플랫랙 · 오픈탑 · BREAK BULK) ----------
+// 파일의 OverDim(높이 H · 좌현 P · 우현 S · 앞 F · 뒤 A, cm)과 화물 구분(AK · OG · BB)으로 그림.
+//  · 폭 초과 쪽의 옆 칸, 높이 초과 화물의 윗 칸은 못 쓰는 칸(DEAD). 폭이 한 칸(244cm)보다 더 나오면 그만큼 여러 칸.
+//  · 폭 초과 화물 둘이 가운데 빈 칸을 같이 쓰는 것은 됨 — 마주 보는 두 초과 폭의 합이 그 칸(들)의 폭 안에 들어올 때만.
+//    (실제 플랜 219개: 폭 초과 쪽 옆 칸은 787번 모두 비어 있었고, 가운데 한 칸을 같이 쓴 것이 152번 · 합은 최대 176cm)
+//  · 바로 옆 칸에 붙여 싣는 것, DEAD 칸에 싣는 것, 높이 초과 화물 위에 싣는 것은 막음. 이미 그렇게 실려 있는 플랜은 빨갛게 표시.
+var OGW=244;
+function ogv(b){return (b&&b.ov)||[0,0,0,0,0]}
+function ogE(w){return Math.min(w>0?w:0,OGW)}   // 계산에 쓰는 초과 폭: 한 칸(244cm)까지만 봄 — 파일에 380 처럼 한 칸보다 크게 적힌 것은 실제 플랜에서 두 칸 건너에 컨테이너가 실려 있었음(단위를 잘못 적은 것으로 보임)
+function isOog(b){var v=ogv(b);return v[0]>0||v[1]>0||v[2]>0||v[3]>0||v[4]>0||/^(AK|OG|BB)$/.test(b.lab||"")}
+function ogPos(b){return pad(b.bay)+"-"+pad(b.row)+"-"+pad(b.tier)}
+function ogTxt(b){var v=ogv(b),o=[];if(v[0]>0)o.push("높이 +"+v[0]);if(v[1]>0)o.push("좌현 +"+v[1]);if(v[2]>0)o.push("우현 +"+v[2]);if(v[3]>0)o.push("앞 +"+v[3]);if(v[4]>0)o.push("뒤 +"+v[4]);
+  return (b.lab==="BB"?"BREAK BULK":"OOG")+(o.length?" : "+o.join(" · ")+" cm":" (초과 치수 없음)")+(v[1]>OGW||v[2]>OGW?"\n(한 칸 폭 "+OGW+"cm 보다 큰 값이 적혀 있어요 — 단위를 확인해 주세요. 옆 한 칸만 못 쓰는 칸으로 봤어요)":"")}
+function ogShort(b){var v=ogv(b),o=[];if(v[0]>0)o.push("H"+v[0]);if(v[1]>0)o.push("P"+v[1]);if(v[2]>0)o.push("S"+v[2]);if(v[3]>0)o.push("F"+v[3]);if(v[4]>0)o.push("A"+v[4]);return o.join(" ")||(isOog(b)?(b.lab||"OOG"):"")}
+// 해치 하나(H.boxes, 로우 순서 rs = 좌현 … 우현)의 DEAD 칸과 잘못 실린 컨테이너
+function oogHatch(H,rs){
+  var G={dead:{},bad:{}},h=H.h,f=h-1,a=h+1,ix={},L=H.boxes.filter(function(b){var v=ogv(b);return v[0]>0||v[1]>0||v[2]>0});
+  if(!L.length)return G;
+  rs.forEach(function(r,i){ix[r]=i});
+  var at={};H.boxes.forEach(function(b){var k=b.row+"_"+b.tier;(at[k]=at[k]||[]).push(b)});
+  function lap(x,y){return x.bay===y.bay||x.bay===h||y.bay===h}
+  function kill(b,row,tier,txt){(b.bay===h?[h,f,a]:[b.bay,h]).forEach(function(y){var k=y+"_"+row+"_"+tier;(G.dead[k]=G.dead[k]||[]).push(txt)})}
+  function bad(b,t){G.bad[b.i]=(G.bad[b.i]?G.bad[b.i]+" / ":"")+t}
+  L.forEach(function(b){var v=ogv(b),i=ix[b.row];if(i===undefined)return;
+    [[-1,v[1],"좌현"],[1,v[2],"우현"]].forEach(function(d){var w=d[1];if(!(w>0))return;
+      var r=rs[i+d[0]],we=ogE(w);if(r!==undefined){kill(b,r,b.tier,ogPos(b)+" 의 "+d[2]+" 폭 초과 "+w+"cm");if(v[0]>0)kill(b,r,b.tier+2,ogPos(b)+" 의 폭 · 높이 초과")}
+      for(var j=i+d[0],gap=0;j>=0&&j<rs.length&&gap<=3;j+=d[0],gap++)(at[rs[j]+"_"+b.tier]||[]).forEach(function(u){if(!lap(u,b))return;
+        var uo=ogE(d[0]<0?ogv(u)[2]:ogv(u)[1]);if(we+uo<=gap*OGW)return;
+        if(gap===0){bad(u,uo>0?"폭 초과 화물끼리 바로 옆 칸에 실림 ("+ogPos(b)+")":ogPos(b)+" 의 폭 초과 때문에 못 쓰는 칸(DEAD)에 실림");bad(b,"폭 초과 쪽 옆 칸에 컨테이너가 있음 ("+ogPos(u)+")")}
+        else{var t="가운데 "+gap+"칸을 같이 쓰기에는 두 폭 초과의 합 "+(we+uo)+"cm 가 큼 (한 칸 "+OGW+"cm)";bad(u,t+" — "+ogPos(b));bad(b,t+" — "+ogPos(u))}})});
+    if(v[0]>0){kill(b,b.row,b.tier+2,ogPos(b)+" 의 높이 초과 "+v[0]+"cm");
+      (at[b.row+"_"+(b.tier+2)]||[]).forEach(function(u){if(lap(u,b)){bad(u,ogPos(b)+" 의 높이 초과 때문에 못 쓰는 칸(DEAD)에 실림");bad(b,"높이 초과 화물 위에 컨테이너가 있음 ("+ogPos(u)+")")}})}});
+  return G}
+// 칸에 붙는 표시: 넘치는 쪽에 막대(위 = 높이, 왼쪽 = 좌현, 오른쪽 = 우현) + 화물 구분
+function ogMarks(b,mini){if(!isOog(b))return "";var v=ogv(b),t=mini?"i":"span";
+  return (v[0]>0?'<'+t+' class="ogH"></'+t+'>':'')+(v[1]>0?'<'+t+' class="ogP"></'+t+'>':'')+(v[2]>0?'<'+t+' class="ogS"></'+t+'>':'')+
+    (mini?'':'<span class="ogn">'+esc(b.lab==="BB"?"BB":b.lab==="OG"?"OG":b.lab==="AK"?"AK":"OOG")+'</span>')}
+// 그 자리에 싣는 것을 OOG 때문에 못 하는 까닭 ("" = 됨). it = 놓으려는 컨테이너(폭 · 높이 초과가 있을 수 있음), O = 지금 실려 있는 것들
+function oogWhy(is40,H,bay,row,tier,O,it){
+  var P=H&&PANELS[H.id],rs=P&&P.rs;if(!rs)return "";var i=rs.indexOf(row);if(i<0)return "";
+  var B=is40?[H.h,H.f,H.a]:[bay,H.h],tv=ogv(it);
+  function at(r,t){var o=[];if(r===undefined)return o;B.forEach(function(y){var u=O[y+"_"+r+"_"+t];if(u)o.push(u)});return o}
+  for(var q=0;q<2;q++){var d=q?1:-1,w=ogE(q?tv[2]:tv[1]);
+    for(var j=i+d,gap=0;j>=0&&j<rs.length&&gap<=3;j+=d,gap++){var U=at(rs[j],tier);
+      for(var k=0;k<U.length;k++){var uo=ogE(d<0?ogv(U[k])[2]:ogv(U[k])[1]);if(w+uo<=gap*OGW)continue;
+        if(gap===0)return uo>0&&w>0?"폭 초과 화물끼리는 바로 옆 칸에 못 실음":uo>0?"옆 OOG 의 폭 초과 때문에 못 쓰는 칸(DEAD)":"폭 초과 쪽 옆에 컨테이너가 있어 못 실음";
+        return "OOG 끼리 가운데 칸을 같이 쓰기에는 폭 초과의 합이 큼 ("+(w+uo)+"cm > "+gap*OGW+"cm)"}
+}
+    var D=at(rs[i+d],tier-2);for(k=0;k<D.length;k++){var dv=ogv(D[k]);if(dv[0]>0&&(d<0?dv[2]:dv[1])>0)return "옆 아래 OOG 의 폭 · 높이 초과 때문에 못 쓰는 칸(DEAD)"}}
+  var Lo=at(row,tier-2);for(k=0;k<Lo.length;k++)if(ogv(Lo[k])[0]>0)return "밑의 OOG 가 높이 초과라 그 위에 못 실음(DEAD)";
+  if(tv[0]>0&&at(row,tier+2).length)return "높이 초과 화물은 위에 컨테이너가 있는 칸에 못 실음";
+  return ""}
+// 전산 CBF 의 OOG 내역(줄마다 LINE · POD · FR20/FR40/OT20/OT40/SR40 개수 · OWL/OWR/OH/OL cm · 무게)을 LOAD LIST 의 컨테이너에 입힘.
+// CBF 수량에 맞춰 만들어진 줄 가운데 같은 양하항 · 같은 크기의 것을 그 개수만큼 플랫랙/오픈탑으로 바꾸고 초과 치수를 넣음 → 그릴 때 DEAD 규칙이 그대로 적용됨.
+function ogNum(v){v=String(v==null?"":v).trim();return /^\d+(\.\d+)?$/.test(v)?Math.round(+v):0}
+function cbfOog(S){
+  var rows=(S&&S.d&&S.d.oog)||[],port=S.id.port,n=0;if(!rows.length||!st.ll||!st.plan)return 0;
+  var K=[["FR20",20,"PC"],["FR40",40,"PC"],["OT20",20,"UT"],["OT40",40,"UT"],["SR40",40,"PC"]];
+  rows.forEach(function(r){var pod=cbPod(String(r.POD||"")),line=String(r.LINE||""),ov=[ogNum(r.OH),ogNum(r.OWL),ogNum(r.OWR),0,0],ol=ogNum(r.OL),units=0;
+    if(ol){ov[3]=Math.ceil(ol/2);ov[4]=Math.floor(ol/2)}
+    K.forEach(function(k){units+=ogNum(r[k[0]])});if(!units)return;var kg=ogNum(r.WGT)?Math.min(99999,Math.round(ogNum(r.WGT)/units)):0;
+    K.forEach(function(k){var need=ogNum(r[k[0]]);if(!need)return;
+      function mine(b){return String(b.pol).slice(-3)===port&&cbPod(b.pod)===pod&&b.size===k[1]}
+      function same(b){return mine(b)&&(b.line||"")===line&&String(b.type).slice(2)===k[2]&&ogv(b).join()===ov.join()}
+      need-=st.plan.boxes.filter(same).length+st.ll.filter(function(e){return same(e.b)}).length;
+      for(;need>0;need--){var c=st.ll.filter(function(e){return e.cbf&&!e.og&&mine(e.b)&&e.b.fe!=="E"&&!isOog(e.b)});
+        var e=c.filter(function(x){return (x.b.line||"")===line&&!x.b.hc})[0]||c.filter(function(x){return (x.b.line||"")===line})[0]||c.filter(function(x){return !x.b.hc})[0]||c[0];if(!e)break;
+        var f=plFields({pol:e.b.pol,pod:e.b.pod,type:(k[1]===20?"2":"4")+(e.b.hc?"5":"2")+k[2],kg:String(kg||e.b.kg),fe:"F",line:line||e.b.line});if(typeof f==="string")break;
+        f.ov=ov.slice();f.lab="AK";e.b=mkObj(f);e.og=1;n++}})});
+  return n}
 // ---------- 긴급양하 메일 ----------
 function pickTip(){   // 지정중 버튼에 마우스를 올렸을 때: 고른 컨테이너의 SzTp 별 개수
   var B=st.plan?st.plan.boxes:[],m={},ks,n=0,teu=0;
@@ -2546,7 +2636,8 @@ function plSay(m,err){[].forEach.call(document.querySelectorAll(".plMsg"),functi
   var t=$("tpM");t.textContent=m||"";t.className="tpm"+(err?" err":"");t.hidden=!m;clearTimeout(PL.tm);if(m)PL.tm=setTimeout(function(){t.hidden=true},err?6000:4000)}
 function occMap(skip){var m={};st.plan.boxes.forEach(function(b){if(!skip||skip.indexOf(b)<0)m[b.bay+"_"+b.row+"_"+b.tier]=b});return m}
 function hasSlot(bay,row,tier){var sh=curShip();if(!sh)return null;var S=slotsOf(sh,bay);return S?!!S[row+"_"+tier]:null}
-function whyNot(is40,H,bay,row,tier,O){   // 그 크기의 컨테이너를 거기 못 싣는 까닭 ("" = 실어도 됨)
+function whyNot(is40,H,bay,row,tier,O,it){return whyNot0(is40,H,bay,row,tier,O)||oogWhy(is40,H,bay,row,tier,O,it)}   // it = 놓으려는 컨테이너 (OOG 규칙에 그 초과 치수가 쓰임)
+function whyNot0(is40,H,bay,row,tier,O){   // 그 크기의 컨테이너를 거기 못 싣는 까닭 ("" = 실어도 됨)
   var k=row+"_"+tier,kb=row+"_"+(tier-2),h=H.h,f=H.f,a=H.a;
   if(is40){if(hasSlot(h,row,tier)===false)return "40' 를 실을 수 없는 칸";
     if(O[h+"_"+k]||O[f+"_"+k]||O[a+"_"+k])return "이미 실려 있는 칸";
@@ -2570,7 +2661,7 @@ function plFields(f){   // 팔레트·로드리스트 추가 칸 검사. 틀리�
   if(!/^[A-Z0-9]{0,8}$/.test(line))return "OPR 은 영문·숫자 8자 이내로 넣어 주세요.";
   return {pol:pol.slice(-3),pod:pod.slice(-3),pol5:pol.length===5?pol:"",pod5:pod.length===5?pod:"",type:type,kg:+kg,fe:u(f.fe)==="E"?"E":"F",line:line}}
 function mkObj(f){   // 조건만으로 컨테이너 하나 만들기 (번호는 비움 — cCASP 팔레트도 번호 없이 만듦)
-  var o={bay:1,row:0,tier:82,cntr:"",line:f.line,pol:f.pol,pod:f.pod,dest:"",type:f.type,kg:f.kg,fe:f.fe,lab:"",ov:[0,0,0,0,0],temp:"",rf:false,dgno:"",pol5:f.pol5||port5(f.pol),pod5:f.pod5||port5(f.pod)};
+  var o={bay:1,row:0,tier:82,cntr:"",line:f.line,pol:f.pol,pod:f.pod,dest:"",type:f.type,kg:f.kg,fe:f.fe,lab:f.lab||"",ov:f.ov||[0,0,0,0,0],temp:"",rf:false,dgno:"",pol5:f.pol5||port5(f.pol),pod5:f.pod5||port5(f.pod)};
   var b=parseAsc("$609\n"+ascRow(o,1,"")).boxes[0];delete b.li;b.nw=1;return b}
 function nextSerial(){var m=0;st.lines.forEach(function(l){if(/^\d{6} /.test(l)){var n=+l.slice(177,182);if(n>m)m=n}});return m+1}
 function insAt(){for(var i=1;i<st.lines.length;i++)if(st.lines[i].indexOf("***")===0)return i;var n=st.lines.length;while(n>1&&st.lines[n-1]==="")n--;return n}
@@ -2601,13 +2692,13 @@ function plTargets(G,is40){var T=[],seen={};   // G = [{p: 그 베이 화면, ce
   G.forEach(function(g){var p=g.p;g.cells.forEach(function(c){var bay=is40?p.h:(p.kind==="f"?p.f:p.a),k=bay+"_"+c.row+"_"+c.tier;
     if(!seen[k]){seen[k]=1;T.push({H:p,bay:bay,row:c.row,tier:c.tier})}
     if(PL.mir==="2FA"&&!is40){var b2=bay===p.f?p.a:p.f,k2=b2+"_"+c.row+"_"+c.tier;if(!seen[k2]){seen[k2]=1;T.push({H:p,bay:b2,row:c.row,tier:c.tier,mir:1})}}})});return T}
-function plRun(G,is40,next,skip,word){   // 돌려주는 값 = 놓은 개수   // 자리마다 검사하고, next() 가 주는 것을 하나씩 놓음
+function plRun(G,is40,next,skip,word,it){   // 돌려주는 값 = 놓은 개수   // 자리마다 검사하고, next() 가 주는 것을 하나씩 놓음. it = 놓는 컨테이너(팔레트)
   var T=plTargets(G,is40),O=occMap(skip),done=0,why={},pushed=false;
-  for(var k=0;k<T.length;k++){var t=T[k],w=whyNot(is40,t.H,t.bay,t.row,t.tier,O);
+  for(var k=0;k<T.length;k++){var t=T[k],w=whyNot(is40,t.H,t.bay,t.row,t.tier,O,it);
     if(w){if(!t.mir)why[w]=(why[w]||0)+1;continue}
     var put=next(done);if(!put)break;
     if(!pushed){pushUndo();pushed=true}
-    put(t);O[t.bay+"_"+t.row+"_"+t.tier]={};done++}
+    put(t);O[t.bay+"_"+t.row+"_"+t.tier]={ov:ogv(it)};done++}
   var no=Object.keys(why).map(function(w2){return w2+" "+why[w2]+"곳"}).join(", ");
   if(done)plDone(word+" "+done+" VAN."+(no?" 건너뛴 자리: "+no+".":"")+" Alt + 3 으로 되돌릴 수 있어요.");
   else plSay(no?"실을 수 있는 자리가 없어요 ("+no+").":"빈 칸을 누르거나 끌어 주세요.",true);
@@ -2623,16 +2714,16 @@ var PLRULE={"밑이 비어 있는 칸":1,"40' 위에 20' 는 못 실음":1};
 function plRunMix(G,items,sizeOf,place,skip){
   var O=occMap(skip),done=[],miss=[],why={},pushed=false;
   [false,true].forEach(function(is40){var L=items.filter(function(x){return (sizeOf(x)===40)===is40});if(!L.length)return;var T=plTargets(G,is40),n=0;
-    for(var k=0;k<T.length&&n<L.length;k++){var t=T[k],w=whyNot(is40,t.H,t.bay,t.row,t.tier,O);
+    for(var k=0;k<T.length&&n<L.length;k++){var t=T[k],itb=L[n]&&L[n].b&&L[n].b.ov?L[n].b:L[n],w=whyNot(is40,t.H,t.bay,t.row,t.tier,O,itb);
       if(w){why[w]=(why[w]||0)+1;if(PLRULE[w])miss.push(L[n++]);continue}
       if(!pushed){pushUndo();pushed=true}
-      place(L[n],t);done.push(L[n]);O[t.bay+"_"+t.row+"_"+t.tier]={};n++}});
+      place(L[n],t);done.push(L[n]);O[t.bay+"_"+t.row+"_"+t.tier]={ov:ogv(itb)};n++}});
   return {done:done,skip:miss,no:Object.keys(why).map(function(w2){return w2+" "+why[w2]+"곳"}).join(", ")}}
 function f604(){return !!st.lines&&(st.lines[0]||"").indexOf("$604")===0}
 function plPaint(G){
   var f=plFields(PL.brush);if(typeof f==="string")return plSay(f,true);
   if(f604())return plSay("옛 CASP($604) 파일에는 새 컨테이너를 만들 수 없어요. 이동·교체만 돼요.",true);
-  var o=mkObj(f);plRun(G,o.size===40,function(){return function(t){addBox(o,t,null)}},null,"팔레트로 실은 컨테이너")}
+  var o=mkObj(f);plRun(G,o.size===40,function(){return function(t){addBox(o,t,null)}},null,"팔레트로 실은 컨테이너",o)}
 function plLoad(G){
   var sel=(st.ll||[]).filter(function(e){return PL.lsel.indexOf(e.id)>=0}).sort(function(a,b){return b.b.kg-a.b.kg});
   if(!sel.length)return plSay("LOAD LIST 에서 실을 컨테이너를 먼저 골라 주세요.",true);
@@ -2660,9 +2751,9 @@ function plMove(G,list,rob){   // rob = ROB(이 포트에서 싣지 않은 것)�
   if(mir&&tw.size){var going=[];moved.forEach(function(b){if(tw.has(b))going.push(tw.get(b))});
     var O=occMap(mv.concat(going));mv.forEach(function(b){var t=to.get(b);if(t)O[t.bay+"_"+t.row+"_"+t.tier]={};else O[b.bay+"_"+b.row+"_"+b.tier]=b});   // 고른 것들이 옮겨 간 뒤의 모습
     moved.slice().sort(function(x,y){return to.get(x).tier-to.get(y).tier}).forEach(function(b){var o=tw.get(b);if(!o)return;var t=to.get(b),t2={H:t.H,bay:pr[t.bay],row:t.row,tier:t.tier};
-      var w=t2.bay==null?"짝 베이 없음":whyNot(false,t2.H,t2.bay,t2.row,t2.tier,O);
+      var w=t2.bay==null?"짝 베이 없음":whyNot(false,t2.H,t2.bay,t2.row,t2.tier,O,o);
       if(w){twNo++;O[o.bay+"_"+o.row+"_"+o.tier]=o;return}
-      setPos(o,t2);O[t2.bay+"_"+t2.row+"_"+t2.tier]={};twOk.push(o)})}
+      setPos(o,t2);O[t2.bay+"_"+t2.row+"_"+t2.tier]={ov:ogv(o)};twOk.push(o)})}
   var allMoved=moved.concat(twOk),rest=all.filter(function(b){return allMoved.indexOf(b)<0}).map(function(b){return st.lines?b.li:b});
   plDone("옮긴 컨테이너 "+allMoved.length+" VAN ("+vanSum(allMoved).join(", ")+")"+(twOk.length?" — 2F/A 짝 "+twOk.length+" VAN 포함":"")+"."+(twNo?" 짝 "+twNo+" VAN 은 반대쪽 자리가 안 돼서 그대로 뒀어요.":"")+(left?" 못 옮긴 "+left+" VAN 은 지정된 채로 있어요"+(R.skip.length?" (그중 "+R.skip.length+" VAN 은 놓으려던 칸이 규칙에 걸려 건너뜀)":"")+" — 빈 칸을 다시 끌어 주세요.":"")+(R.no?" 지나간 자리: "+R.no+".":"")+" Alt + 3 으로 되돌릴 수 있어요.");
   if(rest.length){st.pick=st.plan.boxes.filter(function(b){return rest.indexOf(st.lines?b.li:b)>=0}).map(function(b){return b.i});PL.cp=st.pick.length>0;render()}}
@@ -3437,7 +3528,7 @@ function cbfLoad(){
           var first=!S.d,prev=S.d?cbfMap(S.d):null,cur=cbfMap(d);
           if(prev){var ks={};Object.keys(prev).concat(Object.keys(cur)).forEach(function(k){ks[k]=1});
             Object.keys(ks).forEach(function(k){var a=prev[k]?prev[k].n:0,n2=cur[k]?cur[k].n:0;if(a!==n2){var p=k.split("|");S.hist.unshift({at:d.at,pod:p[0],kind:p[1],fe:p[2],from:a,to:n2})}})}
-          S.d=d;S.at=Date.now();if(st.name===nm&&st.plan)cbfSync(S,first);
+          S.d=d;S.at=Date.now();if(st.name===nm&&st.plan){cbfSync(S,first);S.oogN=cbfOog(S)}
           return mlGet("/closemail"+q+"&name="+encodeURIComponent(sh&&sh.n||"")).then(function(m){S.mails=m&&m.mails||[]},function(){})})})})
     .then(function(){if(!S.d||!cbfClosed(S).any)return;return (gotCll?Promise.resolve(S.cll):cll(S.d)).then(function(){if(S.cll&&st.name===nm&&st.plan)S.cmp=cllCmp(S)})})
     .catch(function(e){S.err=String(e&&e.message||e)}).then(function(){S.busy=false;if(st.name===nm){plDraw();cbfDraw()}})}
@@ -3457,13 +3548,14 @@ function cmpTip(R){   // '로딩리스트와 차이 n건' 에 커서를 올렸�
   return L.join("\n")||"차이 없음"}
 function cbfLine(S){   // LOAD LIST 창의 한 줄 요약. 차이 · 변동 표시에는 커서를 올리면 내역이 나옴(title)
   if(S.busy&&!S.d)return "전산 CBF 불러오는 중…";if(S.err&&!S.d)return '<b style="color:#c50f1f">CBF 를 못 불러왔어요</b> ('+esc(S.err)+')';if(!S.d)return "";
-  var m=cbfMap(S.d),h=cbfHave(S.id.port),tot=cbfTot(m),pl=0,ll=0,k,c=cbfClosed(S),t="",ks={},bad=[],R=cbfFresh(S);
+  var m=cbfMap(S.d),h=cbfHave(S.id.port),tot=cbfTot(m),pl=0,ll=0,k,c=cbfClosed(S),t="",t0="",ks={},bad=[],R=cbfFresh(S);
   var tip=function(key,txt,html){return '<span class="cbtip" data-k="'+key+'" title="'+esc(txt)+'">'+html+'</span>'},nm=function(key){var p=key.split("|");return p[0]+" "+(CBNAME[p[1]]||p[1])+" "+p[2]};
   for(k in h.plan)pl+=h.plan[k];for(k in h.ll)ll+=h.ll[k];
   Object.keys(m).concat(Object.keys(h.plan),Object.keys(h.ll)).forEach(function(x){ks[x]=1});
   Object.keys(ks).sort().forEach(function(x){var a=m[x]?m[x].n:0,p=h.plan[x]||0;if(a!==p)bad.push(needTxt(x,a-p))});   // 플랜에 그려진 수만 셈 — 아직 LOAD LIST 에 있는 것은 안 실은 것(사용자 지시). 마감 전에도 같은 기준
-  var bkN=S.d.src?"부킹":"CBF";
-  t=(S.d.src?"B/K 기준 ":"CBF 조회값 ")+esc(S.d.at.slice(11))+" · "+bkN+" <b>"+tot+"</b> VAN · 플랜 "+pl+" · 로드리스트 "+ll+" · "+
+  var bkN=S.d.src?"부킹":"CBF",nOg=(S.d.oog||[]).length;
+  if(nOg)t0='<b style="color:#c2187a" title="'+esc("전산 CBF 의 OOG 내역 "+nOg+"줄 — LOAD LIST 의 그 컨테이너를 플랫랙/오픈탑으로 바꾸고 폭 · 높이 초과 치수를 넣었어요.\n"+(S.d.oog||[]).map(function(r){return "· "+(r.LINE||"")+" "+String(r.POD||"").slice(-3)+"  "+["FR20","FR40","OT20","OT40","SR40"].filter(function(k){return ogNum(r[k])}).map(function(k){return k+" x"+ogNum(r[k])}).join(" ")+"  OW "+(r.OWL||"-")+"/"+(r.OWR||"-")+" · OH "+(r.OH||"-")+" · OL "+(r.OL||"-")+(ogNum(r.D_SPACE)?"  (DEAD "+ogNum(r.D_SPACE)+" TEU)":"")}).join("\n"))+'">OOG '+nOg+'줄</b> · ';
+  t=t0+(S.d.src?"B/K 기준 ":"CBF 조회값 ")+esc(S.d.at.slice(11))+" · "+bkN+" <b>"+tot+"</b> VAN · 플랜 "+pl+" · 로드리스트 "+ll+" · "+
     (!bad.length?'<b style="color:#0a7a2f">✓ '+bkN+'과 일치</b>':tip("cnt",bad.slice(0,14).join("\n")+(bad.length>14?"\n… 외 "+(bad.length-14)+"군데":""),'<b style="color:#c50f1f">✗ '+bkN+'과 차이 '+bad.length+'건</b>'));
   if(S.hist.length)t+=' · '+tip("hist","불러온 뒤로 바뀐 수량\n"+S.hist.slice(0,12).map(function(x){var dd=x.to-x.from;return "· "+x.at.slice(5)+"  "+x.pod+" "+CBNAME[x.kind]+" "+x.fe+" : "+x.from+" → "+x.to+" ("+(dd>0?"+":"")+dd+")"}).join("\n")+(S.hist.length>12?"\n… 외 "+(S.hist.length-12)+"건":""),'변동 '+S.hist.length+'건');
   if(S.d.stale&&S.d.stale.length)t+=' · '+tip("stale","저장된 CBF(조회)와 실시간 부킹이 다른 곳 — 전산에서 아직 B/K Recalculation 이 안 된 변동분\n"+S.d.stale.slice(0,12).map(function(x){return "· "+x.line+" "+x.pod+" "+CBNAME[x.kind]+" "+x.fe+" : 조회 "+x.a+" → 실시간 "+x.b}).join("\n")+(S.d.stale.length>12?"\n… 외 "+(S.d.stale.length-12)+"군데":""),'조회값과 차이 '+S.d.stale.length);
