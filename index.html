@@ -756,8 +756,21 @@ header.win .body{background:#fff}
 .codf{display:inline-flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:12.5px;color:var(--fg2)}
 .codf label{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line,#cfd8e3);border-radius:12px;padding:1px 9px 1px 6px;color:var(--fg);cursor:pointer;white-space:nowrap}.codf label.on{border-color:var(--acc,#0078d4);background:rgba(0,120,212,.09);font-weight:700}
 .owr .codf input{width:14px;height:14px;flex:none;margin:0;padding:0}
-.codw{margin:0 0 10px;max-height:none;overflow-x:auto}.et.codt{width:100%}.et.codt td{white-space:nowrap}.et.codt td:last-child{white-space:normal}.et.codt small{color:var(--fg2)}
-.et.codt.cost td:first-child{white-space:nowrap}.et.codt tr.tot td{font-weight:700;border-top:2px solid var(--fg)}
+.cods{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 14px}.cods>div{flex:1 1 150px;border:1px solid var(--line,#cfd8e3);border-radius:6px;padding:10px 14px;background:var(--win)}
+.cods span{display:block;font-size:12px;color:var(--fg2);margin-bottom:2px}.cods b{display:block;font-size:22px;line-height:1.25;font-weight:700;font-variant-numeric:tabular-nums}.cods b small{font-size:12px;font-weight:500;color:var(--fg2)}
+.cods .warn b{color:#c50f1f}.cods .tot{flex:1.6 1 220px;border-color:var(--fg);background:var(--fg)}.cods .tot span{color:var(--win);opacity:.8}.cods .tot b{color:var(--win)}.cods .tot b small{color:var(--win);opacity:.8}
+.codh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;font-weight:700;margin:14px 0 6px}.codh small{font-weight:400;font-size:12px;color:var(--fg2)}.codh .seg button{padding:3px 12px;font-size:12.5px}
+.codw{margin:0 0 10px;overflow-x:auto;border:1px solid var(--line,#cfd8e3);border-radius:6px}
+.codt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.codt th{text-align:left;font-size:12px;font-weight:600;color:var(--fg2);background:var(--chrome,#f4f4f4);padding:8px 12px;white-space:nowrap;border-bottom:1px solid var(--line,#cfd8e3)}
+.codt td{padding:8px 12px;border-bottom:1px solid var(--line,#e2e3e3);white-space:nowrap;vertical-align:middle}.codt tr:last-child td{border-bottom:0}
+.codt th.n,.codt td.n{text-align:right}.codt td:last-child{white-space:normal}.codt.cost td:last-child{white-space:nowrap}.codt small{color:var(--fg2);font-size:12px}
+.codt tbody tr[data-i]{cursor:pointer}.codt tbody tr[data-i]:hover td{background:var(--btn-h,#eef3fb)}
+.codt i{font-style:normal;font-size:11px;font-weight:600;padding:1px 6px;border-radius:3px;margin-left:4px;background:#e8eefc;color:#2b4fb8}.codt i.hd{background:#fdecd8;color:#a04a00}
+.codt b.ckbad{color:#c50f1f}.codt tr.tot td{font-weight:700;font-size:14.5px;background:var(--chrome,#f4f4f4);border-top:2px solid var(--fg)}.codt tr.more td{color:var(--fg2);white-space:normal}
+.codt.cost td:first-child{font-weight:500}
+.codp{border:1px solid var(--line,#cfd8e3);border-radius:6px;background:#fff;color:#000;padding:14px 16px;overflow-x:auto}.hwin .codp table{width:auto}.hwin .codp td{border-bottom:1px solid #999;vertical-align:middle}
+[data-theme="dark"] .codt i{background:#22335f;color:#b3c6ff}[data-theme="dark"] .codt i.hd{background:#4a3312;color:#ffcf99}
 .codn{font:inherit;width:64px;text-align:right;padding:3px 6px;border:1px solid #8a94a6;border-radius:3px;background:var(--win);color:var(--fg)}
 .cwin .cknote{border:1px solid #e0c36a;border-radius:4px}
 @media (max-width:700px){#codV{padding:0;align-items:stretch}.cwin{border-radius:0;border:0;max-height:100%}.cwin .owr{grid-template-columns:62px 1fr}.cwin .owf button{min-height:44px;flex:1 1 auto}}
@@ -1159,7 +1172,7 @@ body.empty #hero{display:block;color:#171a20;padding-bottom:calc(72px + env(safe
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb">PLAN VIEWER <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-02 14:55 판</small></div>
+  <header class="win"><div class="tb">PLAN VIEWER <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-02 15:35 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -2072,7 +2085,7 @@ function cbfOog(S){
 //  · 위에 있는 컨테이너 = 같은 로우의 더 높은 단(40' 는 앞뒤 20' 베이와 겹침, 홀드 화물이면 그 위 갑판 화물도). 긴급양하 · COD 메일의 rehandle 과 같은 규칙.
 //  · 그 항에서 어차피 내리는 컨테이너(같이 내리는 POD)는 리핸들이 아님. 같이 COD 하는 컨테이너끼리도 세지 않음.
 //  · 요율은 이 페이지에 없음: 회사 PC 의 메일 도우미가 cod-rates.json(엑셀에서 만든 파일)을 내어 줄 때만 금액이 나옴. 수량은 손으로 고칠 수 있음.
-var COD={txt:"",ids:[],miss:[],info:null,port:"",free:{},opr:"SKR",tml:"BPT",tal:"국보",times:2,hatch:"row",n:null,hcN:null,rates:null,rst:"",name:""};
+var COD={txt:"",ids:[],miss:[],info:null,port:"",free:{},opr:"SKR",tml:"BPT",tal:"국보",times:2,hatch:"row",n:null,hcN:null,rates:null,rst:"",name:"",lang:"ko"};
 try{var codSv=JSON.parse(localStorage.getItem("ascCod")||"null");if(codSv)["opr","tml","tal","hatch"].forEach(function(k){if(typeof codSv[k]==="string"&&codSv[k])COD[k]=codSv[k]})}catch(_){}
 function codSave(){try{localStorage.setItem("ascCod",JSON.stringify({opr:COD.opr,tml:COD.tml,tal:COD.tal,hatch:COD.hatch}))}catch(_){}}
 function won(v){return Math.round(v).toLocaleString("en-US")}
@@ -2110,14 +2123,54 @@ function codCost(q,hcN){var R=COD.rates,o={ok:false,rows:[],tot:0};if(!R||!R.ok)
     tl+=x*COD.times*tal[k.slice(0,2)==="20"?0:1];ls+=x*COD.times*la});
   o.ok=true;o.cnt=cnt;o.hand=hand;o.tally=tl;o.lash=ls;o.talr=tal;o.lar=la;o.hc=sh.hc;o.hca=sh.hc>0?(hcN||0)*sh.hc:0;o.tot=hand+tl+ls+o.hca;return o}
 var CODK={"20F":"20' Full","40F":"40' Full","20E":"20' Empty","40E":"40' Empty"};
-function codText(){var X=codCalc(),q=COD.n||X.auto,hcN=COD.hcN==null?X.hc:COD.hcN,C=codCost(q,hcN),I=outInfo(),L=[];
-  L.push("[COD 리핸들링 예상] "+((I.vsl||"")+" "+(I.voy||"")).trim()+" · "+COD.port+" 양하 기준");
-  X.per.forEach(function(x){var c=x.c;L.push(c.cntr+"  "+ogPos(c)+(c.tier<80?" (홀드)":" (갑판)")+"  "+c.len+"' "+(c.fe==="E"?"E":"F")+"  POD "+c.pod+(c.pod===COD.port?"":" → "+COD.port)+"  : 위에 "+(x.mv.length+x.fr.length+x.co.length)+" VAN, 그중 리핸들 "+x.mv.length+" VAN")});
-  if(COD.miss.length)L.push("플랜에 없는 번호 : "+COD.miss.join(", "));
-  var cnt=0,parts=[];Object.keys(CODK).forEach(function(k){if(q[k]){cnt+=q[k];parts.push(CODK[k]+" "+q[k])}});
-  L.push("리핸들 "+cnt+" VAN"+(parts.length?" ("+parts.join(" · ")+")":"")+" · "+COD.times+(COD.times===2?" TIMES":" TIME")+(C.ok?" · "+COD.tml:""));
-  if(C.ok)L.push("하역료 "+won(C.hand)+" + 검수 "+won(C.tally)+" + 라싱 "+won(C.lash)+(C.hca?" + 해치커버 "+won(C.hca):"")+" = 합계 "+won(C.tot)+"원");
-  return L.join("\n")}
+// 회신에 붙일 결과 글 (lang = "ko" | "en"). html = 표 모양(아웃룩 메일에 붙이면 표가 됨), text = 글자만(메신저용).
+var CODL={ko:{title:"COD 리핸들링 예상 비용",vsl:"선박 / 항차",port:"COD 양하항",tml:"터미널",basis:"작업 기준",b2:"2 TIMES (VIA QUAY)",b1:"1 TIME (ON-BOARD)",
+    s1:"1. COD 컨테이너",h1:["No","컨테이너 번호","선내 위치","SzTp","F/E","POD","위에 실린 컨테이너","리핸들 대상"],deck:"갑판",hold:"홀드",van:" VAN",top:"맨 위 (리핸들 없음)",
+    miss:"플랜에 없는 번호",s2:"2. 예상 비용",h2:["구분","수량 (VAN)","단가 (원)","금액 (원)"],hand:"하역료",tally:"검수료",lash:"결속료 (라싱)",hc:"해치커버",inc:"하역료에 포함",times:"회",total:"합계",
+    sum:function(n,t){return "리핸들 대상 "+n+" VAN"+(t!=null?" · 예상 비용 "+won(t)+"원":"")},pn:{PUS:"PUS (부산 북항)",PNC:"PNC (부산 신항)"},k:{"20F":"20' Full","40F":"40' Full","20E":"20' Empty","40E":"40' Empty"},cur:"원",norate:"요율 미적용 (수량만)"},
+  en:{title:"COD Rehandling Cost Estimate",vsl:"Vessel / Voyage",port:"COD discharge port",tml:"Terminal",basis:"Basis",b2:"2 TIMES (via quay)",b1:"1 TIME (on board)",
+    s1:"1. COD containers",h1:["No.","Container No.","Position (Bay-Row-Tier)","Type","F/E","POD","Stowed above","To be rehandled"],deck:"on deck",hold:"in hold",van:" VAN",top:"Top of stack (no rehandling)",
+    miss:"Not found on the stowage plan",s2:"2. Estimated cost",h2:["Item","Q'ty (VAN)","Unit rate (KRW)","Amount (KRW)"],hand:"Shifting charge",tally:"Tally fee",lash:"Lashing fee",hc:"Hatch cover handling",inc:"included",times:" times",total:"Total",
+    sum:function(n,t){return n+" VAN to be rehandled"+(t!=null?" · estimated cost KRW "+won(t):"")},pn:{PUS:"PUS (Busan)",PNC:"PNC (Busan New Port)"},k:{"20F":"20' Full","40F":"40' Full","20E":"20' Empty","40E":"40' Empty"},cur:"KRW",norate:"Rates not applied (quantities only)"}};
+function codDoc(lang){
+  var L=CODL[lang==="en"?"en":"ko"],X=codCalc(),q=COD.n||X.auto,hcN=COD.hcN==null?X.hc:COD.hcN,C=codCost(q,hcN),I=outInfo(),sh=curShip();
+  var vn=((sh&&sh.n?sh.n+" ("+(I.vsl||st.ship||"")+")":(I.vsl||st.ship||""))+" "+(I.voy||st.plan.voy||"")).trim(),cnt=0;Object.keys(CODK).forEach(function(k){cnt+=q[k]||0});
+  var F="font-family:'Malgun Gothic',Arial,sans-serif;font-size:10pt;color:#000000;",TD="border:1px solid #999999;padding:4px 10px;",TH=TD+"background:#f2f2f2;font-weight:bold;text-align:center;white-space:nowrap;";
+  function td(v,al,b){return '<td style="'+TD+'text-align:'+(al||"left")+';white-space:nowrap;'+(b?"font-weight:bold;":"")+'">'+v+'</td>'}
+  function tbl(rows){return '<table cellspacing="0" cellpadding="0" style="border-collapse:collapse;'+F+'margin:0 0 4px 0">'+rows+'</table>'}
+  var facts=[[L.vsl,vn],[L.port,L.pn[COD.port]||COD.port],[L.basis,COD.times===2?L.b2:L.b1]];if(C.ok)facts.splice(2,0,[L.tml,COD.tml]);
+  var H='<div style="'+F+'"><p style="margin:0 0 6px 0;font-size:11pt"><b>'+esc(L.title)+'</b></p>'+
+    tbl(facts.map(function(f){return '<tr><td style="'+TH+'text-align:left">'+esc(f[0])+'</td>'+td(esc(f[1]))+'</tr>'}).join(""))+
+    '<p style="margin:12px 0 4px 0"><b>'+esc(L.s1)+'</b></p>'+
+    tbl('<tr>'+L.h1.map(function(x){return '<td style="'+TH+'">'+esc(x)+'</td>'}).join("")+'</tr>'+X.per.map(function(x,k){var c=x.c,tot=x.mv.length+x.fr.length+x.co.length;
+      return '<tr>'+td(k+1,"center")+td(esc(c.cntr||"-"),"left",1)+td(ogPos(c)+" ("+(c.tier<80?L.hold:L.deck)+")","center")+td(esc(c.type||""),"center")+td(c.fe,"center")+td(esc(c.pod)+(c.pod===COD.port?"":" → "+esc(COD.port)),"center")+
+        td(tot?tot+L.van:"-","center")+td(x.mv.length?x.mv.length+L.van:(tot?"0":esc(L.top)),"center",x.mv.length>0)+'</tr>'}).join(""))+
+    (COD.miss.length?'<p style="margin:4px 0 0 0;color:#c00000">'+esc(L.miss)+' : '+esc(COD.miss.join(", "))+'</p>':'')+
+    '<p style="margin:12px 0 4px 0"><b>'+esc(L.s2)+'</b> &nbsp;('+esc(L.sum(cnt,null))+')</p>';
+  var T=[L.title,"","- "+facts.map(function(f){return f[0]+" : "+f[1]}).join("\n- "),"",L.s1];
+  X.per.forEach(function(x,k){var c=x.c,tot=x.mv.length+x.fr.length+x.co.length;
+    T.push(" "+(k+1)+") "+(c.cntr||"-")+"  |  "+ogPos(c)+" ("+(c.tier<80?L.hold:L.deck)+")  |  "+(c.type||"")+" "+c.fe+"  |  POD "+c.pod+(c.pod===COD.port?"":" → "+COD.port)+"  |  "+L.h1[6]+" "+tot+L.van+", "+L.h1[7]+" "+x.mv.length+L.van)});
+  if(COD.miss.length)T.push(" * "+L.miss+" : "+COD.miss.join(", "));
+  T.push("",L.s2+"  ("+L.sum(cnt,null)+")");
+  if(C.ok){var rows="";
+    C.rows.forEach(function(r){if(!r.n)return;rows+='<tr>'+td(esc(L.hand+" · "+L.k[r.k]))+td(r.n,"right")+td(r.r==null?"-":won(r.r),"right")+td(won(r.a),"right")+'</tr>';T.push(" - "+L.hand+" "+L.k[r.k]+" : "+r.n+" x "+(r.r==null?"-":won(r.r))+" = "+won(r.a))});
+    var tm=cnt*COD.times;
+    rows+='<tr>'+td(esc(L.tally)+" (x"+COD.times+")")+td(tm,"right")+td("20' "+won(C.talr[0])+" / 40' "+won(C.talr[1]),"right")+td(won(C.tally),"right")+'</tr>'+
+      '<tr>'+td(esc(L.lash)+" (x"+COD.times+")")+td(tm,"right")+td(won(C.lar),"right")+td(won(C.lash),"right")+'</tr>'+
+      (C.hca?'<tr>'+td(esc(L.hc))+td(hcN,"right")+td(won(C.hc),"right")+td(won(C.hca),"right")+'</tr>':'')+
+      '<tr><td colspan="3" style="'+TH+'text-align:right">'+esc(L.total)+'</td><td style="'+TH+'text-align:right;font-size:11pt">'+won(C.tot)+'</td></tr>';
+    H+=tbl('<tr>'+L.h2.map(function(x){return '<td style="'+TH+'">'+esc(x)+'</td>'}).join("")+'</tr>'+rows);
+    T.push(" - "+L.tally+" (x"+COD.times+") : "+won(C.tally)," - "+L.lash+" (x"+COD.times+") : "+tm+" x "+won(C.lar)+" = "+won(C.lash));if(C.hca)T.push(" - "+L.hc+" : "+hcN+" x "+won(C.hc)+" = "+won(C.hca));
+    T.push(" = "+L.total+" : "+(lang==="en"?"KRW "+won(C.tot):won(C.tot)+"원"))}
+  else{H+=tbl('<tr>'+[L.h2[0],L.h2[1]].map(function(x){return '<td style="'+TH+'">'+esc(x)+'</td>'}).join("")+'</tr>'+Object.keys(CODK).filter(function(k){return q[k]}).map(function(k){return '<tr>'+td(esc(L.k[k]))+td(q[k],"right")+'</tr>'}).join(""))+'<p style="margin:4px 0 0 0;color:#666666">'+esc(L.norate)+'</p>';
+    Object.keys(CODK).forEach(function(k){if(q[k])T.push(" - "+L.k[k]+" : "+q[k]+L.van)});T.push(" * "+L.norate)}
+  return {html:H+'</div>',text:T.join("\n"),cnt:cnt,tot:C.ok?C.tot:null}}
+function codCopy(lang){var D=codDoc(lang),done=function(){say(lang==="en"?"영문 결과를 복사했어요. 메일에 붙이면 표로 들어가요.":"결과를 복사했어요. 메일에 붙이면 표로, 메신저에는 글로 들어가요.")};
+  function old(){   // 예전 방식: 화면 밖에 표를 그려 놓고 골라서 복사 (표 모양이 같이 복사됨)
+    var d=document.createElement("div");d.contentEditable="true";d.style.cssText="position:fixed;left:-9999px;top:0;background:#fff;color:#000";d.innerHTML=D.html;document.body.appendChild(d);
+    var r=document.createRange();r.selectNodeContents(d);var sl=getSelection();sl.removeAllRanges();sl.addRange(r);try{document.execCommand("copy");done()}catch(_){say("복사하지 못했어요.",true)}sl.removeAllRanges();d.remove()}
+  try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write)navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([D.html],{type:"text/html"}),"text/plain":new Blob([D.text],{type:"text/plain"})})]).then(done,old);
+    else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(D.text).then(done,old);else old()}catch(_){old()}}
 function codDraw(){
   var B=$("codB"),Ft=$("codFt");if(!st.plan){B.innerHTML='<div class="msgbox">플랜을 먼저 열어 주세요.</div>';Ft.innerHTML='<div class="owf"><span></span><button type="button" id="codN">닫기</button></div>';return}
   codPort();var X=codCalc(),I=outInfo(),P=COD.info,h="",q=COD.n||X.auto,hcN=COD.hcN==null?X.hc:COD.hcN,C=codCost(q,hcN),R=COD.rates;
@@ -2130,9 +2183,11 @@ function codDraw(){
   if(COD.miss.length)h+='<div class="own"><b>이 플랜에 없는 번호 '+COD.miss.length+'개</b> : '+esc(COD.miss.join(", "))+' — 번호가 맞는지, 플랜이 맞는지 확인해 주세요.</div>';
   if(!X.T.length){B.innerHTML=h+(P&&!P.nos.length&&COD.txt.trim()?'<div class="msgbox">컨테이너 번호(영문 4자 + 숫자 7자)를 찾지 못했어요.</div>':'<div class="msgbox">컨테이너 번호를 붙여 넣고 ‘컨테이너 찾기’를 누르면, 선내 위치와 리핸들 대상 · 예상 비용이 나와요.</div>');
     Ft.innerHTML='<div class="owf"><span></span><button type="button" id="codN">닫기</button></div>';return}
-  h+='<div class="edw codw"><table class="et codt"><thead><tr><th>Cntr No</th><th>선내 위치</th><th>SzTp</th><th>F/E</th><th class="n">t</th><th>POL</th><th>POD</th><th class="n">위에</th><th class="n">리핸들</th><th>내역</th></tr></thead><tbody>'+
+  var qn=q["20F"]+q["40F"]+q["20E"]+q["40E"];
+  h+='<div class="cods"><div><span>COD 컨테이너</span><b>'+X.T.length+'</b></div><div class="'+(qn?"warn":"")+'"><span>리핸들 대상</span><b>'+qn+' <small>VAN</small></b></div><div class="tot"><span>예상 비용 · '+COD.times+(COD.times===2?" TIMES":" TIME")+(C.ok?" · "+esc(COD.tml):"")+'</span><b>'+(C.ok?won(C.tot)+' <small>원</small>':'<small>요율 없음</small>')+'</b></div></div>';
+  h+='<div class="codh">COD 컨테이너</div><div class="codw"><table class="codt"><thead><tr><th>Cntr No</th><th>선내 위치</th><th>SzTp</th><th>F/E</th><th class="n">t</th><th>POL</th><th>POD</th><th class="n">위에</th><th class="n">리핸들</th><th>내역</th></tr></thead><tbody>'+
     X.per.map(function(x){var c=x.c,tot=x.mv.length+x.fr.length+x.co.length,pm={};x.mv.forEach(function(u){pm[u.pod]=(pm[u.pod]||0)+1});
-      return '<tr data-i="'+c.i+'"><td><b>'+esc(c.cntr)+'</b></td><td>'+ogPos(c)+' <small>'+(c.tier<80?"홀드":"갑판")+'</small></td><td>'+esc(c.type||"")+'</td><td>'+c.fe+'</td><td class="n">'+ton(c.kg)+'</td><td>'+esc(c.pol)+'</td><td>'+esc(c.pod)+(c.pod===COD.port?' <small>(이미 '+esc(COD.port)+')</small>':' → <b>'+esc(COD.port)+'</b>')+'</td><td class="n">'+tot+'</td><td class="n"><b'+(x.mv.length?' class="ckbad"':'')+'>'+x.mv.length+'</b></td><td>'+
+      return '<tr data-i="'+c.i+'"><td><b>'+esc(c.cntr)+'</b></td><td>'+ogPos(c)+' <i class="'+(c.tier<80?"hd":"dk")+'">'+(c.tier<80?"홀드":"갑판")+'</i></td><td>'+esc(c.type||"")+'</td><td>'+c.fe+'</td><td class="n">'+ton(c.kg)+'</td><td>'+esc(c.pol)+'</td><td>'+esc(c.pod)+(c.pod===COD.port?' <small>(이미 '+esc(COD.port)+')</small>':' → <b>'+esc(COD.port)+'</b>')+'</td><td class="n">'+tot+'</td><td class="n"><b'+(x.mv.length?' class="ckbad"':'')+'>'+x.mv.length+'</b></td><td>'+
         (tot?[x.mv.length?"리핸들 "+Object.keys(pm).sort().map(function(k){return esc(k)+" "+pm[k]}).join(" · "):"",x.fr.length?"같이 내림 "+x.fr.length:"",x.co.length?"같이 COD "+x.co.length:""].filter(Boolean).join(" / "):"맨 위 — 바로 내릴 수 있어요")+'</td></tr>'}).join("")+'</tbody></table></div>';
   var pods={};st.plan.boxes.forEach(function(b){pods[b.pod]=1});var PL2=Object.keys(pods).sort();
   h+='<div class="owr"><b>COD 양하항</b><div class="codo">'+sel("port",[["PUS","PUS (북항)"],["PNC","PNC (신항)"]].concat(PL2.filter(function(k){return k!=="PUS"&&k!=="PNC"}).map(function(k){return [k,k]})),COD.port)+
@@ -2143,7 +2198,7 @@ function codDraw(){
     (R?sel("opr",[["SKR","운항선사 SKR"],["HAS","운항선사 HAS"],["기타","타선사"]],COD.opr)+sel("tml",Object.keys(R.shift[COD.opr==="HAS"?"HAS":"SKR"]).map(function(k){return [k,"터미널 "+k]}),COD.tml)+sel("tal",Object.keys(R.tally).map(function(k){return [k,"검수 "+k]}),COD.tal):"")+
     (X.T.some(function(c){return c.tier<80})?'<small>홀드 화물이 있어요. 해치커버를 열려면 갑판 화물을 더 들어야 할 수 있는데, 선박의 해치커버 모양 자료가 없어서 범위를 위에서 골라야 해요.</small>':'')+'</div></div>';
   var edit=!!COD.n||COD.hcN!=null;
-  h+='<div class="edw codw"><table class="et codt cost"><thead><tr><th>구분</th><th class="n">수량 (VAN)</th><th class="n">단가</th><th class="n">금액 (원)</th></tr></thead><tbody>'+
+  h+='<div class="codh">예상 비용 <small>수량은 직접 고칠 수 있어요</small></div><div class="codw"><table class="codt cost"><thead><tr><th>구분</th><th class="n">수량 (VAN)</th><th class="n">단가</th><th class="n">금액 (원)</th></tr></thead><tbody>'+
     Object.keys(CODK).map(function(k,i){var r=C.ok?C.rows[i]:null;return '<tr><td>하역료 · '+CODK[k]+'</td><td class="n"><input class="codn" data-cn="'+k+'" inputmode="numeric" value="'+(q[k]||0)+'" aria-label="'+CODK[k]+' 수량"></td><td class="n">'+(r?(r.r==null?"-":won(r.r)):"")+'</td><td class="n">'+(r?won(r.a):"")+'</td></tr>'}).join("")+
     (C.ok?'<tr><td>검수료 · '+esc(COD.tal)+' <small>(수량 x '+COD.times+'회)</small></td><td class="n">'+C.cnt*COD.times+'</td><td class="n">20\' '+won(C.talr[0])+' · 40\' '+won(C.talr[1])+'</td><td class="n">'+won(C.tally)+'</td></tr>'+
       '<tr><td>결속료(라싱) <small>(수량 x '+COD.times+'회)</small></td><td class="n">'+C.cnt*COD.times+'</td><td class="n">'+won(C.lar)+'</td><td class="n">'+won(C.lash)+'</td></tr>'+
@@ -2152,9 +2207,11 @@ function codDraw(){
       '<tr class="more"><td colspan="4">'+(COD.rst==="busy"?"요율표를 읽는 중이에요…":COD.rst==="nofile"?"회사 PC 에 요율 파일(cod-rates.json)이 없어서 금액은 계산하지 못했어요. 새 배포본으로 다시 설치해 주세요.":COD.rst==="old"?"회사 PC 의 뷰어가 예전 버전이라 요율표를 읽지 못했어요. 새 배포본으로 다시 설치해 주세요.":COD.rst==="none"?"요율표는 회사 PC(설치판 · 폰 연결)에서만 읽어요. 여기서는 수량까지만 나와요.":"요율표를 읽지 못했어요. 메일 도우미가 켜져 있는지 확인해 주세요.")+'</td></tr>')+'</tbody></table></div>';
   h+='<div class="cknote">'+(C.ok?'요율 : '+esc(R.src||"리핸들링 비용 엑셀")+(R.asof?' ('+esc(R.asof)+' 기준)':'')+' · 터미널 '+esc(COD.tml)+' · '+(COD.opr==="HAS"?"흥아":"장금")+' 요율표. ':'')+
     '엑셀과 같은 식이에요 : 하역료 = 수량 x SHIFTING 요율, 검수 · 라싱 = 수량 x 요율 x 횟수(2 TIMES 면 2회).'+(edit?' <b>수량을 직접 고친 상태예요.</b>':'')+(C.miss?' <b>이 터미널은 요율이 비어 있는 칸이 있어요.</b>':'')+'</div>';
+  h+='<div class="codh">회신 미리 보기 <span class="seg" id="codLg"><button type="button" data-cl="ko" aria-pressed="'+(COD.lang!=="en")+'">한글</button><button type="button" data-cl="en" aria-pressed="'+(COD.lang==="en")+'">English</button></span><small>아래 모양 그대로 복사돼요 — 메일에 붙이면 표가 됩니다</small></div>'+
+    '<div class="codp" id="codPv">'+codDoc(COD.lang==="en"?"en":"ko").html+'</div>';
   var sc=B.scrollTop;B.innerHTML=h;B.scrollTop=sc;
   Ft.innerHTML='<div class="owf"><span>'+(C.ok?'리핸들 '+C.cnt+' VAN · 예상 비용 <b>'+won(C.tot)+'원</b>':'리핸들 '+(q["20F"]+q["40F"]+q["20E"]+q["40E"])+' VAN')+'</span><button type="button" id="codN">닫기</button>'+(edit?'<button type="button" id="codRs" title="직접 고친 수량을 지우고 플랜에서 센 수량으로 되돌려요">수량 원래대로</button>':'')+
-    '<button type="button" id="codSh" title="창을 닫고 플랜에 표시해요 — COD 컨테이너는 파란 테두리(찾기), 리핸들 대상은 빨간 테두리(지정)">플랜에서 보기</button><button type="button" class="go" id="codCp" title="위치 · 리핸들 수량 · 비용을 글로 복사해요 (회신에 붙여 넣기)">결과 복사</button></div>'}
+    '<button type="button" id="codSh" title="창을 닫고 플랜에 표시해요 — COD 컨테이너는 파란 테두리(찾기), 리핸들 대상은 빨간 테두리(지정)">플랜에서 보기</button><button type="button" id="codCe" title="같은 내용을 영어로 복사해요 (해외 회신용). 메일에 붙이면 표가 돼요">영문 복사</button><button type="button" class="go" id="codCp" title="위치 · 리핸들 수량 · 비용을 복사해요. 메일에 붙이면 표, 메신저에는 글로 들어가요">결과 복사</button></div>'}
 function codOpen(on){var v=$("codV");if(on==null)on=v.hidden;if(on&&!st.plan)return say("플랜을 먼저 열어 주세요.");v.hidden=!on;
   if(on){if(COD.name!==st.name){COD.ids=[];COD.miss=[];COD.n=null;COD.hcN=null;if(COD.txt)codFind()}COD.times=2;codRates();codDraw();setTimeout(function(){var t=$("codIn");if(t&&!COD.ids.length)t.focus()},50)}}
 (function(){
@@ -2180,9 +2237,8 @@ function codOpen(on){var v=$("codV");if(on==null)on=v.hidden;if(on&&!st.plan)ret
     else if(b.id==="codMl"){var qm=((COD.info.vsl||"")+" "+(COD.info.voy||"")).trim();codOpen(false);$("mlQ").value=qm;ML.q=qm;mlOpen(true)}
     else if(b.id==="codSh"){var X=codCalc();st.pick=Object.keys(X.up).map(Number);st.q=X.T.map(function(c){return c.cntr}).filter(Boolean).join(" ");$("q").value=st.q;st.sel=-1;$("sheet").hidden=true;codOpen(false);render();
       say("COD 컨테이너 "+X.T.length+"개 = 파란 테두리(찾기), 리핸들 대상 "+st.pick.length+"개 = 빨간 테두리(지정)로 표시했어요.")}
-    else if(b.id==="codCp"){var tx=codText(),done=function(){say("결과를 복사했어요. 메일이나 메신저에 붙여 넣으면 돼요.")};
-      var old=function(){var a=document.createElement("textarea");a.value=tx;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(_){say("복사하지 못했어요.",true)}a.remove()};
-      try{navigator.clipboard.writeText(tx).then(done,old)}catch(_){old()}}});
+    else if(b.id==="codCp")codCopy("ko");else if(b.id==="codCe")codCopy("en");
+    else if(b.dataset.cl){COD.lang=b.dataset.cl;codDraw()}});
   V.addEventListener("dblclick",function(e){var tr=e.target.closest("tbody tr[data-i]");if(tr&&BOXP[+tr.dataset.i]){codOpen(false);openBay(BOXP[+tr.dataset.i])}});
 })();
 // ---------- 긴급양하 메일 ----------
