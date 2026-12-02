@@ -6,7 +6,7 @@ CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 DIST = os.path.join(V, "dist"); PK = os.path.join(DIST, "asc-viewer")
 if os.path.exists(DIST): shutil.rmtree(DIST)
 os.makedirs(PK)
-for f in ["viewer.src.html", "ships.js", "open-asc.ps1", "install.bat", "uninstall.bat", "mail-config.js", "splash.jpg", "mail-server.ps1", "mail-rules.json", "mail-out.ps1", "mail-in.ps1"]:   # 폰은 공유 링크로 보므로 팀 묶음에 폰용 파일은 넣지 않음 (각자 PC 메일을 보게 하려면 phone-agent-setup.* 를 따로 줌)
+for f in ["viewer.src.html", "ships.js", "open-asc.ps1", "install.bat", "uninstall.bat", "mail-config.js", "splash.jpg", "mail-server.ps1", "mail-rules.json", "cod-rates.json", "mail-out.ps1", "mail-in.ps1"]:   # 폰은 공유 링크로 보므로 팀 묶음에 폰용 파일은 넣지 않음 (각자 PC 메일을 보게 하려면 phone-agent-setup.* 를 따로 줌)
     if not os.path.exists(os.path.join(V, f)): continue   # mail-config.js 는 이 PC 에만 있음(깃허브 제외)
     shutil.copy2(os.path.join(V, f), os.path.join(PK, f))
 

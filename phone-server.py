@@ -381,7 +381,7 @@ class Hub:
 
 
 HUB = Hub()
-GET_API = {"ping", "list", "rotation", "cbf", "bk", "cll", "closemail", "mailhint", "file", "inbprep"}     # 읽기만. 도우미 쪽에서도 이것만 받음 (inbprep = INBOUND 미리보기)
+GET_API = {"ping", "list", "rotation", "cbf", "bk", "cll", "closemail", "mailhint", "file", "inbprep", "codrates"}     # 읽기만. 도우미 쪽에서도 이것만 받음 (inbprep = INBOUND 미리보기)
 INB_KEYS = {"id": 600, "i": 3, "vsl": 5, "voy": 5, "pol": 3, "tag": 1, "g": 120, "again": 1}       # INBOUND 송부 때 폰이 넘길 수 있는 것 전부 (이름: 최대 글자 수)
 
 # ---------- 내어 주는 파일 (여기 적힌 것만. 토큰 · 규칙 · 스크립트는 절대 나가지 않음) ----------

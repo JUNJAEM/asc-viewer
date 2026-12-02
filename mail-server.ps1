@@ -218,7 +218,7 @@ function Route($verb, $path, $q, [byte[]]$body) {
     $J = 'application/json; charset=utf-8'
     # phone helper: read jobs only, whatever the server asks for - with one exception: sending an INBOUND mail.
     # That job only names a mail of the scanned list and a few fixed choices; the recipients, the text and the files are all made on this PC (mail-in.ps1).
-    if ($Agent -and -not (($verb -eq 'GET' -and @('/ping', '/list', '/file', '/mailhint', '/rotation', '/cbf', '/bk', '/cll', '/closemail', '/inbprep') -contains $path) -or ($verb -eq 'POST' -and $path -eq '/inbsend'))) { return (Answer '403 Forbidden' 'text/plain' @()) }
+    if ($Agent -and -not (($verb -eq 'GET' -and @('/ping', '/list', '/file', '/mailhint', '/rotation', '/cbf', '/bk', '/cll', '/closemail', '/inbprep', '/codrates') -contains $path) -or ($verb -eq 'POST' -and $path -eq '/inbsend'))) { return (Answer '403 Forbidden' 'text/plain' @()) }
     if ($path -eq '/inbprep' -and $inOk) { return (Answer '200 OK' $J ($utf8.GetBytes((In-PrepJson $q)))) }
     if ($verb -eq 'POST' -and $path -eq '/inbsend' -and $inOk) {
         $h = @{}; foreach ($k in $q.Keys) { $h[$k] = $q[$k] }      # phone helper: the choices come with the job. PC viewer: as JSON in the request body
@@ -226,6 +226,8 @@ function Route($verb, $path, $q, [byte[]]$body) {
         return (Answer '200 OK' $J ($utf8.GetBytes((In-SendJson $h))))
     }
     if ($path -eq '/ping') { return (Answer '200 OK' 'text/plain' ($utf8.GetBytes('ok'))) }
+    # COD rehandling rates: a local file made from the team's rate sheet (tools/build_cod_rates.py). Read-only, never in the public repository.
+    if ($path -eq '/codrates') { $rf = Join-Path $dir 'cod-rates.json'; if (Test-Path $rf) { return (Answer '200 OK' $J ([IO.File]::ReadAllBytes($rf))) }; return (Answer '200 OK' $J ($utf8.GetBytes('{"ok":false,"why":"nofile"}'))) }
     if ($path -eq '/list') { $d = 7; $max = 30; if ($Agent) { $max = 14 }; if ($q['days'] -match '^\d+$') { $d = [Math]::Min($max, [Math]::Max(1, [int]$q['days'])) }; return (Answer '200 OK' $J ($utf8.GetBytes((ListJson $d)))) }
     if ($path -eq '/rotation' -and $outOk) { return (Answer '200 OK' $J ($utf8.GetBytes((RotJson $q)))) }
     if ($path -eq '/cbf' -and $outOk) { return (Answer '200 OK' $J ($utf8.GetBytes((CbfJson $q)))) }

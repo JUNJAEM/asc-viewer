@@ -26,3 +26,5 @@ mailsrv-token.txt
 phone-server.json
 # 팀 서버 주소 (팀 배포 zip 에만 넣음)
 phone-agent-server.txt
+# COD 리핸들링 요율 (터미널 계약 단가 — 이 PC·팀 배포 zip 에만. tools/build_cod_rates.py 로 엑셀에서 만듦)
+cod-rates.json
