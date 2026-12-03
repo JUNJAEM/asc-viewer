@@ -2859,9 +2859,9 @@ function dirtyN(){var n=0;if(st.lines)for(var i=0;i<st.lines.length;i++)if(st.li
 // 같이 열어 둔 첫 포트 플랜(탭)을 바탕으로 함 — 머리말 · ROB · 두 번째 포트에서 내리는 짐은 첫 포트 플랜에만 있어서(실제 파일 두 항차에서 11 · 20 VAN) 이 플랜만으로는 만들 수 없음.
 // 첫 포트 짐만 지금 이 플랜의 배치로 바꿈: 같은 컨테이너를 번호 → (자리+내용) → 내용 → 자리 순으로 짝지어 자리 · 값을 옮겨 적고, 짝 없는 것은 빼거나 새로 넣음. 바탕 탭은 건드리지 않음.
 function preDraw(){var b=$("preBtn"),x=$("preOut");if(!b||!x)return;var ep=st.plan&&st.lines&&!f604()?prePol():"";
-  b.hidden=!ep;x.hidden=!ep||!!PANE;if(!ep)return;var on=!!st.pre||(LK.on&&LK.pol===ep);
-  b.setAttribute("aria-pressed",on);b.title=ep+" 에서 싣는 짐을 이 플랜에서 다시 배치할 때 켜요. 켜면 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요. "+ep+" 출항 뒤의 실제 쉬프팅을 적을 때는 꺼 두세요.";
-  b.innerHTML=(on?"✓ ":"")+ep+" 짐도 플래닝 <small>"+(on?"켜짐 · Shift 없이 옮김, 쉬프팅 아님":"꺼짐 · 지금은 ROB 로 다룸")+"</small>";
+  b.hidden=!ep;x.hidden=!ep||!!PANE;if(!ep)return;var on=st.pre!==false||(LK.on&&LK.pol===ep);
+  b.setAttribute("aria-pressed",on);b.title="기본으로 켜져 있어요: "+ep+" 에서 싣는 짐이 이 플랜에서 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요. "+ep+" 출항 뒤의 실제 쉬프팅을 적을 때만 꺼 주세요 (끄면 "+ep+" 짐은 ROB — 옮기면 쉬프팅).";
+  b.innerHTML=(on?"✓ ":"")+ep+" 짐도 플래닝 <small>"+(on?"켜짐 · Shift 없이 옮김, 쉬프팅 아님":"꺼짐 · ROB 로 다룸 (옮기면 쉬프팅)")+"</small>";
   x.title=ep+" 플랜 파일을 바탕으로, "+ep+" 짐만 지금 이 플랜의 배치대로 바꾼 "+ep+" 출항 플랜(ASC)을 저장해요. "+ep+" 플랜도 탭으로 열려 있어야 해요.";
   x.innerHTML=ep+" 플랜만 내보내기 <small>"+ep+" 짐을 지금 배치대로</small>"}
 function preBase(ep){tabSave();var I=outInfo(),hit=-1;
@@ -2914,8 +2914,8 @@ function preExport(){var ep=prePol();if(!ep||!st.lines||f604())return;var me=pla
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#preBtn,#preOut");if(!t||!st.plan)return;
   if(t.id==="preOut")return preExport();
   var ep=prePol();if(!ep)return;if(LK.on&&LK.pol===ep)return say("화면 나누기의 «같이 고치기» 가 켜져 있어서 "+ep+" 짐은 이미 Shift 없이 옮겨져요.");
-  st.pre=!st.pre;st.pick=[];if(typeof PL==="object"&&PL)PL.cp=false;render();
-  say(st.pre?ep+" 짐도 플래닝을 켰어요. "+ep+" 에서 싣는 짐이 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요. 다 짜면 도구 › «"+ep+" 플랜만 내보내기».":ep+" 짐도 플래닝을 껐어요. "+ep+" 짐은 다시 ROB 로 다뤄요 (옮기면 쉬프팅).")});
+  st.pre=st.pre===false;st.pick=[];if(typeof PL==="object"&&PL)PL.cp=false;render();
+  say(st.pre!==false?ep+" 짐도 플래닝을 켰어요. "+ep+" 에서 싣는 짐이 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요. 다 짜면 도구 › «"+ep+" 플랜만 내보내기».":ep+" 짐도 플래닝을 껐어요. "+ep+" 짐은 다시 ROB 로 다뤄요 (옮기면 쉬프팅).")});
 function saveAsc(){
   if(!st.lines)return;
   var t=ascOut(),u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i)&255;
@@ -3044,10 +3044,10 @@ function wsSnap(full){   // 지금 열려 있는 탭들 → 적어 둘 모양. f
     if(T.lines){for(k=0;k<T.lines.length;k++)if(T.lines[k]!==T.orig[k])ch.push(k+":"+T.lines[k]);
       if(ch.length||T.lines.length!==T.raw.split(/\r?\n/).length){o.lines=T.lines.slice();o.orig=T.orig.slice()}o.dirty=ch.length}
     else if(T.mod){o.boxes=T.plan.boxes;o.dirty=1}
-    if(T.sft&&Object.keys(T.sft).length)o.sft=T.sft;if(T.pre)o.pre=1;
+    if(T.sft&&Object.keys(T.sft).length)o.sft=T.sft;if(T.pre===false)o.pre=0;
     if(T.ll&&T.ll.length)o.ll=T.ll;
     if(full){o.undo=T.undo||[];o.open=T.open||null}else if(PANE)o.open=T.open||null;
-    try{ex=JSON.stringify([o.sft||0,o.ll||0,o.pre||0])}catch(_){delete o.ll}
+    try{ex=JSON.stringify([o.sft||0,o.ll||0,o.pre===0?"off":0])}catch(_){delete o.ll}
     sig.push(T.name,o.ship,o.saved,T.raw.length,ch.length,wsHash(ch),wsHash([ex]),o.boxes?o.boxes.length:0,o.mref?o.mref.id:"");out.push(o)});
   return {t:Date.now(),tabs:out,sig:sig.join("|")}}
 function wsSave(){if(!WS.ok||!WS.ready||WS.busy)return;var S;try{S=SP.on?spWs():wsSnap()}catch(_){return}
@@ -3061,7 +3061,7 @@ function wsRestore(W){   // 적어 둔 탭들을 다시 엶. 돌려주는 것 = 
     loadBytes(wsBytes(o.raw),o.name);if(!st.plan||st.name!==o.name)return;n++;
     if(o.lines&&st.lines){st.lines=o.lines;st.orig=o.orig;reparse();voyFix(st.plan,st.name,st.ship)}
     else if(o.boxes&&st.plan.edi){st.plan.boxes=o.boxes;st.mod=true}
-    st.sft=o.sft||{};st.ll=o.ll||[];st.pre=!!o.pre;st.saved=o.saved||"";st.pick=[];st.sel=-1;
+    st.sft=o.sft||{};st.ll=o.ll||[];st.pre=o.pre!==0;st.saved=o.saved||"";st.pick=[];st.sel=-1;
     if(o.ship&&o.ship!==st.ship&&SHIPS&&SHIPS[o.ship])pickShip(o.ship);
     if(o.mref)MREF[st.name]=o.mref;
     if(o.undo&&o.undo.length)st.undo=o.undo;
@@ -3331,7 +3331,7 @@ function load(text,name){
   tabSave();var same=-1;TABS.forEach(function(T,i){if((i===CUR?st.name:T.name)===name)same=i});   // 같은 이름의 파일을 다시 열면 그 탭을 새로 읽음
   if(same>=0)CUR=same;else{TABS.push({name:name});CUR=TABS.length-1}
   st.raw=null;
-  st.plan=P;st.name=name;st.example=false;pickShip(detectShip(name)||shipByName(P.vsl));voyFix(P,name,st.ship);st.filter=[];st.sel=-1;st.pick=[];st.lines=st.orig=st.plan0=st.p0=null;st.undo=[];st.mod=false;st.saved="";st.ll=[];st.sft={};st.pre=false;sumReset();st.open=null;st.q="";$("q").value="";$("sheet").hidden=true;
+  st.plan=P;st.name=name;st.example=false;pickShip(detectShip(name)||shipByName(P.vsl));voyFix(P,name,st.ship);st.filter=[];st.sel=-1;st.pick=[];st.lines=st.orig=st.plan0=st.p0=null;st.undo=[];st.mod=false;st.saved="";st.ll=[];st.sft={};st.pre=true;sumReset();st.open=null;st.q="";$("q").value="";$("sheet").hidden=true;
   document.title=name.replace(/\.(asc|edi)$/i,"")+" · PLAN VIEWER"+ZW;
   render(); if(typeof autoFit==="function")autoFit(); else toBow();
   tabDraw();
@@ -3821,7 +3821,7 @@ function planPort(){var me=outInfo().port||"";if(!me||!st.plan)return "";var k=s
 var PREP={k:"",v:""};
 function prePol(){if(!st.plan)return "";var me=planPort();if(me!=="PUS"&&me!=="PNC")return "";var o=me==="PUS"?"PNC":"PUS",k=st.name+"|"+st.plan.boxes.length+"|"+(st.ll||[]).length;
   if(PREP.k!==k){PREP.k=k;PREP.v=st.plan.boxes.some(function(b){return String(b.pol).slice(-3)===o})||(st.ll||[]).some(function(e){return e&&e.b&&String(e.b.pol).slice(-3)===o})?o:""}return PREP.v}
-function earlyPol(){return LK.on&&LK.pol?LK.pol:(st.pre?prePol():"")}
+function earlyPol(){return LK.on&&LK.pol?LK.pol:(st.pre!==false?prePol():"")}   // 기본 = 켜짐 (사용자 결정). 끈 플랜만 st.pre===false
 function thisPort(b){var ep=earlyPol();if(ep&&String(b.pol).slice(-3)===ep)return true;   // 화면 나누기 · 같이 고치기: 먼저 가는 포트의 짐은 어느 쪽 플랜에서든 '싣는 짐'으로 다룸 (Shift 없이 옮겨지고, 쉬프팅으로 남지 않음)
   var me=planPort();return !!me&&(String(b.pol).slice(-3)===me||!!fromOf(b)||isNew(b))}
 function setPos(b,t){   // 실려 있는 컨테이너를 자리 t 로. 원래 자리를 쉬프팅 내역으로 남김(원래 자리로 돌아오면 지움)
@@ -6233,7 +6233,7 @@ var KEYS=[
   {keys:["베이 3D 플래닝","선박 그림 창"],d:"General Plan 윗줄, «모바일 리모컨» 왼쪽의 버튼 두 개: 베이 3D 플래닝(베이 하나를 입체로 싣고 옮기기) · 선박 그림 창(입체 · 옆모습 · 윗모습)을 켜고 꺼요"},
   {keys:["VESSEL VIEW","클릭"],d:"선박 입체 그림에서 컨테이너나 베이를 누르면 그 베이의 3D 플래닝으로 — 지정은 되지 않음 (Ctrl+클릭 = 머문 채 지정 · 여러 개, 오른쪽 버튼 = 해제). 베이 3D 플래닝에서는 클릭 = 지정, 더블클릭 = 그 베이의 Bay Plan. 지정은 General Plan · Bay Plan 과 같은 것"},
   {keys:["베이 3D 플래닝","클릭"],d:"베이 하나를 입체로 띄워 플래닝: 컨테이너를 눌러 지정 → 초록 빈 칸을 누르면 이동 (ROB 는 Shift+클릭). 로드리스트 · 팔레트 모드에서는 초록 칸 = 싣기, 컨테이너에 오른쪽 버튼 = 내리기 · 지우기. 빨간 칸 = OOG 때문에 못 쓰는 칸(DEAD). General Plan 에서 베이를 누르면 3D 도 그 베이로 넘어가요. Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정, 지정한 뒤(또는 로드리스트 · 팔레트에서) 초록 칸 위로 Ctrl + 끌기 = 여러 칸에 한꺼번에 놓기. 오른쪽 버튼 끌기 = 네모 안의 것 내리기 · 지우기. 베이 그림 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아가요"},
-  {keys:["북신 · 신북"],d:"두 번째 포트 플랜(북신이면 PNC)에서 첫 포트(PUS) 짐도 같이 짜기: 도구 › «PUS 짐도 플래닝» 을 켜면 PUS 에서 싣는 짐이 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요. 다 짜면 도구 › «PUS 플랜만 내보내기» — 탭으로 같이 열어 둔 PUS 플랜을 바탕으로(ROB · PNC 에서 내리는 짐 · 머리말 그대로) PUS 짐만 지금 배치대로 바꾼 ASC 가 저장돼요. PUS 출항 때 아직 다른 컨테이너가 있는 자리에 놓은 것이 있으면 그 자리를 알려 주고 내보내지 않아요. 신북이면 PUS · PNC 가 반대"},
+  {keys:["북신 · 신북"],d:"두 번째 포트 플랜(북신이면 PNC)에서 첫 포트(PUS) 짐도 같이 짜기: 도구 › «PUS 짐도 플래닝» 이 기본으로 켜져 있어서 PUS 에서 싣는 짐이 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요 (PUS 출항 뒤의 실제 쉬프팅을 적을 때는 꺼 주세요). 다 짜면 도구 › «PUS 플랜만 내보내기» — 탭으로 같이 열어 둔 PUS 플랜을 바탕으로(ROB · PNC 에서 내리는 짐 · 머리말 그대로) PUS 짐만 지금 배치대로 바꾼 ASC 가 저장돼요. PUS 출항 때 아직 다른 컨테이너가 있는 자리에 놓은 것이 있으면 그 자리를 알려 주고 내보내지 않아요. 신북이면 PUS · PNC 가 반대"},
   {keys:["화면 나누기"],d:"플랜 두 개를 한 창에 나란히: 도구 › 화면 나누기, 또는 탭 줄의 «◫ 나란히 보기». 지금 보던 플랜이 왼쪽, 나머지가 오른쪽에 뜨고 양쪽 다 그대로 고치고 저장 · 회신할 수 있어요. «같은 베이 따라가기»를 켜 두면 한쪽에서 연 베이가 반대쪽에도 열려요. «같이 고치기»: 두 플랜이 이어지는 두 포트(북항 → 신항, 신항 → 북항)의 것이면, 먼저 가는 포트에서 싣는 짐은 어느 쪽에서 옮기거나 고쳐도 반대쪽 플랜에 그대로 반영돼요(나중 포트의 짐 · ROB · 쉬프팅은 빼고). 반영하지 못한 것은 알려 주고, 띠에 서로 다른 자리 수가 보여요. «한 화면으로»를 누르면 고친 내용 그대로 탭으로 돌아와요. 탭 줄의 «⇄ 같은 베이» = 나누지 않고, 같은 베이를 다른 플랜에서 바로 보기 (폰에서 쓰기 좋아요)"},
   {keys:["←"],or:["→"],d:"Bay Plan 창에서 옆 베이로 넘기기"},
   {keys:["Enter"],d:"찾은 컨테이너의 베이 열기 · 고친 값 반영"},
