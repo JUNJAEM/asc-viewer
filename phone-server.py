@@ -798,7 +798,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("X-Frame-Options", "SAMEORIGIN" if getattr(self, "_frame", False) else "DENY")   # 뷰어 페이지만 자기 자신 안에 띄울 수 있음(화면 나누기의 두 칸). 다른 사이트는 못 띄움
         self.send_header("Referrer-Policy", "same-origin")
         self.send_header("X-Robots-Tag", "noindex, nofollow")
         if self.https():
@@ -819,6 +819,7 @@ class Handler(BaseHTTPRequestHandler):
         self.out(code, h, "text/html; charset=utf-8", extra=[("Content-Security-Policy", LOGIN_CSP)])
 
     def static(self, name, cache, inject=b""):
+        self._frame = name == "index.html"
         try:
             etag, data, gz = load_file(name, inject)
         except OSError:
@@ -889,7 +890,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---- 길
     def do_GET(self):
-        self._cookie = None
+        self._cookie = None; self._frame = False
         u = urllib.parse.urlsplit(self.path)
         path = u.path
         if path == "/healthz":
@@ -924,7 +925,7 @@ class Handler(BaseHTTPRequestHandler):
     do_HEAD = do_GET
 
     def do_POST(self):
-        self._cookie = None
+        self._cookie = None; self._frame = False
         u = urllib.parse.urlsplit(self.path)
         try:
             n = int(self.headers.get("Content-Length") or 0)

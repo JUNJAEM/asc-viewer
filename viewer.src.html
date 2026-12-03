@@ -1206,9 +1206,36 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
 [data-theme="dark"] #hero .hFoot{color:#a7abb3}
 @media (max-width:700px){[data-theme="dark"] #hero .hNav{background:transparent}}
 @media (prefers-reduced-motion:reduce){#hero *{animation:none!important;transition:none!important}}
+/* ---- 화면 나누기: 플랜 두 개를 한 창에 나란히 (북신 · 신북 동시 플래닝). 이 페이지가 틀이 되고, 두 칸은 같은 페이지를 ?pane=A · ?pane=B 로 띄운 것 ---- */
+#spBar,#spWrap{display:none}
+body.split{overflow:hidden}
+body.split>*:not(#spBar):not(#spWrap){display:none!important}
+body.split #spBar{display:flex;align-items:center;gap:8px;position:fixed;left:0;right:0;top:0;height:44px;padding:0 12px;box-sizing:border-box;background:#fff;color:#171a20;border-bottom:1px solid #c8d0dc;font-size:13px;z-index:5;white-space:nowrap;overflow-x:auto}
+[data-theme="dark"] body.split #spBar{background:#1b1e24;color:#f1f3f6;border-color:#3a3f4a}
+#spBar>b{letter-spacing:.22em;font-weight:800;margin-right:6px}
+#spBar .sp{flex:1}
+#spBar button{font:inherit;padding:6px 12px;min-height:32px;border:1px solid #b8c2d0;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+#spBar button:hover{border-color:#2468d6}
+#spBar button[aria-pressed="true"]{background:#111827;color:#fff;border-color:#111827}
+[data-theme="dark"] #spBar button{border-color:#4a505c}[data-theme="dark"] #spBar button[aria-pressed="true"]{background:#e8ecf3;color:#111;border-color:#e8ecf3}
+#spBar .nm{opacity:.7;max-width:24vw;overflow:hidden;text-overflow:ellipsis;padding:4px 8px;border-radius:6px;cursor:default}
+#spBar .nm.on{opacity:1;font-weight:700;box-shadow:inset 0 -2px 0 #2468d6}
+#spBar .nm i{font-style:normal;color:#c2410c;margin-left:4px}
+body.split #spWrap{display:flex;position:fixed;left:0;right:0;top:44px;bottom:0;background:#c8d0dc}
+#spWrap.v{flex-direction:column}#spWrap.sw{flex-direction:row-reverse}#spWrap.v.sw{flex-direction:column-reverse}
+#spWrap iframe{flex:1 1 50%;min-width:0;min-height:0;width:0;height:0;border:0;border-top:3px solid transparent;background:#fff;box-sizing:border-box}
+#spWrap.v iframe{width:100%}#spWrap:not(.v) iframe{height:100%}
+#spWrap iframe.on{border-top-color:#2468d6}
+#spDiv{flex:0 0 7px;cursor:col-resize;background:#c8d0dc;touch-action:none}#spWrap.v #spDiv{cursor:row-resize}
+#spDiv:hover,#spWrap.drag #spDiv{background:#2468d6}
+#spWrap.drag iframe{pointer-events:none}
+#tabs .tsp{font:inherit;font-size:12.5px;align-self:center;margin-left:6px;padding:5px 10px;border:1px solid var(--line,#b8c2d0);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+#tabs .tsp:hover{border-color:#2468d6}
+#bwFl{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bwFl[hidden]{display:none}
+body.pane #spBtn,body.pane #instBtn,body.pane #heroInst,body.pane:not(.empty) header.win>.tb{display:none!important}   /* 칸: 맨 윗줄(PLAN VIEWER · 항차)은 틀의 띠에 있으니 숨겨서 세로 자리를 아낌 */
 /* ---- 터치 기기(폰 · 태블릿): 누르는 것은 손가락 크기(40px)로, 한 줄에 안 들어가면 다음 줄로. 맨 끝에 둬서 양식(NEW · CASP)보다 뒤에 적용 ---- */
 @media (hover:none),(pointer:coarse){
-  .tools .btn,.tools button,.tools select,#ship,.tb button,.tb select,.etab button,.pvc select,.pvc button,.edw.kk button.ka,#llBox button,#llBox select,
+  .tools .btn,.tools button,.tools select,#ship,.tb button,.tb select,.etab button,.pvc select,.pvc button,.edw.kk button.ka,#llBox button,#llBox select,#tabs .tsp,#spBar button,
   #hero .hLinks button,#setV .seg button,.mnb,.mnp .btn,.chipb,#sortCol,#tabs .tn,#tabs .tx,.askb button,.bwf button,.mli .fb{min-height:40px}
   .tb button,#tabs .tx,.tools button{min-width:40px}
   .tb{flex-wrap:wrap;row-gap:6px}#bwX,#v3X,.tb>button:last-child{margin-left:auto}   /* 줄이 넘어가도 닫기(×)는 오른쪽 끝에 */
@@ -1247,7 +1274,8 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
         <button class="btn" id="findBtn" type="button" title="컨테이너 번호 찾기 (Alt + F)">SEARCH CNTR</button>
         <button class="btn" id="edBtn" type="button" aria-pressed="false" title="집계표(Pivot)와 컨테이너 목록(Editor) 창을 켜고 꺼요 (Alt + E)">PIVOT / EDITOR</button>
         <button class="btn" id="cbfBtn" type="button" hidden title="전산 부킹(B/K) · CBF 와 플랜 대조, 변동분, 마감 점검을 한 창에서 봐요">CBF · 마감 점검</button>
-        <button class="btn" id="codBtn" type="button" title="COD 문의: 컨테이너 번호를 붙여 넣으면 선내 위치와, 위에 실려 있어 들었다 놔야 하는 컨테이너 · 예상 비용을 계산해요">COD 리핸들링 계산</button></div></span>
+        <button class="btn" id="codBtn" type="button" title="COD 문의: 컨테이너 번호를 붙여 넣으면 선내 위치와, 위에 실려 있어 들었다 놔야 하는 컨테이너 · 예상 비용을 계산해요">COD 리핸들링 계산</button>
+        <button class="btn" id="spBtn" type="button" title="플랜 두 개를 한 창에 나란히 띄워 양쪽 다 고쳐요 (북신 · 신북 동시 플래닝). 한쪽에서 베이를 열면 반대쪽도 같은 베이가 열려요">화면 나누기 <small>플랜 두 개 나란히</small></button></div></span>
       <span class="pltop" id="plTop"><span class="seg plModes"><button type="button" data-pm="v" title="보기만 (플래닝 끔)">보기</button><button type="button" data-pm="ll" title="Planning by Load List (Alt + S)">로드리스트</button><button type="button" data-pm="pal" title="Planning by Palette (Alt + Q)">팔레트</button><button type="button" data-pm="sft" title="Shift Mode (Alt + W) — 컨테이너를 눌러 빼낸 뒤 다른 자리에 다시 싣기">Shift</button></span>
     <span class="seg plMir"><button type="button" data-mir="S" title="Single — 누른 칸에만 (Alt + Z)">S</button><button type="button" data-mir="2FA" title="Mirror for Fore and Aft — 같은 해치의 앞·뒤 20' 베이에 같이 싣고, 옮기거나 지울 때도 같이 해요 (Alt + C)">2F/A</button></span></span>
       <span class="mn" data-mn="etc"><button class="btn mnb" type="button" aria-haspopup="true" aria-expanded="false" title="단축키 모음 · 화면 설정">도움말 · 설정</button><div class="mnp" hidden role="menu">
@@ -1321,6 +1349,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
   <div class="tb"><span id="bwT"></span><small id="bwS"></small><span class="sp"></span>
     <button type="button" id="bwM" title="고른 컨테이너로 BPT 긴급양하 요청 메일을 만들어요. 고른 것이 없으면 컨테이너 찾기로 찾은 컨테이너로 만들어요" disabled>긴급양하 메일 생성</button>
     <button type="button" id="bwC" title="POD를 바꾼(COD) 컨테이너를 골라 COD NOTICE 메일을 만들어요. 고른 것이 없으면 컨테이너 찾기로 찾은 컨테이너로 만들어요" disabled>COD 메일 생성</button>
+    <button type="button" id="bwFl" hidden title="이 베이를 다른 플랜에서 봐요 (직전에 보던 플랜으로 넘어가요 — 북항 ↔ 신항 견주기)"></button>
     <button type="button" id="bwP" aria-label="왼쪽 베이" title="왼쪽 베이 (←)">◀</button><button type="button" id="bwN" aria-label="오른쪽 베이" title="오른쪽 베이 (→)">▶</button>
     <button type="button" id="bwZ" aria-label="최대화" title="최대화 / 이전 크기 (제목줄 더블클릭)">□</button><button type="button" id="bwX" aria-label="닫기" title="닫기 (Esc)">×</button></div>
   <div class="bpl" id="bwPl" hidden><b class="plNm"></b><span class="plMsg"></span></div>
@@ -1816,13 +1845,15 @@ function render(){
   BAY2P={};ORD.forEach(function(id){var nm=PANELS[id].p.name.match(/\d+/g)||[];nm.forEach(function(n){if(!(+n in BAY2P))BAY2P[+n]=id})});
   var oe=$("ogSum");if(oe){if(OGN.n||OGN.bad)oe.innerHTML='<span>OOG</span><b>'+OGN.n+(OGN.bad?' <small style="color:var(--warn)" title="DEAD 칸에 실렸거나, 폭 · 높이 초과 화물과 겹치는 컨테이너예요. 플랜에서 빨간 테두리로 보여요">✗ 겹침 '+OGN.bad+'</small>':'')+'</b>';else oe.remove()}
   pvSnap(); edDraw(); pickFlag(); if(!$("v3").hidden)v3Build();
-  wsTouch();
+  wsTouch();if(PANE)paneBay();
 }
 
 function drawWin(){
   var w=$("bw"),d=BP[st.open];
   if(!d){st.open=null;w.hidden=true;plDraw();return}
-  $("bwT").textContent="Bay Plan - "+d.name; $("bwS").textContent=d.sub;
+  var flTo=tabFlipTo(),NM=flTo>=0?tabNames():null;   // 플랜을 둘 넘게 열어 뒀으면: 어느 플랜의 베이인지 제목에 적고, 같은 베이를 다른 플랜에서 보는 단추를 보여 줌
+  $("bwT").textContent="Bay Plan - "+d.name+(NM?"  ·  "+NM[CUR]:""); $("bwS").textContent=d.sub;
+  $("bwFl").hidden=flTo<0;if(flTo>=0)$("bwFl").textContent="⇄ "+NM[flTo];
   var sc=$("bwB").scrollTop; $("bwB").innerHTML=d.html; $("bwB").scrollTop=sc;
   // 칸 높이: 그 베이의 단 수가 화면 높이에 다 들어오게 (24~42px), 창 폭은 칸 비율에 맞춤
   var Q=PANELS[st.open],nt=Q?Q.T.D.length+Q.T.H.length:8,nr=Q?Q.rs.length:8,PH=isPhone();
@@ -2818,7 +2849,10 @@ function ascOut(){   // 내보낼 ASC 글: 지운 컨테이너 줄을 빼고, �
   keep=keep.filter(function(l){if(l.indexOf("***")===0){inDg=/IMDG/i.test(l);return true}return !(inDg&&/^\d{6}/.test(l)&&!used[l.slice(0,4)])});
   keep[0]=keep[0].replace(/RECORD=\s*\d+\s*/,function(m){return fx("RECORD="+n,m.length)});
   return keep.join(st.eol)}
-function reparse(){var P=parseAsc(st.lines.join("\n"));st.plan=P}
+function reparse(){var O=st.plan,P=parseAsc(st.lines.join("\n"));
+  // 파일 이름 · 전산 · 직접 고친 항차(voyFix)는 다시 읽어도 그대로 — 전에는 한 번 고치거나 되돌리면 머리글의 옛 항차로 돌아갔음 (머리글 항차가 그대로일 때만)
+  if(O&&O.voyAlt!=null&&String(P.voy||"").trim().toUpperCase()===O.voyAlt){P.voyAlt=O.voyAlt;P.voy=O.voy;P.voyWhy=O.voyWhy}
+  st.plan=P}
 function dirtyN(){var n=0;if(st.lines)for(var i=0;i<st.lines.length;i++)if(st.lines[i]!==st.orig[i])n++;return n}
 function saveAsc(){
   if(!st.lines)return;
@@ -2891,24 +2925,38 @@ function exportPlan(kind){
 }
 function latin1(u){var s="",i=0;for(;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return s}
 function loadBytes(u,name){   // 바이트를 1:1 글자로 읽어야 저장할 때 원본과 한 바이트도 안 달라짐
+  if(typeof SP==="object"&&SP&&SP.on&&!SP.ending){spSend(SP.act,{k:"file",name:name,u:u});return}   // 화면을 나눈 동안에는 지금 쓰는 칸에서 엶
   var t=latin1(u);load(t,name);
   st.raw=t;
   if(st.plan&&!st.example&&st.name===name&&!st.plan.edi){st.eol=/\r\n/.test(t)?"\r\n":"\n";st.lines=t.split(/\r?\n/);st.orig=st.lines.slice();st.plan0=parseAsc(st.lines.join("\n"));st.p0={};st.plan0.boxes.forEach(function(b){st.p0[b.li]=b});render();autoFit()}
 }
 // ---------- 플랜 탭: 플랜을 연 채로 다른 파일을 열면 탭이 하나 더 생김. 탭을 누르면 그 플랜으로 바뀜(한 번에 하나만 보임) ----------
 // 지금 보이는 플랜은 st 에 살아 있고, 나머지 탭은 st 에서 아래 항목만 떠 둔 사본을 TABS 에 넣어 둠.
+var PANE=(/[?&]pane=([AB])(&|$)/.exec(location.search)||[])[1]||"";if(PANE&&window.parent===window)PANE="";   // 화면 나누기의 한 칸으로 떠 있나 ("A" · "B"). 아니면 ""
+if(PANE)document.body.classList.add("pane");
+var PTO=location.protocol==="file:"?"*":location.origin;   // 틀 ↔ 칸 사이에 주고받을 때의 상대 주소 (PC 설치판은 파일이라 주소가 없음)
 var ZW=window.__INBOX__?"\u200B":"";   // PC 설치판 창 표시(제목 끝의 안 보이는 글자): 실행 파일이 이 창을 찾아 다음 파일을 넘겨줌
 var TABS=[],CUR=-1,TKEYS=["plan","name","example","filter","q","sel","open","ship","shipBad","pick","lines","orig","eol","plan0","p0","undo","mod","saved","raw","ll","sft"];
 function tabSave(){if(CUR<0||!st.plan)return;var o={};TKEYS.forEach(function(k){o[k]=st[k]});TABS[CUR]=o}
 function tabDraw(){homeDraw();wsTouch();var t=$("tabs");t.hidden=TABS.length<2;if(t.hidden){t.innerHTML="";return}
-  t.innerHTML=TABS.map(function(T,i){var S=i===CUR?st:T,nm=((S.ship?S.ship+" ":"")+((S.plan&&S.plan.voy)||"")).trim()||S.name||"플랜";
+  var NM=tabNames();t.innerHTML=TABS.map(function(T,i){var S=i===CUR?st:T,nm=NM[i];
     if(/ - 이전 \d\d-\d\d \d{4}\.[a-z]+$/i.test(S.name||""))nm+=" · 이전 판";   // 메일함의 «이전 판과 비교»로 연 옛 플랜
     return '<span class="tab'+(i===CUR?' on':'')+'"><button type="button" class="tn" role="tab" aria-selected="'+(i===CUR)+'" data-tab="'+i+'" title="'+esc(S.name||"")+'">'+esc(nm)+'<small>'+(S.plan?S.plan.boxes.length+"개":"")+'</small></button>'+
-      '<button type="button" class="tx" data-tabx="'+i+'" aria-label="'+esc(nm)+' 닫기" title="이 플랜 닫기">×</button></span>'}).join("")}
+      '<button type="button" class="tx" data-tabx="'+i+'" aria-label="'+esc(nm)+' 닫기" title="이 플랜 닫기">×</button></span>'}).join("")+
+    '<button type="button" class="tsp" id="tabFlip" title="직전에 보던 다른 플랜으로 넘어가되, 지금 보는 베이를 그 플랜에서도 열어요 (북항 ↔ 신항 같은 베이 견주기)">⇄ 같은 베이</button>'+
+    (spCan()?'<button type="button" class="tsp" id="spTab" title="플랜 두 개를 한 창에 나란히 띄워 양쪽 다 고쳐요">◫ 나란히 보기</button>':"")}
 function tabShow(){   // st 가 바뀐 뒤 화면 맞추기
   $("q").value=st.q||"";$("sheet").hidden=true;sumReset();document.title=(st.name||"").replace(/\.(asc|edi)$/i,"")+" · PLAN VIEWER"+ZW;
   $("note").hidden=true;LAYSET=false;LAYOUT="wrap";$("lay").value="wrap";render();autoFit();tabDraw()}
-function tabGo(i){if(i===CUR||!TABS[i])return;tabSave();CUR=i;document.body.classList.remove("empty");var T=TABS[i];TKEYS.forEach(function(k){st[k]=T[k]});st.sel=-1;tabShow()}
+function tabGo(i){if(i===CUR||!TABS[i])return;tabSave();if(CUR>=0)TABP=CUR;CUR=i;document.body.classList.remove("empty");var T=TABS[i];TKEYS.forEach(function(k){st[k]=T[k]});st.sel=-1;tabShow()}
+var TABP=-1;   // 직전에 보던 탭
+function tabNames(){   // 탭에 적는 이름: 선박 + 항차. 같은 선박 · 항차의 플랜이 둘이면(북항 · 신항) 파일 이름으로 구분
+  var L=TABS.map(function(T,i){var S=i===CUR?st:T;return ((S.ship?S.ship+" ":"")+((S.plan&&S.plan.voy)||"")).trim()||S.name||"플랜"}),c={};
+  L.forEach(function(x){c[x]=(c[x]||0)+1});
+  return L.map(function(x,i){var S=i===CUR?st:TABS[i];return c[x]>1&&S.name?String(S.name).replace(/\.(asc|edi)$/i,""):x})}
+function tabFlipTo(){return TABS.length<2||CUR<0?-1:(TABS[TABP]&&TABP!==CUR?TABP:(CUR+1)%TABS.length)}
+function tabFlip(){if(TABS.length<2||CUR<0)return;var to=tabFlipTo(),id=st.open,h=id&&PANELS[id]?PANELS[id].p.h:(!$("v3").hidden&&V3.bay!=null?V3.bay:null);
+  tabGo(to);if(id||h!=null)bayFollow({open:id||null,h:h})}
 function tabStep(d){if(CUR<0)return homeBack();if(TABS.length<2)return;tabGo((CUR+d+TABS.length)%TABS.length)}
 // ---------- 시작 화면으로: 윗줄의 PLAN VIEWER 를 누르면 열어 둔 플랜(탭)은 그대로 두고 시작 화면을 보여 줌 ----------
 // 보이던 플랜을 탭에 떠 두고(tabSave) st 를 비움 = 플랜을 하나도 안 연 처음 상태와 같음(CUR=-1). 다른 점은 TABS 가 남아 있다는 것뿐.
@@ -2917,7 +2965,7 @@ function tabStep(d){if(CUR<0)return homeBack();if(TABS.length<2)return;tabGo((CU
 // 적는 것: 탭마다 원본 파일 글 · 고친 줄 · 쉬프팅 표시 · LOAD LIST · 고른 선박 · 붙어 온 메일. 되돌리기(Undo) 단계는 적지 않음. 예시 플랜은 적지 않음.
 // 적는 곳: 이 기기의 브라우저 저장소(IndexedDB "asc-viewer-work"). 서버로 가지 않음. 탭을 닫으면 그 플랜은 지워지고, 로그아웃하면 전부 지워짐.
 // 다시 열 때: 3시간 안쪽이고 폰(터치 기기 · 폰 서버판)이면 바로 그대로 열고, 그 밖에는 시작 화면의 «지난 작업» 줄에서 고르게 함(7일 지나면 버림).
-var WS={ok:!window.__STATIC__&&!!window.indexedDB,db:null,sig:"",tm:0,prev:null,ready:false,busy:false};
+var WS={ok:!window.__STATIC__&&!PANE&&!!window.indexedDB,db:null,sig:"",tm:0,prev:null,ready:false,busy:false};
 function wsDb(){return new Promise(function(ok,no){if(WS.db)return ok(WS.db);var r=indexedDB.open("asc-viewer-work",1);
   r.onupgradeneeded=function(){r.result.createObjectStore("kv")};r.onsuccess=function(){WS.db=r.result;ok(WS.db)};r.onerror=function(){no(r.error)}})}
 function wsOp(mode,fn){return wsDb().then(function(db){return new Promise(function(ok,no){var tx=db.transaction("kv",mode),q=fn(tx.objectStore("kv"));
@@ -2927,7 +2975,7 @@ function wsPut(k,v){return wsOp("readwrite",function(o){return v==null?o.delete(
 function wsWipe(){WS.prev=null;WS.sig="";clearTimeout(WS.tm);WS.ok=false;   // 로그아웃: 전부 지우고 더 적지 않음 (0.8초 안에 안 끝나도 넘어감)
   return Promise.race([wsOp("readwrite",function(o){return o.clear()}).catch(function(){}),new Promise(function(ok){setTimeout(ok,800)})])}
 function wsHash(a){var h=0,i,j,x;for(i=0;i<a.length;i++){x=a[i];for(j=0;j<x.length;j++)h=(h*31+x.charCodeAt(j))|0}return h}
-function wsSnap(){   // 지금 열려 있는 탭들 → 적어 둘 모양
+function wsSnap(full){   // 지금 열려 있는 탭들 → 적어 둘 모양. full = 화면 나누기에서 칸 ↔ 틀로 넘길 때: 되돌리기 단계 · 열어 둔 베이도 같이
   tabSave();var out=[],sig=[CUR];
   TABS.forEach(function(T,i){if(!T||!T.plan||T.example||!T.raw)return;
     var o={name:T.name,raw:T.raw,ship:T.ship||"",saved:T.saved||"",mref:MREF[T.name]||null,cur:i===CUR,dirty:0},ch=[],k,ex="";
@@ -2936,13 +2984,14 @@ function wsSnap(){   // 지금 열려 있는 탭들 → 적어 둘 모양
     else if(T.mod){o.boxes=T.plan.boxes;o.dirty=1}
     if(T.sft&&Object.keys(T.sft).length)o.sft=T.sft;
     if(T.ll&&T.ll.length)o.ll=T.ll;
+    if(full){o.undo=T.undo||[];o.open=T.open||null}else if(PANE)o.open=T.open||null;
     try{ex=JSON.stringify([o.sft||0,o.ll||0])}catch(_){delete o.ll}
     sig.push(T.name,o.ship,o.saved,T.raw.length,ch.length,wsHash(ch),wsHash([ex]),o.boxes?o.boxes.length:0,o.mref?o.mref.id:"");out.push(o)});
   return {t:Date.now(),tabs:out,sig:sig.join("|")}}
-function wsSave(){if(!WS.ok||!WS.ready||WS.busy)return;var S;try{S=wsSnap()}catch(_){return}
+function wsSave(){if(!WS.ok||!WS.ready||WS.busy)return;var S;try{S=SP.on?spWs():wsSnap()}catch(_){return}
   if(S.sig===WS.sig)return;WS.sig=S.sig;var v=S.tabs.length?{t:S.t,tabs:S.tabs}:null;
   wsPut("work",v).catch(function(){if(v)v.tabs.forEach(function(o){delete o.ll});return wsPut("work",v)}).catch(function(){})}
-function wsTouch(){if(!WS||!WS.ok)return;clearTimeout(WS.tm);WS.tm=setTimeout(wsSave,1200)}
+function wsTouch(){if(PANE){if(WS){clearTimeout(WS.tm);WS.tm=setTimeout(paneSnap,500)}return}if(!WS||!WS.ok)return;clearTimeout(WS.tm);WS.tm=setTimeout(wsSave,1200)}
 function wsBytes(t){var u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i)&255;return u}
 function wsRestore(W){   // 적어 둔 탭들을 다시 엶. 돌려주는 것 = 연 플랜 수
   if(!W||!W.tabs||!W.tabs.length)return 0;var n=0,cur="";WS.busy=true;
@@ -2953,6 +3002,8 @@ function wsRestore(W){   // 적어 둔 탭들을 다시 엶. 돌려주는 것 = 
     st.sft=o.sft||{};st.ll=o.ll||[];st.saved=o.saved||"";st.pick=[];st.sel=-1;
     if(o.ship&&o.ship!==st.ship&&SHIPS&&SHIPS[o.ship])pickShip(o.ship);
     if(o.mref)MREF[st.name]=o.mref;
+    if(o.undo&&o.undo.length)st.undo=o.undo;
+    if(o.open&&PANELS[o.open])st.open=o.open;
     if(o.cur)cur=o.name;tabSave()})}catch(_){}
   WS.busy=false;if(!n)return 0;
   var at=-1;TABS.forEach(function(T,k){if((k===CUR?st.name:T.name)===cur)at=k});
@@ -2974,9 +3025,114 @@ function wsStart(){if(!WS.ok)return;
     WS.prev=age<7*864e5?W:null;
     return wsPut("prev",WS.prev).then(function(){return wsPut("work",null)})
   }).catch(function(){}).then(function(){WS.ready=true;homeDraw();if(st.plan||TABS.length)wsTouch()})}
-function wsLeave(){clearTimeout(WS.tm);wsSave();if(WS.ok&&WS.ready&&TABS.length)wsPut("seen",Date.now()).catch(function(){})}
+function wsLeave(){if(PANE)return;clearTimeout(WS.tm);wsSave();if(WS.ok&&WS.ready&&(TABS.length||SP.on))wsPut("seen",Date.now()).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")wsLeave()});
 window.addEventListener("pagehide",wsLeave);
+// ---------- 화면 나누기 (1단계): 플랜 두 개를 한 창에 나란히 띄워 양쪽 다 고침 (북신 · 신북 동시 플래닝) ----------
+// 이 페이지(틀)가 같은 페이지를 ?pane=A · ?pane=B 로 두 번 띄움(iframe). 칸 하나하나가 뷰어 전체라 보기 · 수정 · 저장 · 회신이 지금 그대로 됨.
+// 틀 → 칸: 열어 둔 탭을 작업 저장과 같은 모양(wsSnap)으로 넘김 — 되돌리기 단계 · 열어 둔 베이까지. 칸 → 틀: 고칠 때마다 지금 모습을 알려 줌(틀이 이 기기에 적어 둠).
+// «한 화면으로» = 두 칸의 탭을 도로 받아 탭으로 엶. 두 칸에 같은 이름의 파일이 있으면 뒤의 것 이름에 (오른쪽)을 붙임(한쪽 수정이 덮이지 않게).
+// 같은 베이 따라가기: 한 칸에서 베이(Bay Plan · 베이 3D)를 열면 다른 칸도 그 해치를 엶. 플랜 내용은 서로 건드리지 않음(2단계에서 따로).
+// PC 설치판은 파일로 뜬 페이지라 칸과 틀이 서로의 화면을 직접 못 봄 → 전부 postMessage 로만 주고받음.
+var SP={on:false,ending:false,fr:{},init:{},snap:{},lab:{},ok:{},act:"A",follow:true,dir:"",sw:false,ver:0,rid:0,wait:{},tm:0};
+try{SP.follow=localStorage.getItem("ascSpFollow")!=="0";SP.dir=localStorage.getItem("ascSpDir")||""}catch(_){}
+var PB={sig:"",mute:false,ready:false,last:""};
+function spCan(){return !PANE&&!window.__STATIC__&&window.innerWidth>=640}
+function spSend(id,m){var f=SP.fr[id];if(!f||!f.contentWindow)return;m.pv="pane";
+  try{f.contentWindow.postMessage(m,PTO)}catch(_){if(m.tabs){m.tabs.forEach(function(o){delete o.undo});try{f.contentWindow.postMessage(m,PTO)}catch(_2){}}}}
+function spWs(){var out=[];["A","B"].forEach(function(id){(SP.snap[id]||[]).forEach(function(o){var c={},k;for(k in o)if(k!=="undo"&&k!=="open")c[k]=o[k];c.cur=!!o.cur&&id===SP.act;out.push(c)})});
+  return {t:Date.now(),tabs:out,sig:"sp|"+SP.ver}}
+function spDirty(){if(!SP.on)return false;return ["A","B"].some(function(id){return (SP.snap[id]||[]).some(function(o){return o.dirty&&!o.saved})})}
+function spBar(){if(!SP.on)return;var same=SP.lab.A&&SP.lab.B&&SP.lab.A.n&&SP.lab.B.n&&SP.lab.A.label===SP.lab.B.label;   // 같은 선박 · 항차(북항 · 신항)면 파일 이름으로 구분
+  ["A","B"].forEach(function(id){var e=$("spN"+id),L=SP.lab[id],f=SP.fr[id];if(!e)return;
+    e.innerHTML=L&&L.n?esc((same&&L.file)||L.label||"플랜")+(L.n>1?" 외 "+(L.n-1):"")+(L.dirty?"<i title=\"저장하지 않은 변경이 있어요\">●</i>":""):"<span style=\"opacity:.7\">빈 칸 — 여기서 플랜을 열어요</span>";
+    e.classList.toggle("on",SP.act===id);if(f)f.classList.toggle("on",SP.act===id)});
+  var w=$("spWrap");if(w){w.classList.toggle("v",SP.dir==="v");w.classList.toggle("sw",SP.sw)}
+  var d=$("spD");if(d)d.textContent=SP.dir==="v"?"좌우로":"위아래로";
+  var F=$("spF");if(F)F.setAttribute("aria-pressed",SP.follow)}
+function spGo(){
+  if(PANE||SP.on)return;if(!spCan())return say("화면이 좁아서 나란히 놓을 수 없어요 — 폰은 가로로 눕히거나, 탭 줄의 «⇄ 같은 베이»로 두 플랜을 넘겨 보세요.",true);
+  mnShut();var S=wsSnap(true).tabs,ci=-1,A=[],B=[];
+  S.forEach(function(o,i){if(o.cur)ci=i});if(ci<0&&S.length)ci=0;
+  S.forEach(function(o,i){o.cur=false;(i===ci?A:B).push(o)});if(A[0])A[0].cur=true;if(B[0])B[0].cur=true;
+  SP.init={A:A,B:B};SP.snap={A:A,B:B};SP.lab={};SP.ok={};SP.act="A";SP.sw=false;SP.ver++;
+  [["A",A],["B",B]].forEach(function(q){if(q[1].length){var fn=String(q[1][0].name||"").replace(/\.(asc|edi)$/i,"");SP.lab[q[0]]={label:fn,file:fn,n:q[1].length,dirty:0}}});
+  if(!SP.dir)SP.dir=window.innerWidth>=1000||window.innerWidth>window.innerHeight?"h":"v";
+  TABS=[];CUR=-1;TABP=-1;TKEYS.forEach(function(k){st[k]=null});st.pick=[];st.undo=[];st.sel=-1;st.name="";st.ship="";document.body.classList.add("empty");
+  $("note").hidden=true;$("sheet").hidden=true;$("v3").hidden=true;
+  var bar=document.createElement("div"),wr=document.createElement("div"),url=location.href.split(/[?#]/)[0];bar.id="spBar";wr.id="spWrap";
+  bar.innerHTML='<b>PLAN VIEWER</b><span class="nm" id="spNA"></span><span style="opacity:.4">│</span><span class="nm" id="spNB"></span><span class="sp"></span>'+
+    '<button type="button" id="spF" title="한쪽에서 베이를 열면(Bay Plan · 베이 3D) 반대쪽도 같은 베이가 열려요. 플랜 내용은 서로 바꾸지 않아요">같은 베이 따라가기</button>'+
+    '<button type="button" id="spD" title="두 플랜을 좌우로 / 위아래로 놓기"></button><button type="button" id="spS" title="두 플랜의 자리를 서로 바꿔요">자리 바꾸기</button>'+
+    '<button type="button" id="spX" title="나누기를 끝내고 두 플랜을 탭으로 되돌려요 (고친 내용 · 되돌리기 단계 그대로)">한 화면으로</button>';
+  wr.innerHTML='<iframe id="spFA" title="첫째 플랜" allow="clipboard-read; clipboard-write"></iframe><div id="spDiv" title="끌어서 두 칸의 크기를 바꿔요 (두 번 누르면 반반)"></div><iframe id="spFB" title="둘째 플랜" allow="clipboard-read; clipboard-write"></iframe>';
+  document.body.appendChild(bar);document.body.appendChild(wr);SP.fr={A:$("spFA"),B:$("spFB")};
+  document.body.classList.add("split");SP.on=true;document.title="화면 나누기 · PLAN VIEWER"+ZW;tabDraw();spBar();
+  SP.fr.A.src=url+"?pane=A";SP.fr.B.src=url+"?pane=B";
+  clearTimeout(SP.tm);SP.tm=setTimeout(function(){if(SP.on&&!(SP.ok.A&&SP.ok.B))spEnd(true)},10000)}
+function spAsk(id){return new Promise(function(ok){if(!SP.ok[id])return ok(SP.snap[id]||[]);var rid=++SP.rid,done=false;
+  SP.wait[rid]=function(t){done=true;ok(t||[])};spSend(id,{k:"snap?",rid:rid});setTimeout(function(){if(!done){delete SP.wait[rid];ok(SP.snap[id]||[])}},2000)})}
+function spEnd(fail){if(!SP.on||SP.ending)return;SP.ending=true;clearTimeout(SP.tm);
+  Promise.all([spAsk("A"),spAsk("B")]).then(function(R){
+    var tabs=[],seen={};
+    ["A","B"].forEach(function(id,k){(R[k]||[]).forEach(function(o){var nm=o.name,q=1,side=(id==="B")!==SP.sw?"오른쪽":"왼쪽";
+      while(seen[nm]){nm=String(o.name).replace(/(\.[A-Za-z0-9]+)?$/,function(x){return " ("+side+(q>1?" "+q:"")+")"+x});q++}
+      o.name=nm;seen[nm]=1;o.cur=!!o.cur&&id===SP.act;tabs.push(o)})});
+    document.body.classList.remove("split");SP.on=false;SP.ending=false;
+    var w=$("spWrap"),b=$("spBar");if(w)w.remove();if(b)b.remove();SP.fr={};SP.ok={};SP.snap={};SP.init={};SP.lab={};SP.wait={};
+    document.title="PLAN VIEWER MADE BY JUNJAE"+ZW;
+    var n=wsRestore({tabs:tabs});if(!n)tabDraw();
+    if(fail)say("화면을 나누지 못했어요 (칸이 뜨지 않았어요). 플랜은 그대로 탭에 있어요 — 뷰어를 닫았다 다시 열고 해 보세요.",true);
+    else if(n)say("한 화면으로 돌아왔어요 — 플랜 "+n+"개가 탭으로 열려 있어요 (고친 내용 · 되돌리기 단계 그대로).")})}
+function spMsg(e){var m=e.data;if(!m||m.pv!=="pane")return;
+  if(PTO!=="*"&&e.origin!==location.origin)return;
+  if(PANE){if(e.source===window.parent)paneIn(m);return}
+  if(!SP.on)return;var id=SP.fr.A&&e.source===SP.fr.A.contentWindow?"A":SP.fr.B&&e.source===SP.fr.B.contentWindow?"B":"";if(!id)return;
+  if(m.k==="ready"){SP.ok[id]=1;spSend(id,{k:"init",tabs:SP.snap[id]||SP.init[id]||[],follow:SP.follow})}
+  else if(m.k==="snap"){if(m.tabs){SP.snap[id]=m.tabs;SP.lab[id]={label:m.label,file:m.file,n:m.n,dirty:m.dirty};SP.ver++}   // tabs 가 없으면 = 칸이 못 떠 줌 → 마지막으로 받은 것을 씀
+    if(m.rid&&SP.wait[m.rid]){var f=SP.wait[m.rid];delete SP.wait[m.rid];f(SP.snap[id])}spBar();wsTouch()}
+  else if(m.k==="bay"){if(SP.follow)spSend(id==="A"?"B":"A",{k:"bay",open:m.open,h:m.h})}
+  else if(m.k==="focus"){if(SP.act!==id){SP.act=id;spBar()}}}
+window.addEventListener("message",spMsg);
+document.addEventListener("click",function(e){if(!SP.on)return;var t=e.target.id;
+  if(t==="spX")spEnd();
+  else if(t==="spF"){SP.follow=!SP.follow;try{localStorage.setItem("ascSpFollow",SP.follow?"1":"0")}catch(_){}spSend("A",{k:"follow",on:SP.follow});spSend("B",{k:"follow",on:SP.follow});spBar()}
+  else if(t==="spD"){SP.dir=SP.dir==="v"?"h":"v";try{localStorage.setItem("ascSpDir",SP.dir)}catch(_){}SP.fr.A.style.flex=SP.fr.B.style.flex="";spBar()}
+  else if(t==="spS"){SP.sw=!SP.sw;spBar()}
+  else if(t==="spNA"||t==="spNB"||(e.target.parentNode&&/^spN[AB]$/.test(e.target.parentNode.id||""))){var id=(/^spN([AB])$/.exec(t)||/^spN([AB])$/.exec(e.target.parentNode.id||"")||[])[1];if(id){SP.act=id;spBar();try{SP.fr[id].contentWindow.focus()}catch(_){}}}});
+// 가운데 띠를 끌어 두 칸의 크기 바꾸기 (끄는 동안에는 칸이 마우스를 가로채지 않게 함)
+document.addEventListener("pointerdown",function(e){if(!SP.on||e.target.id!=="spDiv")return;e.preventDefault();var w=$("spWrap"),d=e.target;w.classList.add("drag");try{d.setPointerCapture(e.pointerId)}catch(_){}
+  function mv(ev){var r=w.getBoundingClientRect(),v=SP.dir==="v",q=v?(ev.clientY-r.top)/r.height:(ev.clientX-r.left)/r.width;if(SP.sw)q=1-q;q=Math.max(0.18,Math.min(0.82,q));
+    SP.fr.A.style.flex="1 1 "+(q*100).toFixed(1)+"%";SP.fr.B.style.flex="1 1 "+((1-q)*100).toFixed(1)+"%"}
+  function up(){w.classList.remove("drag");d.removeEventListener("pointermove",mv);d.removeEventListener("pointerup",up);d.removeEventListener("pointercancel",up)}
+  d.addEventListener("pointermove",mv);d.addEventListener("pointerup",up);d.addEventListener("pointercancel",up)});
+document.addEventListener("dblclick",function(e){if(SP.on&&e.target.id==="spDiv"){SP.fr.A.style.flex=SP.fr.B.style.flex=""}});
+// ----- 칸 쪽 -----
+function panePost(m){m.pv="pane";try{window.parent.postMessage(m,PTO)}catch(_){if(m.tabs){m.tabs.forEach(function(o){delete o.undo});try{window.parent.postMessage(m,PTO)}catch(_2){}}}}
+function paneSnap(rid){if(!PANE||!PB.ready)return;var S;try{S=wsSnap(!!rid)}catch(_){if(rid)panePost({k:"snap",tabs:null,rid:rid});return}
+  if(!rid&&S.sig===PB.last)return;PB.last=S.sig;
+  var dn=0;S.tabs.forEach(function(o){if(o.dirty&&!o.saved)dn++});
+  panePost({k:"snap",tabs:S.tabs,n:S.tabs.length,dirty:dn,rid:rid||0,file:String(st.name||(S.tabs[0]&&S.tabs[0].name)||"").replace(/\.(asc|edi)$/i,""),label:st.plan?(((st.ship?st.ship+" ":"")+(st.plan.voy||"")).trim()||String(st.name||"").replace(/\.(asc|edi)$/i,"")):(S.tabs[0]?String(S.tabs[0].name).replace(/\.(asc|edi)$/i,""):"")})}
+function paneIn(m){
+  if(m.k==="init"){if(PB.ready)return;SP.follow=!!m.follow;if(m.tabs&&m.tabs.length)wsRestore({tabs:m.tabs});PB.ready=true;PB.last="";paneSnap()}
+  else if(m.k==="snap?")paneSnap(m.rid||-1);
+  else if(m.k==="file"){try{loadBytes(m.u,m.name||"plan.asc")}catch(_){}}
+  else if(m.k==="follow")SP.follow=!!m.on;
+  else if(m.k==="bay")bayFollow(m)}
+function paneBay(){   // 이 칸에서 베이를 열었으면(또는 다른 베이로 넘겼으면) 틀에 알림 → 다른 칸이 따라옴
+  if(!PANE||!st.plan)return;var v=typeof V3==="object"&&V3&&!$("v3").hidden&&V3.bay!=null?V3.bay:null,s=(st.open||"")+"|"+(v==null?"":v);
+  if(s===PB.sig)return;PB.sig=s;if(PB.mute||!PB.ready||(!st.open&&v==null))return;
+  panePost({k:"bay",open:st.open||null,h:v!=null?v:(PANELS[st.open]?PANELS[st.open].p.h:null)})}
+if(PANE){window.addEventListener("pointerdown",function(){panePost({k:"focus"})},true);window.addEventListener("focus",function(){panePost({k:"focus"})})}
+// 다른 플랜에서 연 베이를 이 플랜에서도 엶 (화면 나누기의 따라가기 · 탭 줄의 «⇄ 같은 베이»). m = {open: Bay Plan 창의 이름, h: 해치 번호}
+function bayFollow(m){if(!st.plan||!m)return;PB.mute=true;
+  try{var id=m.open&&PANELS[m.open]?m.open:null,h=m.h!=null?m.h:(id?PANELS[id].p.h:null),kd;
+    if(!id&&h!=null&&(m.open||st.open)){kd=m.open?String(m.open).slice(-1):(PANELS[st.open]?PANELS[st.open].p.kind:"a");
+      id=PANELS["bp"+h+kd]?"bp"+h+kd:PANELS["bp"+h+"a"]?"bp"+h+"a":PANELS["bp"+h+"f"]?"bp"+h+"f":null}
+    if(id&&st.open!==id){st.open=id;st.sel=-1;$("sheet").hidden=true;render()}
+    if(h!=null&&typeof V3==="object"&&V3&&!$("v3").hidden&&V3.bay!=null&&V3.bay!==h&&(PANELS["bp"+h+"a"]||PANELS["bp"+h+"f"])){V3.last=h;v3BaySet(h)}
+  }catch(_){}
+  PB.mute=false;PB.sig=(st.open||"")+"|"+(typeof V3==="object"&&V3&&!$("v3").hidden&&V3.bay!=null?V3.bay:"")}
 var HOME={last:-1};
 function goHome(){if(window.__STATIC__||CUR<0||!st.plan)return;
   mnShut();tabSave();HOME.last=CUR;CUR=-1;
@@ -2999,7 +3155,8 @@ function tabClose(i){
   var n=i===CUR?Math.min(i,TABS.length-1):(i<CUR?CUR-1:CUR);CUR=-1;
   var T=TABS[n];CUR=n;TKEYS.forEach(function(k){st[k]=T[k]});st.sel=-1;tabShow()}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-tab]"),x=e.target.closest&&e.target.closest("[data-tabx]");
-  if(x)tabClose(+x.dataset.tabx);else if(a){TABX=-1;tabGo(+a.dataset.tab)}});
+  if(x)tabClose(+x.dataset.tabx);else if(a){TABX=-1;tabGo(+a.dataset.tab)}
+  else if(e.target.id==="tabFlip"||e.target.id==="bwFl")tabFlip();else if(e.target.id==="spTab"||(e.target.closest&&e.target.closest("#spBtn")))spGo()});
 // 파일 이름에 적힌 항차. 전산 이름(ASC609_서비스_항차_포트_선박) · 선박 코드에 붙여 쓴 것(OSVY2664E, HAB2613SPUS) · 따로 떨어진 것(OSVY_2664E_PUS)
 function nameVoy(nm,ship){nm=String(nm||"").toUpperCase().replace(/\.(ASC|EDI)$/,"");
   var m=/ASC\d+_[A-Z0-9]+_(\d{3,4}[A-Z])_[A-Z]{5}_[A-Z0-9]{3,5}/.exec(nm);if(m)return m[1];
@@ -3094,7 +3251,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.cla
 document.addEventListener("click",function(e){if(e.target.id==="eSave"){saveAsc();if(st.sel>=0)showBox(st.sel);return}
   if(e.target.id==="eUndo"&&st.lines){var b=st.plan.boxes[st.sel];if(!b)return;
   pushUndo();st.lines[b.li]=st.orig[b.li];st.saved="";reparse();render();showBox(st.sel)}});
-window.addEventListener("beforeunload",function(e){if(dirtyN()&&!st.saved){e.preventDefault();e.returnValue=""}});
+window.addEventListener("beforeunload",function(e){if((dirtyN()&&!st.saved)||(!PANE&&spDirty())){e.preventDefault();e.returnValue=""}});
 $("file").onchange=function(e){if(e.target.files[0])readFile(e.target.files[0]);e.target.value=""};
 document.addEventListener("dragover",function(e){e.preventDefault();document.body.classList.add("drag")});
 document.addEventListener("dragleave",function(){document.body.classList.remove("drag")});
@@ -5547,7 +5704,8 @@ function v3BaySet(h){
   var was=V3.bay!=null,TR=v3TransBegin(was,h);V3.bay=h;V3.hov=null;V3.hovI=null;V3.hovG=null;$("v3Tip").hidden=true;
   V3.B=h!=null?v3Bay(h):null;if(!V3.B)V3.bay=null;V3.sig=v3Sig();V3.seen=st.open;
   V3.an=null;V3.snap=V3.B?v3Snap(V3.B):null;   // 베이를 바꾸면 그 베이의 지금 모습에서 다시 시작
-  v3BayAng(was);v3BayUi();v3Info();v3Draw();if(TR){if(TR.slide)v3SlideRun(TR);else v3TransRun(TR,was)}}
+  v3BayAng(was);v3BayUi();v3Info();v3Draw();if(TR){if(TR.slide)v3SlideRun(TR);else v3TransRun(TR,was)}
+  if(PANE)paneBay()}
 function v3BayAuto(){var P,L=v3Hatches(),best=null,n=-1;   // 어느 베이부터: 열어 둔 Bay Plan > 지정한 컨테이너의 베이 > 지난번 베이 > 화물이 가장 많은 베이
   if(st.open&&(P=PANELS[st.open]))return P.p.h;
   if(st.pick.length&&(P=PANELS[BOXP[st.pick[0]]]))return P.p.h;
@@ -5923,6 +6081,7 @@ var KEYS=[
   {keys:["VESSEL VIEW"],d:"General Plan 윗줄의 묶음 버튼: General Plan 선체 윤곽 · 선박 그림 창(입체 · 옆모습 · 윗모습) · 베이 3D 플래닝을 켜고 꺼요"},
   {keys:["VESSEL VIEW","클릭"],d:"선박 입체 그림에서 컨테이너나 베이를 누르면 그 베이의 3D 플래닝으로 — 지정은 되지 않음 (Ctrl+클릭 = 머문 채 지정 · 여러 개, 오른쪽 버튼 = 해제). 베이 3D 플래닝에서는 클릭 = 지정, 더블클릭 = 그 베이의 Bay Plan. 지정은 General Plan · Bay Plan 과 같은 것"},
   {keys:["베이 3D 플래닝","클릭"],d:"베이 하나를 입체로 띄워 플래닝: 컨테이너를 눌러 지정 → 초록 빈 칸을 누르면 이동 (ROB 는 Shift+클릭). 로드리스트 · 팔레트 모드에서는 초록 칸 = 싣기, 컨테이너에 오른쪽 버튼 = 내리기 · 지우기. 빨간 칸 = OOG 때문에 못 쓰는 칸(DEAD). General Plan 에서 베이를 누르면 3D 도 그 베이로 넘어가요. Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정, 지정한 뒤(또는 로드리스트 · 팔레트에서) 초록 칸 위로 Ctrl + 끌기 = 여러 칸에 한꺼번에 놓기. 오른쪽 버튼 끌기 = 네모 안의 것 내리기 · 지우기. 베이 그림 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아가요"},
+  {keys:["화면 나누기"],d:"플랜 두 개를 한 창에 나란히: 도구 › 화면 나누기, 또는 탭 줄의 «◫ 나란히 보기». 지금 보던 플랜이 왼쪽, 나머지가 오른쪽에 뜨고 양쪽 다 그대로 고치고 저장 · 회신할 수 있어요. «같은 베이 따라가기»를 켜 두면 한쪽에서 연 베이가 반대쪽에도 열려요. «한 화면으로»를 누르면 고친 내용 그대로 탭으로 돌아와요. 탭 줄의 «⇄ 같은 베이» = 나누지 않고, 같은 베이를 다른 플랜에서 바로 보기 (폰에서 쓰기 좋아요)"},
   {keys:["←"],or:["→"],d:"Bay Plan 창에서 옆 베이로 넘기기"},
   {keys:["Enter"],d:"찾은 컨테이너의 베이 열기 · 고친 값 반영"},
   {keys:["Esc"],d:"열려 있는 창 닫기"}
@@ -5975,7 +6134,7 @@ setZoom(zoom);
 if(window.__ICON__){$("logo").src=window.__ICON__;$("logo").hidden=false}   // 이 PC 전용 그림 (실행 파일이 넣어 줌)
 // PC 설치판: 이미 떠 있는 뷰어 창이 있으면, 다음에 더블클릭한 파일은 새 창 대신 이 창의 탭으로 들어옴.
 // 실행 파일(open-asc.ps1)이 작은 파일(inbox.js)에 새 플랜을 적어 두고, 이 화면이 그 파일을 1초에 한 번쯤 읽어 봄.
-if(window.__INBOX__&&!window.__STATIC__){
+if(window.__INBOX__&&!window.__STATIC__&&!PANE){   // 화면 나누기의 칸은 읽지 않음 — 틀이 읽어서 지금 쓰는 칸으로 넘김(loadBytes)
   var IN0=Date.now()-1500,INS={};
   window.__ASC_INBOX__=function(m){if(!m||INS[m.id]||m.t<IN0)return;INS[m.id]=1;
     try{var bn=atob(m.b64),uu=new Uint8Array(bn.length);for(var i2=0;i2<bn.length;i2++)uu[i2]=bn.charCodeAt(i2);loadBytes(uu,m.name||"plan.asc");window.focus()}catch(_){}};
@@ -6000,7 +6159,7 @@ function unzip1(u){   // zip 안의 플랜 파일 하나 꺼내기 (.asc 먼저,
     if(pick.meth!==8||typeof DecompressionStream==="undefined")return no(new Error("이 기기에서는 압축을 풀 수 없어요 — 단축어에서 ‘아카이브 만들기’ 단계를 빼 주세요"));
     new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer().then(function(b){ok({name:pick.name,data:new Uint8Array(b)})},no)})}
 function hashPlan(){
-  var h=location.hash||"",m=/[#&]d=([\s\S]*)$/.exec(h);if(!m||window.__STATIC__)return;
+  var h=location.hash||"",m=/[#&]d=([\s\S]*)$/.exec(h);if(!m||window.__STATIC__||PANE)return;
   var full=location.href.length;
   try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}
   var raw=m[1],name="",a=/^#n=([^&]*)&d=/.exec(h),z=/&n=([^&]*)$/.exec(raw);
@@ -6036,11 +6195,12 @@ window.addEventListener("hashchange",hashPlan);
 function shipByName(v){v=String(v||"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();if(!SHIPS||v.length<5)return "";
   for(var k in SHIPS){var n=String(SHIPS[k].n||"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();if(n&&(n===v||(v.length>=8&&n.indexOf(v)===0)||(n.length>=8&&v.indexOf(n)===0)))return k}return ""}
 var E=window.__ASC__;
-if(E&&E.b64){var bin=atob(E.b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+if(E&&E.b64&&!PANE){/* 화면 나누기의 칸은 틀이 넘겨주는 플랜만 엶 */var bin=atob(E.b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   loadBytes(u,E.name||"plan.asc")}
 if(!st.plan)document.body.classList.add("empty");
 hashPlan();   // 처음 화면은 비워 둠 (예시 플랜을 보여 주지 않음)
 wsStart();    // 이 기기에 적어 둔 작업이 있으면 이어서 (다른 길로 플랜이 열렸으면 «지난 작업» 줄로만)
+if(PANE)panePost({k:"ready"});   // 화면 나누기의 칸: 준비됐다고 틀에 알림 → 틀이 플랜을 넘겨줌
 // ---------- 새 플랜 알림 (폰 서버판): 이 기기를 알림 받을 곳으로 올려 둠 ----------
 // 서버가 3분마다 내 회사 PC 의 메일 목록을 보고, 처음 보는 플랜 메일이 있으면 이 기기로 알림을 보냄. 회사 PC · 아웃룩이 멈춘 때도.
 // 아이폰은 «홈 화면에 추가»로 설치한 앱에서만 됨(사파리 탭에서는 PushManager 가 없음).
