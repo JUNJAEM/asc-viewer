@@ -1143,6 +1143,30 @@ body.empty header.win,body.empty .cr{display:none!important}
 body.empty .wrap{gap:0}
 body.empty #hero{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;color:#171a20;background:#fff}
 #hero button{font:inherit;cursor:pointer}
+/* 공선에서 그리기: 시작 화면의 세 번째 버튼 → 선박 · 항차 · 포트를 고르는 작은 창 */
+body.static #hero [data-ha="blank"]{display:none}
+#nbV{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(20,45,85,.28);padding:16px}
+#nbV[hidden]{display:none}
+[data-skin="new"] #nbV{background:rgba(128,128,128,.62);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:tsIn .25s ease backwards}
+[data-skin="new"][data-theme="dark"] #nbV{background:rgba(0,0,0,.62)}
+#nbV .hwin{width:min(400px,100%)}
+#nbV .body{display:flex;flex-direction:column;gap:10px}
+#nbV p{margin:0;font-size:13px}
+#nbV label,#nbV .nbPt{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--fg2)}
+#nbV input{font:inherit;font-size:16px;font-weight:400;padding:7px 9px;border:1px solid #707f96;border-radius:4px;background:var(--win);color:var(--fg);text-transform:uppercase;min-width:0;width:100%;box-sizing:border-box}
+#nbV input::placeholder{text-transform:none;font-size:13px}
+#nbList{display:flex;flex-direction:column;height:156px;overflow:auto;border:1px solid rgba(128,128,128,.45);border-radius:4px}
+#nbList button{flex:none;font:inherit;font-size:13px;text-align:left;padding:7px 9px;border:0;border-bottom:1px solid rgba(128,128,128,.2);background:transparent;color:var(--fg);cursor:pointer}
+#nbList button b{display:inline-block;min-width:46px}
+#nbList button[aria-pressed="true"]{background:#3e6ae1;color:#fff}
+#nbList span{padding:10px;font-size:12.5px;font-weight:400;color:var(--fg2)}
+#nbPorts{display:flex;gap:6px}
+#nbPorts button{flex:none;font:inherit;font-size:13px;font-weight:700;padding:7px 10px;border:1px solid #707f96;border-radius:4px;background:var(--win);color:var(--fg);cursor:pointer;white-space:nowrap}
+#nbPorts button[aria-pressed="true"]{background:#3e6ae1;border-color:#3e6ae1;color:#fff}
+#nbPorts input{flex:1 1 0}
+#nbMsg{color:#c13229;font-weight:700}
+#nbV .askb{margin-top:4px}
+#nbV #nbGo{background:#3e6ae1;border-color:#3e6ae1;color:#fff}
 /* 윗줄의 PLAN VIEWER 를 누르면 시작 화면으로 (플랜 탭은 그대로). 시작 화면에는 «열어 둔 플랜» 줄이 생기고, 누르면 그 플랜으로 돌아감 */
 #homeBtn{cursor:pointer;border-radius:3px}#homeBtn:hover{opacity:.65}#homeBtn:focus-visible{outline:2px solid #3e6ae1;outline-offset:3px}body.static #homeBtn{cursor:default;opacity:1}
 body.empty #tabs,body.empty #plStrip{display:none!important}
@@ -1194,7 +1218,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
   #hero .hOpen button{height:30px;padding:0 12px;border-color:transparent;background:rgba(255,255,255,.92)}
   #hero .hStage{min-height:480px}
   #hero .hCap{padding:clamp(100px,19vh,150px) 24px 0}#hero h1{font-size:clamp(30px,9.5vw,44px);letter-spacing:.1em;text-indent:.1em}#hero .hTtl p{margin-top:12px}
-  #hero .hBtns{margin-top:auto;margin-bottom:52px;width:100%;max-width:420px;gap:8px}#hero .hBtns button{flex:1 1 0;width:auto;height:44px}#hero .hDrop{display:none}
+  #hero .hBtns{margin-top:auto;margin-bottom:52px;width:100%;max-width:420px;gap:8px}#hero .hBtns button{flex:1 1 0;width:auto;height:44px;padding:0;white-space:nowrap;font-size:13.5px}#hero .hDrop{display:none}
   #hero .hArt,#hero .hSlide.s2 .hArt,#hero .hSlide.s3 .hArt{top:38%;bottom:112px;padding:0 3vw}
 }
 @media (max-height:520px) and (min-width:701px){#hero .hStage{min-height:300px}#hero .hCap{padding-top:18px}#hero .hTtl p{margin-top:6px}#hero .hBtns{margin-top:12px}#hero .hDrop{display:none}#hero .hArt,#hero .hSlide.s2 .hArt,#hero .hSlide.s3 .hArt{top:52%}}
@@ -1297,7 +1321,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
       <div class="hSlide s2" data-t="BAY PLAN" data-d="베이별 적부 확인부터 3D 플래닝까지"><div class="hArt"><svg viewBox="0 0 738 466" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="134" y="10" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="181" y="10" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="228" y="10" width="44" height="30" rx="2" fill="#eb5757"/><rect x="275" y="10" width="44" height="30" rx="2" fill="#eb5757"/><rect x="322" y="10" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="416" y="10" width="44" height="30" rx="2" fill="#f2994a"/><rect x="463" y="10" width="44" height="30" rx="2" fill="#f2994a"/><rect x="510" y="10" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="557" y="10" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="87" y="43" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="134" y="43" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="181" y="43" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="228" y="43" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="275" y="43" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="369" y="43" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="416" y="43" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="463" y="43" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="510" y="43" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="557" y="43" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="604" y="43" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="40" y="76" width="44" height="30" rx="2" fill="#f2994a"/><rect x="87" y="76" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="134" y="76" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="181" y="76" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="228" y="76" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="322" y="76" width="44" height="30" rx="2" fill="#52b86a"/><rect x="369" y="76" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="416" y="76" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="463" y="76" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="510" y="76" width="44" height="30" rx="2" fill="#eb5757"/><rect x="557" y="76" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="604" y="76" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="651" y="76" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="40" y="109" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="87" y="109" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="134" y="109" width="44" height="30" rx="2" fill="#52b86a"/><rect x="181" y="109" width="44" height="30" rx="2" fill="#52b86a"/><rect x="275" y="109" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="322" y="109" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="369" y="109" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="416" y="109" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="463" y="109" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="510" y="109" width="44" height="30" rx="2" fill="#eb5757"/><rect x="557" y="109" width="44" height="30" rx="2" fill="#eb5757"/><rect x="604" y="109" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="651" y="109" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="40" y="142" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="87" y="142" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="134" y="142" width="44" height="30" rx="2" fill="#eb5757"/><rect x="228" y="142" width="44" height="30" rx="2" fill="#eb5757"/><rect x="275" y="142" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="322" y="142" width="44" height="30" rx="2" fill="#eb5757"/><rect x="369" y="142" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="416" y="142" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="463" y="142" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="510" y="142" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="557" y="142" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="604" y="142" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="651" y="142" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="40" y="175" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="87" y="175" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="134" y="175" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="181" y="175" width="44" height="30" rx="2" fill="#eb5757"/><rect x="228" y="175" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="275" y="175" width="44" height="30" rx="2" fill="#f2994a"/><rect x="322" y="175" width="44" height="30" rx="2" fill="#f2994a"/><rect x="369" y="175" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="416" y="175" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="463" y="175" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="510" y="175" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="557" y="175" width="44" height="30" rx="2" fill="#52b86a"/><rect x="604" y="175" width="44" height="30" rx="2" fill="#52b86a"/><rect x="651" y="175" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="30" y="216" width="678" height="5" rx="2" fill="#8f98ab"/><rect x="40" y="230" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="87" y="230" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="134" y="230" width="44" height="30" rx="2" fill="#eb5757"/><rect x="181" y="230" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="228" y="230" width="44" height="30" rx="2" fill="#f2994a"/><rect x="275" y="230" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="322" y="230" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="369" y="230" width="44" height="30" rx="2" fill="#52b86a"/><rect x="416" y="230" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="463" y="230" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="510" y="230" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="557" y="230" width="44" height="30" rx="2" fill="#eb5757"/><rect x="604" y="230" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="651" y="230" width="44" height="30" rx="2" fill="#f2994a"/><rect x="40" y="263" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="87" y="263" width="44" height="30" rx="2" fill="#f2994a"/><rect x="134" y="263" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="181" y="263" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="228" y="263" width="44" height="30" rx="2" fill="#52b86a"/><rect x="275" y="263" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="322" y="263" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="369" y="263" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="416" y="263" width="44" height="30" rx="2" fill="#eb5757"/><rect x="463" y="263" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="510" y="263" width="44" height="30" rx="2" fill="#f2994a"/><rect x="557" y="263" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="604" y="263" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="651" y="263" width="44" height="30" rx="2" fill="#52b86a"/><rect x="87" y="296" width="44" height="30" rx="2" fill="#52b86a"/><rect x="134" y="296" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="181" y="296" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="228" y="296" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="275" y="296" width="44" height="30" rx="2" fill="#eb5757"/><rect x="322" y="296" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="369" y="296" width="44" height="30" rx="2" fill="#f2994a"/><rect x="416" y="296" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="463" y="296" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="510" y="296" width="44" height="30" rx="2" fill="#52b86a"/><rect x="557" y="296" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="604" y="296" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="134" y="329" width="44" height="30" rx="2" fill="#eb5757"/><rect x="181" y="329" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="228" y="329" width="44" height="30" rx="2" fill="#f2994a"/><rect x="275" y="329" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="322" y="329" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="369" y="329" width="44" height="30" rx="2" fill="#52b86a"/><rect x="416" y="329" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="463" y="329" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="510" y="329" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="557" y="329" width="44" height="30" rx="2" fill="#eb5757"/><rect x="181" y="362" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="228" y="362" width="44" height="30" rx="2" fill="#52b86a"/><rect x="275" y="362" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="322" y="362" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="369" y="362" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="416" y="362" width="44" height="30" rx="2" fill="#eb5757"/><rect x="463" y="362" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="510" y="362" width="44" height="30" rx="2" fill="#f2994a"/><rect x="228" y="395" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="275" y="395" width="44" height="30" rx="2" fill="#eb5757"/><rect x="322" y="395" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="369" y="395" width="44" height="30" rx="2" fill="#f2994a"/><rect x="416" y="395" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="463" y="395" width="44" height="30" rx="2" fill="#9b7fe8"/></svg></div></div>
       <div class="hSlide s3 hMailOnly" data-t="MAILBOX" data-d="팀 메일로 온 플랜을 아웃룩에서 바로"><div class="hArt"><svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g transform="translate(60,20)"><rect width="760" height="50" rx="8" fill="#ffffff" opacity="0.97"/><rect x="16" y="15" width="64" height="20" rx="4" fill="#3b5bd9"/><rect x="96" y="14" width="300" height="8" rx="4" fill="#2a3246"/><rect x="96" y="29" width="420" height="6" rx="3" fill="#9aa3b5"/><rect x="640" y="14" width="96" height="22" rx="4" fill="#eef1fb" stroke="#3b5bd9"/></g><g transform="translate(86,82)"><rect width="760" height="50" rx="8" fill="#ffffff" opacity="0.85"/><rect x="16" y="15" width="64" height="20" rx="4" fill="#2dbdb0"/><rect x="96" y="14" width="270" height="8" rx="4" fill="#2a3246"/><rect x="96" y="29" width="380" height="6" rx="3" fill="#9aa3b5"/><rect x="640" y="14" width="96" height="22" rx="4" fill="#eef1fb" stroke="#3b5bd9"/></g><g transform="translate(60,144)"><rect width="760" height="50" rx="8" fill="#ffffff" opacity="0.73"/><rect x="16" y="15" width="64" height="20" rx="4" fill="#f2994a"/><rect x="96" y="14" width="240" height="8" rx="4" fill="#2a3246"/><rect x="96" y="29" width="340" height="6" rx="3" fill="#9aa3b5"/><rect x="640" y="14" width="96" height="22" rx="4" fill="#eef1fb" stroke="#3b5bd9"/></g><g transform="translate(86,206)"><rect width="760" height="50" rx="8" fill="#ffffff" opacity="0.61"/><rect x="16" y="15" width="64" height="20" rx="4" fill="#eb5757"/><rect x="96" y="14" width="210" height="8" rx="4" fill="#2a3246"/><rect x="96" y="29" width="300" height="6" rx="3" fill="#9aa3b5"/><rect x="640" y="14" width="96" height="22" rx="4" fill="#eef1fb" stroke="#3b5bd9"/></g><g transform="translate(60,268)"><rect width="760" height="50" rx="8" fill="#ffffff" opacity="0.49"/><rect x="16" y="15" width="64" height="20" rx="4" fill="#9b7fe8"/><rect x="96" y="14" width="180" height="8" rx="4" fill="#2a3246"/><rect x="96" y="29" width="260" height="6" rx="3" fill="#9aa3b5"/><rect x="640" y="14" width="96" height="22" rx="4" fill="#eef1fb" stroke="#3b5bd9"/></g></svg></div></div>
       <div class="hCap"><div class="hTtl go" id="heroTtl"><h1>PLAN VIEWER</h1><p>ASC · EDI 플랜을 열어 선박 전체를 한눈에</p></div>
-        <div class="hBtns"><button type="button" class="hb1" data-ha="open" title="ASC · EDI 플랜 파일을 열어요">IMPORT PLAN</button><button type="button" class="hb2 hMailOnly" data-ha="mail" title="팀 메일로 온 플랜(ASC · EDI)을 아웃룩에서 바로 불러와요 (Alt + M)">메일함</button></div>
+        <div class="hBtns"><button type="button" class="hb1" data-ha="open" title="ASC · EDI 플랜 파일을 열어요">IMPORT PLAN</button><button type="button" class="hb2 hMailOnly" data-ha="mail" title="팀 메일로 온 플랜(ASC · EDI)을 아웃룩에서 바로 불러와요 (Alt + M)">메일함</button><button type="button" class="hb2" data-ha="blank" title="빈 선박을 열어 팔레트 · LOAD LIST 로 처음부터 그려요 (선박 · 항차 · 포트만 고르면 돼요)">공선에서 그리기</button></div>
         <p class="hDrop">플랜 파일을 이 화면에 끌어다 놓아도 열려요</p></div>
       <button type="button" class="hArr l" data-hd="-1" aria-label="이전 그림">&#8249;</button><button type="button" class="hArr r" data-hd="1" aria-label="다음 그림">&#8250;</button>
       <div class="hDots" id="heroDots"></div>
@@ -1428,6 +1452,15 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
 <div id="ask" hidden><div class="win hwin" role="alertdialog" aria-label="컨테이너 삭제">
   <div class="tb">컨테이너 삭제</div>
   <div class="body"><p id="askT"></p><div class="askb"><button type="button" id="askY">삭제</button><button type="button" id="askN">취소</button></div></div></div></div>
+<div id="nbV" hidden><div class="win hwin" role="dialog" aria-label="공선에서 그리기">
+  <div class="tb">공선에서 그리기<span class="sp"></span><button type="button" id="nbX" aria-label="닫기" title="닫기 (Esc)">×</button></div>
+  <div class="body"><p>빈 선박을 열어 팔레트 · LOAD LIST 로 처음부터 그려요.</p>
+    <label>선박<input id="nbShip" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="코드나 이름 (예: HRON, HONOR)"></label>
+    <div id="nbList"></div>
+    <label>항차<input id="nbVoy" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: 2612E"></label>
+    <div class="nbPt"><span>포트 (이 플랜이 싣는 곳)</span><div id="nbPorts"><button type="button" data-np="PUS" aria-pressed="true">PUS 북항</button><button type="button" data-np="PNC" aria-pressed="false">PNC 신항</button><input id="nbPort" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="그 밖 (예: KAN)" aria-label="그 밖의 포트"></div></div>
+    <p id="nbMsg" hidden></p>
+    <div class="askb"><button type="button" id="nbGo">그리기 시작</button><button type="button" id="nbNo">취소</button></div></div></div></div>
 <div id="pkTip" hidden role="tooltip"></div>
 <div id="llBox" hidden><div class="llh" title="끌어서 창을 옮길 수 있어요 (두 번 누르면 처음 자리로)"><b id="llTtl">LOAD LIST</b> <span id="llN"></span><span class="sp"></span>
     <button type="button" id="llBack" title="고른 것 중 쉬프팅으로 내린 컨테이너를 원래 자리에 다시 놓아요">원래 자리로</button><button type="button" id="llAll" title="전부 고르기 · 다시 누르면 전부 해제">전체</button><button type="button" id="llAdd" title="조건과 수량으로 로드리스트 만들기">＋ 추가</button></div>
@@ -2843,7 +2876,9 @@ function askEnd(yes){var ids=ASK;ASK=null;$("ask").hidden=true;
   if(typeof ids==="function"){$("askY").textContent="삭제";$("ask").querySelector(".tb").textContent="컨테이너 삭제";if(yes)ids();return}
   if(yes&&ids)delBoxes(ids)}
 function askDo(title,text,yes,fn){ASK=fn;$("ask").querySelector(".tb").textContent=title;$("askT").textContent=text;$("askY").textContent=yes;$("ask").hidden=false;$("askY").focus()}
-function ascOut(){   // 내보낼 ASC 글: 지운 컨테이너 줄을 빼고, 머리말의 RECORD 수와 안 쓰는 위험물 줄을 맞춤
+function ascOut(){var t=ascOut0();if(!nbIs())return t;
+  var L=t.split(st.eol);if(/^\$609PORT ROTATION\//.test(L[1]||""))L[1]=fx("$609PORT ROTATION/"+nbRot().join(""),198);return L.join(st.eol)}
+function ascOut0(){   // 내보낼 ASC 글: 지운 컨테이너 줄을 빼고, 머리말의 RECORD 수와 안 쓰는 위험물 줄을 맞춤
   var keep=st.lines.filter(function(l,i){return !(l===""&&st.orig[i]!=="")});
   if(keep.length===st.lines.length&&st.orig.indexOf(undefined)<0)return st.lines.join(st.eol);
   var used={},n=0,inDg=false;st.plan.boxes.forEach(function(b){n++;if(b.dgno)used[b.dgno]=1});
@@ -2919,10 +2954,10 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 function saveAsc(){
   if(!st.lines)return;
   var t=ascOut(),u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i)&255;
-  var nm=(st.name||"plan.asc").replace(/\.asc$/i,"")+"_EDIT.asc";
+  var nm=(st.name||"plan.asc").replace(/\.asc$/i,"")+(nbIs()?"":"_EDIT")+".asc";
   var a=document.createElement("a"),url=URL.createObjectURL(new Blob([u],{type:"application/octet-stream"}));
   a.href=url;a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove()},4000);
-  st.saved="“"+nm+"”로 저장했어요 (고친 컨테이너 "+dirtyN()+"개, 원본 파일은 그대로예요). 보내기 전에 cCASP에 올려서 한 번 확인해 주세요.";
+  st.saved="“"+nm+"”로 저장했어요 ("+(nbIs()?"공선에서 그린 컨테이너 "+st.plan.boxes.length+"개":"고친 컨테이너 "+dirtyN()+"개, 원본 파일은 그대로예요")+"). 보내기 전에 cCASP에 올려서 한 번 확인해 주세요.";
   render();
 }
 // ---------- EXPORT PLAN: 지금 플랜을 ASC / EDI(BAPLIE 2.2·1.5) 로 내보냄 ----------
@@ -2975,16 +3010,70 @@ function exportPlan(kind){
   var P=st.plan;if(!P)return;
   var base=(st.name||"plan").replace(/\.(asc|edi)$/i,""),txt,nm,made=false,dn=dirtyN(),nt=$("note");
   if(st.example)base="example";
-  if(kind==="asc"){if(st.lines){txt=ascOut();nm=base+(dn?"_EDIT":"")+".asc"}else{txt=genAsc();nm=base+".asc";made=true}}
+  if(kind==="asc"){if(st.lines){txt=ascOut();nm=base+(dn&&!nbIs()?"_EDIT":"")+".asc"}else{txt=genAsc();nm=base+".asc";made=true}}
   else{var ver=kind==="edi15"?15:22;
     if(P.edi&&P.ediVer===ver&&st.raw&&!st.mod){txt=st.raw;nm=base+".edi"}else{txt=genEdi(ver);nm=base+(P.edi?"_BAPLIE"+(ver===15?"15":"22"):"")+".edi";made=true}}
   var u=new Uint8Array(txt.length);for(var i=0;i<txt.length;i++)u[i]=txt.charCodeAt(i)&255;
   var a=document.createElement("a"),url=URL.createObjectURL(new Blob([u],{type:"application/octet-stream"}));
   a.href=url;a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove()},4000);
-  if(kind==="asc"&&st.lines&&dn){st.saved="“"+nm+"”로 내보냈어요 (고친 컨테이너 "+dn+"개, 원본 파일은 그대로예요). 보내기 전에 cCASP에 올려서 한 번 확인해 주세요.";render()}
-  else{nt.hidden=false;nt.className="note";nt.textContent="“"+nm+"”로 내보냈어요"+(dn?" (고친 컨테이너 "+dn+"개 반영)":"")+"."+
-    (made?" 다른 형식으로 바꿔 만든 파일이라, 쓰기 전에 cCASP에 올려서 한 번 확인해 주세요.":"")}
+  if(kind==="asc"&&st.lines&&dn){st.saved="“"+nm+"”로 내보냈어요 ("+(nbIs()?"공선에서 그린 컨테이너 "+P.boxes.length+"개":"고친 컨테이너 "+dn+"개, 원본 파일은 그대로예요")+"). 보내기 전에 cCASP에 올려서 한 번 확인해 주세요.";render()}
+  else{nt.hidden=false;nt.className="note";nt.textContent="“"+nm+"”로 내보냈어요"+(nbIs()?" (공선에서 그린 컨테이너 "+P.boxes.length+"개)":dn?" (고친 컨테이너 "+dn+"개 반영)":"")+"."+
+    (made?" 다른 형식으로 바꿔 만든 파일이라, 쓰기 전에 cCASP에 올려서 한 번 확인해 주세요.":kind==="asc"&&nbIs()?" 쓰기 전에 cCASP에 올려서 한 번 확인해 주세요.":"")}
 }
+// ---------- 공선에서 그리기 (사용자 요청 2026-12-03: "메일함에서 플랜만 여는 게 아니라 공선에서 로드리스트 보고 그릴 때도 있다") ----------
+// 시작 화면 › «공선에서 그리기» → 선박 · 항차 · 포트를 고르면 컨테이너가 하나도 없는 ASC($609) 를 만들어 보통 플랜처럼 엶.
+// 그 뒤는 지금 있는 플래닝 그대로(팔레트 · LOAD LIST · 리모컨) — 새 컨테이너는 addBox 가 줄을 만들어 넣고, 내보내면 RECORD 수가 맞춰짐(ascOut).
+// 이름은 "선박 항차 포트5글자.asc" (예: HRON 2612E KRPUS.asc) — 선박 · 항차 · 포트를 읽는 규칙(detectShip · nameVoy · outInfoOf)에 그대로 맞음.
+// 머리말의 PV-NEW 표시로 '공선에서 그린 플랜'을 알아봄(nbIs): 내보낼 때 기항 순서 줄을 그린 내용으로 채우고, 이름에 _EDIT 를 안 붙임.
+var NBMK="PV-NEW",NB={ship:""};
+function nbIs(){return !!(st.lines&&st.lines[0]&&st.lines[0].indexOf("/"+NBMK)>0)}
+function nbText(code,voy,p3){var sh=SHIPS[code]||{};
+  return [fx("$609    /"+fx(sh.n||"",20)+"/"+fx(voy,12)+"/"+fx(NBMK,12)+"/POD:   /        /RECORD="+fx(0,4)+"/            /",198),fx("$609PORT ROTATION/"+fx(p3,3),198),
+    fx("***Refer to the following remark.",198),fx("***Refer to the following IMDG.",198),fx("***Refer to the following VGM remark.",198),""].join("\r\n")}
+// 기항 순서 줄: 이 플랜의 포트 → 그 밖의 선적항 → 양하항(전산 포트 스케줄을 알면 그 차례, 모르면 처음 나온 차례)
+function nbRot(){var me=outInfo().port,S=schedRot(),B=st.plan.boxes,a=[],d=[],at=-1;
+  function add(L,x){x=String(x||"").slice(-3);if(x&&a.indexOf(x)<0&&L.indexOf(x)<0)L.push(x)}
+  add(a,me);B.forEach(function(b){add(a,b.pol)});B.forEach(function(b){add(d,b.pod)});
+  if(S){S.calls.forEach(function(c,i){if(at<0&&!c.next&&c.p===me)at=i});
+    var od=function(x){for(var i=Math.max(at,0);i<S.calls.length;i++)if(S.calls[i].p===x)return i;return 999};
+    d=d.map(function(x,i){return [od(x),i,x]}).sort(function(x,y){return x[0]-y[0]||x[1]-y[1]}).map(function(x){return x[2]})}
+  return a.concat(d)}
+function nbMatch(){var q=$("nbShip").value.trim().toUpperCase();
+  return Object.keys(SHIPS||{}).sort().filter(function(k){return !q||k.indexOf(q)===0||String(SHIPS[k].n||"").toUpperCase().indexOf(q)>=0})}
+function nbDraw(){var q=$("nbShip").value.trim().toUpperCase(),M=nbMatch();NB.ship=SHIPS&&SHIPS[q]?q:(M.length===1?M[0]:"");
+  $("nbList").innerHTML=M.length?M.map(function(k){return '<button type="button" data-ns="'+k+'" aria-pressed="'+(k===NB.ship)+'"><b>'+k+'</b> '+esc(SHIPS[k].n||"")+'</button>'}).join("")
+    :"<span>그런 선박이 없어요. 선박 코드나 이름의 일부를 넣어 보세요.</span>"}
+function nbPort(){var x=$("nbPort").value.trim().toUpperCase(),P=window.ASC_PORTS||{},G=window.ASC_GEO||{},b,k;
+  if(!x){b=$("nbPorts").querySelector('[aria-pressed="true"]');x=b?b.dataset.np:""}
+  if(/^[A-Z]{3}$/.test(x)&&/^[A-Z]{5}$/.test(P[x]||""))return {p3:x,p5:P[x]};
+  if(/^[A-Z]{5}$/.test(x)&&(G[x]||P[x.slice(2)]===x)){for(k in P)if(P[k]===x&&k.length===3)return {p3:k,p5:x};return {p3:x.slice(2),p5:x}}
+  return null}
+function nbOpen(on){var v=$("nbV");if(!on){v.hidden=true;return}if(window.__STATIC__||!SHIPS)return;$("nbMsg").hidden=true;nbDraw();v.hidden=false;if(!TOUCH)$("nbShip").focus()}
+function nbGo(){var er=function(m){var e=$("nbMsg");e.textContent=m;e.hidden=false};nbDraw();
+  var code=NB.ship,voy=$("nbVoy").value.trim().toUpperCase(),po=nbPort(),same=-1,i;
+  if(!code)return er("선박을 목록에서 하나 골라 주세요.");
+  if(!/^\d{3,4}[A-Z]$/.test(voy))return er("항차를 2612E 처럼 넣어 주세요 (숫자 3 ~ 4자리 + 방향 글자).");
+  if(!po)return er("포트를 3글자(KAN)나 5글자(KRKAN)로 넣어 주세요 (회사 포트 표에 있는 포트).");
+  var name=code+" "+voy+" "+po.p5+".asc";
+  TABS.forEach(function(T,k){if(String((k===CUR?st.name:T.name)||"").toUpperCase()===name.toUpperCase())same=k});
+  nbOpen(false);
+  if(same>=0){if(CUR<0)homeBack(same);else tabGo(same);say("이 선박 · 항차 · 포트로 이미 열어 둔 플랜이 있어서 그 플랜으로 왔어요.");return}   // 같은 이름으로 다시 만들면 그리던 것이 지워지므로
+  var t=nbText(code,voy,po.p3),u=new Uint8Array(t.length);for(i=0;i<t.length;i++)u[i]=t.charCodeAt(i)&255;
+  loadBytes(u,name);if(!st.plan||st.name!==name)return;
+  if(st.ship!==code){pickShip(code);render()}
+  PL.brush.pol=po.p3;PL.brush.pod="";PL.mode="v";
+  if(TOUCH){plDraw();rcOpen(true);var mb=$("rc").querySelector('[data-rc="m-pal"]');if(mb)mb.click()}   // 폰: 그리는 길이 리모컨뿐이라 바로 PALETTE MODE 로 띄움
+  else plMode(cbfId()?"ll":"pal")}   // PC: 전산을 볼 수 있으면 LOAD LIST(CBF 수량이 바로 채워짐), 아니면 팔레트
+(function(){var V=$("nbV");if(!V)return;
+  $("nbShip").addEventListener("input",function(){$("nbMsg").hidden=true;nbDraw()});
+  $("nbList").addEventListener("click",function(e){var b=e.target.closest("[data-ns]");if(!b)return;$("nbShip").value=b.dataset.ns;$("nbMsg").hidden=true;nbDraw();
+    var on=$("nbList").querySelector('[aria-pressed="true"]');if(on)on.scrollIntoView({block:"nearest"});if(!$("nbVoy").value&&!TOUCH)$("nbVoy").focus()});
+  function ports(v){[].forEach.call($("nbPorts").querySelectorAll("[data-np]"),function(b){b.setAttribute("aria-pressed",b.dataset.np===v)})}
+  $("nbPorts").addEventListener("click",function(e){var b=e.target.closest("[data-np]");if(!b)return;$("nbPort").value="";ports(b.dataset.np);$("nbMsg").hidden=true});
+  $("nbPort").addEventListener("input",function(){ports($("nbPort").value.trim()?"":"PUS");$("nbMsg").hidden=true});
+  $("nbGo").onclick=nbGo;$("nbNo").onclick=$("nbX").onclick=function(){nbOpen(false)};
+  V.addEventListener("click",function(e){if(e.target===V)nbOpen(false)});
+  V.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();nbGo()}else if(e.key==="Escape"){e.preventDefault();nbOpen(false)}})})();
 function latin1(u){var s="",i=0;for(;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return s}
 function loadBytes(u,name){   // 바이트를 1:1 글자로 읽어야 저장할 때 원본과 한 바이트도 안 달라짐
   if(typeof SP==="object"&&SP&&SP.on&&!SP.ending){spSend(SP.act,{k:"file",name:name,u:u});return}   // 화면을 나눈 동안에는 지금 쓰는 칸에서 엶
@@ -3325,7 +3414,7 @@ function voyNote(P){var a=P&&P.voyAlt;if(!a||a===P.voy)return "";
     :"파일 안 머리글에는 "+a+" 로 적혀 있지만(지난 항차 파일에서 만든 플랜이면 옛 항차가 남아요), 파일 이름의 "+P.voy+" 를 따랐어요."}
 function load(text,name){
   var P;try{P=isEdi(text)?parseEdi(text):parseAsc(text)}catch(e){P=null}
-  if(!P||!P.boxes.length){var nt=$("note");nt.hidden=false;nt.className="note err";
+  if(!P||(!P.boxes.length&&!(/^\$609/.test(text)&&SHIPS&&(detectShip(name)||shipByName(P.vsl))))){var nt=$("note");nt.hidden=false;nt.className="note err";
     nt.textContent="“"+name+"”에서 컨테이너를 찾지 못했어요. CASP ASC($609/$604)나 EDI(BAPLIE) 파일이 맞는지 확인해 주세요.";return}
   document.body.classList.remove("empty");
   tabSave();var same=-1;TABS.forEach(function(T,i){if((i===CUR?st.name:T.name)===name)same=i});   // 같은 이름의 파일을 다시 열면 그 탭을 새로 읽음
@@ -3369,7 +3458,7 @@ function heroGo(i){var H=$("hero");if(!H)return;var V=heroSlides();if(!V.length)
 function heroAuto(){clearInterval(HERO.tm);HERO.tm=setInterval(function(){if(document.body.classList.contains("empty")&&!document.hidden)heroGo(HERO.i+1)},6000)}
 function heroSync(){var H=$("hero");if(!H)return;var nm=$("mailBtn").hidden,ni=$("instBtn").hidden;
   if(H.classList.contains("nomail")!==nm||!$("heroDots").firstChild){H.classList.toggle("nomail",nm);heroGo(Math.min(HERO.i,heroSlides().length-1))}
-  H.classList.toggle("noinst",ni);$("heroInst").hidden=ni}
+  H.classList.toggle("noinst",ni);$("heroInst").hidden=ni;var nb=H.querySelector('[data-ha="blank"]');if(nb)nb.hidden=!SHIPS}
 (function(){var H=$("hero");if(!H)return;
   var ver=document.querySelector("header.win>.tb small:last-child");if(ver&&/\d/.test(ver.textContent))$("heroVer").textContent=ver.textContent.trim();
   H.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
@@ -3377,7 +3466,7 @@ function heroSync(){var H=$("hero");if(!H)return;var nm=$("mailBtn").hidden,ni=$
     if(b.dataset.hs){heroGo(+b.dataset.hs);heroAuto();return}
     if(b.dataset.hb){homeBack(+b.dataset.hb);return}
     if(b.dataset.hr){wsPrev(b.dataset.hr==="go");return}
-    var a=b.dataset.ha;if(!a)return;
+    var a=b.dataset.ha;if(!a)return;if(a==="blank"){nbOpen(true);return}
     var t={open:"openBtn",mail:"mailBtn",help:"helpBtn",set:"setBtn",inst:"instBtn"}[a];if(t&&$(t))$(t).click()});
   var St=$("heroStage");   // 마우스를 올려도 그림은 계속 넘어감: 무대가 화면을 다 채우고, 버튼은 그림이 넘어가도 그대로라 멈출 까닭이 없음
   var x0=null;St.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
@@ -3751,7 +3840,7 @@ function palFill(){   // 팔레트 칸을 채움. POL · POD 는 전산에서 �
   if(!st.plan)return {pol:[],pod:[]};
   var P=palPorts(),b=PL.brush,fix=P.src.indexOf("전산")===0;
   if(fix?P.pol.indexOf(b.pol)<0:!b.pol)b.pol=P.pol.indexOf(P.me)>=0?P.me:(P.pol[fix?P.pol.length-1:0]||"");
-  if(fix?P.pod.indexOf(b.pod)<0:!b.pod)b.pod=P.pod[0]||"";
+  if(fix?P.pod.indexOf(b.pod)<0:!b.pod)b.pod=P.pod.filter(function(x){return x!==P.me})[0]||(fix?P.pod[0]:"")||"";
   if(SZREP.indexOf(b.type)<0)b.type="22GP";
   b.line="";P.fix=fix;
   function opts(a){return a.map(function(v){return "<option>"+esc(v)+"</option>"}).join("")}
@@ -4135,7 +4224,10 @@ function rcNear(x,y,list,max){var best=null,bd=1e18;list.forEach(function(e){var
 function rcSet(el,quiet){var c=rcOf(el);if(!c)return;RC.cur=c;rcDraw(!quiet)}
 function rcHome(){   // 커서가 없을 때: 화면에 보이는 첫 컨테이너(없으면 첫 칸)
   var L=rcCells(),w=$("gpw").getBoundingClientRect(),vis=L.filter(function(e){var c=rcCtr(e);return c.w&&c.x>w.left&&c.x<w.right&&c.y>w.top&&c.y<w.bottom});
-  var e=vis.filter(function(x){return x.dataset.i!=null})[0]||vis[0]||L[0];if(e)rcSet(e)}
+  var e=vis.filter(function(x){return x.dataset.i!=null})[0],f=vis[0]||L[0];
+  if(!e&&f&&!st.plan.boxes.length){   // 빈 선박(공선에서 그리기): 첫 베이의 맨 아랫단 · 가운데 로우부터 — 맨 윗단에서 시작하면 밑이 비어서 아무것도 못 놓음
+    var S=[].map.call(f.closest(".mini").querySelectorAll(".m[data-s]"),function(x){var q=x.dataset.s.split("_");return [+q[1],+q[0],x]}).sort(function(x,y){return x[0]-y[0]||x[1]-y[1]});if(S.length)e=S[0][2]}
+  e=e||f;if(e)rcSet(e)}
 function rcStep(dx,dy){   // 화면에서 본 방향으로 한 칸 (베이 그림을 넘어가도 됨)
   var cur=rcEl(RC.cur);if(!cur)return rcHome();var c=rcCtr(cur),best=null,bs=1e18;
   rcCells().forEach(function(e){if(e===cur)return;var q=rcCtr(e),along=dx?(q.x-c.x)*dx:(q.y-c.y)*dy,off=dx?Math.abs(q.y-c.y):Math.abs(q.x-c.x);
@@ -6233,6 +6325,7 @@ var KEYS=[
   {keys:["베이 3D 플래닝","선박 그림 창"],d:"General Plan 윗줄, «모바일 리모컨» 왼쪽의 버튼 두 개: 베이 3D 플래닝(베이 하나를 입체로 싣고 옮기기) · 선박 그림 창(입체 · 옆모습 · 윗모습)을 켜고 꺼요"},
   {keys:["VESSEL VIEW","클릭"],d:"선박 입체 그림에서 컨테이너나 베이를 누르면 그 베이의 3D 플래닝으로 — 지정은 되지 않음 (Ctrl+클릭 = 머문 채 지정 · 여러 개, 오른쪽 버튼 = 해제). 베이 3D 플래닝에서는 클릭 = 지정, 더블클릭 = 그 베이의 Bay Plan. 지정은 General Plan · Bay Plan 과 같은 것"},
   {keys:["베이 3D 플래닝","클릭"],d:"베이 하나를 입체로 띄워 플래닝: 컨테이너를 눌러 지정 → 초록 빈 칸을 누르면 이동 (ROB 는 Shift+클릭). 로드리스트 · 팔레트 모드에서는 초록 칸 = 싣기, 컨테이너에 오른쪽 버튼 = 내리기 · 지우기. 빨간 칸 = OOG 때문에 못 쓰는 칸(DEAD). General Plan 에서 베이를 누르면 3D 도 그 베이로 넘어가요. Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정, 지정한 뒤(또는 로드리스트 · 팔레트에서) 초록 칸 위로 Ctrl + 끌기 = 여러 칸에 한꺼번에 놓기. 오른쪽 버튼 끌기 = 네모 안의 것 내리기 · 지우기. 베이 그림 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아가요"},
+  {keys:["공선에서 그리기"],d:"시작 화면의 «공선에서 그리기»: 선박 · 항차 · 포트를 고르면 컨테이너가 없는 빈 선박이 열려요. 팔레트 · LOAD LIST(폰은 모바일 리모컨)로 그린 뒤 EXPORT PLAN 으로 ASC 를 내보내요. 플랜을 보던 중이면 왼쪽 위 PLAN VIEWER 를 눌러 시작 화면으로 가면 돼요. 내보낸 파일은 쓰기 전에 cCASP 에 올려서 한 번 확인해 주세요."},
   {keys:["북신 · 신북"],d:"두 번째 포트 플랜(북신이면 PNC)에서 첫 포트(PUS) 짐도 같이 짜기: 도구 › «PUS 짐도 플래닝» 이 기본으로 켜져 있어서 PUS 에서 싣는 짐이 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요 (PUS 출항 뒤의 실제 쉬프팅을 적을 때는 꺼 주세요). 다 짜면 도구 › «PUS 플랜만 내보내기» — 탭으로 같이 열어 둔 PUS 플랜을 바탕으로(ROB · PNC 에서 내리는 짐 · 머리말 그대로) PUS 짐만 지금 배치대로 바꾼 ASC 가 저장돼요. PUS 출항 때 아직 다른 컨테이너가 있는 자리에 놓은 것이 있으면 그 자리를 알려 주고 내보내지 않아요. 신북이면 PUS · PNC 가 반대"},
   {keys:["화면 나누기"],d:"플랜 두 개를 한 창에 나란히: 도구 › 화면 나누기, 또는 탭 줄의 «◫ 나란히 보기». 지금 보던 플랜이 왼쪽, 나머지가 오른쪽에 뜨고 양쪽 다 그대로 고치고 저장 · 회신할 수 있어요. «같은 베이 따라가기»를 켜 두면 한쪽에서 연 베이가 반대쪽에도 열려요. «같이 고치기»: 두 플랜이 이어지는 두 포트(북항 → 신항, 신항 → 북항)의 것이면, 먼저 가는 포트에서 싣는 짐은 어느 쪽에서 옮기거나 고쳐도 반대쪽 플랜에 그대로 반영돼요(나중 포트의 짐 · ROB · 쉬프팅은 빼고). 반영하지 못한 것은 알려 주고, 띠에 서로 다른 자리 수가 보여요. «한 화면으로»를 누르면 고친 내용 그대로 탭으로 돌아와요. 탭 줄의 «⇄ 같은 베이» = 나누지 않고, 같은 베이를 다른 플랜에서 바로 보기 (폰에서 쓰기 좋아요)"},
   {keys:["←"],or:["→"],d:"Bay Plan 창에서 옆 베이로 넘기기"},
@@ -6260,6 +6353,7 @@ document.addEventListener("keyup",function(e){if(e.key==="Alt")e.preventDefault(
 function escClose(e){   // Esc 한 번에 떠 있는 창 하나를 닫음 — 맨 위에 떠 있는 것부터. 닫은 것이 있으면 true (버튼으로 연 창은 어디를 눌러 둔 상태든 Esc 로 닫히게: 사용자 지시)
   var t=e.target,typing=!!(t&&t.tagName&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable));
   if(mnShut())return true;                                       // 열린 드롭다운 메뉴
+  if(!$("nbV").hidden){nbOpen(false);return true}              // 공선에서 그리기
   if(!$("setV").hidden){$("setV").hidden=true;return true}       // 설정
   if(!$("help").hidden){helpBox(false);return true}              // 도움말
   if(!$("pmV").hidden){pmClose();return true}                    // 폰에서 쓴 메일
