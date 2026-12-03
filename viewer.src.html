@@ -1272,7 +1272,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
     <select id="ship"></select>
   </div>
   <section class="win" id="v3" hidden aria-label="VESSEL VIEW">
-    <div class="tb"><span id="v3T">VESSEL VIEW</span><small id="v3Hint">끌어서 돌리기 · 휠로 확대 · 컨테이너를 누르면 지정 (Ctrl = 여러 개) · 베이 번호를 누르면 Bay Plan</small><span class="sp"></span>
+    <div class="tb"><span id="v3T">VESSEL VIEW</span><small id="v3Hint">끌어서 돌리기 · 휠로 확대 · 컨테이너를 누르면 지정 (Ctrl = 여러 개) · 베이를 누르면 베이 3D 플래닝</small><span class="sp"></span>
       <span class="seg" id="v3M" role="group" aria-label="보는 방법"><button type="button" data-vm="3d" title="돌려 볼 수 있는 입체 그림">입체</button><button type="button" data-vm="side" title="옆에서 본 그림 (선수가 오른쪽)">옆모습</button><button type="button" data-vm="top" title="위에서 본 그림 (위쪽이 좌현)">윗모습</button><button type="button" data-vm="both" title="옆모습과 윗모습을 위아래로 같이">옆 + 윗</button></span>
       <span id="v3Bn" hidden><button type="button" id="v3Bp" title="선미 쪽 베이로" aria-label="선미 쪽 베이로">◀</button><b id="v3Bt"></b><button type="button" id="v3Bx" title="선수 쪽 베이로" aria-label="선수 쪽 베이로">▶</button><button type="button" id="v3Bu" title="방금 한 싣기 · 옮기기를 되돌려요 (Alt + 3)">되돌리기</button><button type="button" id="v3An" aria-pressed="true" title="싣고 내릴 때 컨테이너가 크레인에 매달려 들어오고 나가는 움직임, 선박 그림과 베이 그림 사이를 오갈 때의 확대 · 축소를 보여 줘요. 끄면 바로 바뀌어요">움직임</button><button type="button" id="v3B2" title="이 베이의 Bay Plan(2D)을 띄워요">Bay Plan</button></span>
       <button type="button" id="v3P" aria-pressed="false" title="베이 하나만 크게 입체로 띄워서 싣고 옮겨요. 지금 실을 수 있는 빈 칸이 초록 상자로 보여요">베이 3D 플래닝</button>
@@ -4930,7 +4930,7 @@ function v3Flat(){
 // 베이 하나(해치 하나 = 앞 20' 베이 + 뒤 20' 베이, 40' 는 둘에 걸침)만 크게 입체로 띄우고, 지금 실을 수 있는 빈 칸을 초록 반투명 상자로 보여 줌.
 // 싣기 · 옮기기 · 내리기는 2D 와 같은 함수(plMove · plLoad · plPaint · plUnplan · plErase · plUnshift)와 같은 규칙(whyNot — OOG DEAD 포함)을 그대로 씀.
 // 여기서는 '어느 칸 · 어느 컨테이너를 눌렀는지'만 그 함수들에 넘김 → 2D 와 결과가 달라질 수 없음.
-var V3HINT=["끌어서 돌리기 · 휠로 확대 · 컨테이너를 누르면 지정 (Ctrl = 여러 개) · 베이 번호를 누르면 Bay Plan","컨테이너를 누르면 지정 → 초록 빈 칸을 누르면 그 자리로 이동 · 싣기는 위 메뉴의 로드리스트 · 팔레트를 켜고 초록 칸 누르기"];
+var V3HINT=["끌어서 돌리기 · 휠로 확대 · 컨테이너를 누르면 지정 (Ctrl = 여러 개) · 베이를 누르면 베이 3D 플래닝","컨테이너를 누르면 지정 → 초록 빈 칸을 누르면 그 자리로 이동 · 싣기는 위 메뉴의 로드리스트 · 팔레트를 켜고 초록 칸 누르기"];
 var WHY0={"40' 를 실을 수 없는 칸":1,"이미 실려 있는 칸":1,"밑이 비어 있는 칸":1,"실을 수 없는 칸":1,"40' 위에 20' 는 못 실음":1};   // whyNot0 의 까닭. 이 밖의 까닭은 OOG 규칙(DEAD)
 function v3Hatches(){var o=[];ORD.forEach(function(id){var h=PANELS[id].p.h;if(o.indexOf(h)<0)o.push(h)});return o}   // 선수 → 선미
 function v3BayName(h){var f=PANELS["bp"+h+"f"],a=PANELS["bp"+h+"a"];return "BAY "+[f&&f.p.name,a&&a.p.name].filter(Boolean).join(" · ")}
@@ -5014,6 +5014,7 @@ function v3BayDraw(){
   var sc=Math.max(1,Math.min((w-Math.min(170,w*0.2))/(mx[0]-mn[0]),(h-96)/(mx[1]-mn[1])))*(V3.bz||1),ox=w/2-(mn[0]+mx[0])/2*sc,oy=h/2+22-(mn[1]+mx[1])/2*sc;
   function pr(x,y,z){var q=p0(x,y,z);return [ox+q[0]*sc,oy+q[1]*sc]}
   function near(x,y,z){x-=cx;return -(x*sa+y*ca)*cp+z*sp}
+  V3.bsc=sc;
   function poly(pts,fill,stroke,al){g.beginPath();pts.forEach(function(q,i){if(i)g.lineTo(q[0],q[1]);else g.moveTo(q[0],q[1])});g.closePath();
     g.globalAlpha=(al!=null?al:1)*GA;if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.stroke()}g.globalAlpha=1}
   function rgb(c){c=String(c||"#999999");if(c.length===4)c="#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return [parseInt(c.substr(1,2),16)||0,parseInt(c.substr(3,2),16)||0,parseInt(c.substr(5,2),16)||0]}
@@ -5143,8 +5144,27 @@ function v3Shot(){var cv=$("v3C"),o=document.createElement("canvas");o.width=cv.
 function v3TransEnd(){var t=V3.tr;if(!t)return;cancelAnimationFrame(t.raf);V3.tr=null;$("v3C").parentNode.style.height=""}
 function v3TransBegin(was,h){
   v3TransEnd();
-  if((h!=null)===was||!V3.anim||V3.still||$("v3").hidden||V3.mode!=="3d"||!V3.M)return null;
+  if(!V3.anim||V3.still||$("v3").hidden||V3.mode!=="3d"||!V3.M)return null;
+  if(was&&h!=null){   // 베이 → 다른 베이: 선박을 따라 미끄러짐 (v3SlideRun)
+    if(h===V3.bay||!V3.B)return null;var L=v3Hatches(),i0=L.indexOf(V3.bay),i1=L.indexOf(h),s0=v3Shot();
+    return s0&&i0>=0&&i1>=0?{slide:i1<i0?1:-1,a:s0}:null}       // slide: 1 = 선수 쪽 베이로, -1 = 선미 쪽 베이로 (v3Hatches 는 선수 → 선미 차례)
+  if((h!=null)===was)return null;
   var a=v3Shot();return a?{a:a,h:was?V3.bay:h,F:was?null:v3Focus(h),h0:$("v3C").parentNode.clientHeight}:null}
+// 베이 → 옆 베이: 보는 눈이 선박을 따라 한 베이만큼 옮겨 가는 것처럼 — 보던 베이는 반대쪽으로 밀려 나가며 흐려지고, 새 베이는 가는 쪽에서 밀려 들어옴.
+// 밀리는 방향 = 지금 각도에서 선수 방향(+x)이 화면에 놓인 방향. 거리는 실제 베이 간격(약 14.5 m)의 2.2 배로 넉넉히(두 그림이 겹쳐 뭉개져 보이지 않게).
+function v3SlideRun(T){
+  if(V3.bay==null||!V3.B)return;var cv=$("v3C"),b=v3Shot();if(!b||b.width!==T.a.width||b.height!==T.a.height)return;
+  var dpr=window.devicePixelRatio||1,k=14.5*2.2*(V3.bsc||18)*dpr*T.slide,dx=Math.cos(V3.yaw)*k,dy=-Math.sin(V3.yaw)*Math.sin(V3.pit)*k;   // 새 베이가 있는 쪽으로 가는 화면 벡터
+  var newNear=(-Math.sin(V3.yaw)>0)===(T.slide>0),t0=performance.now(),tr=V3.tr={raf:0,end:t0+380};   // 새 베이가 보는 쪽에 더 가까우면 나중에(위에) 그림
+  function sm(q){q=q<0?0:q>1?1:q;return q*q*(3-2*q)}
+  (function frame(){if(V3.tr!==tr)return;var t=(performance.now()-t0)/380;
+    if(t>=1||$("v3").hidden||cv.width!==b.width||cv.height!==b.height){v3TransEnd();v3Draw();return}
+    var e=sm(t),g=cv.getContext("2d");g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+    function oldI(){g.globalAlpha=1-sm(e*1.25);g.drawImage(T.a,-dx*e,-dy*e)}
+    function newI(){g.globalAlpha=sm((e-0.1)/0.75);g.drawImage(b,dx*(1-e),dy*(1-e))}
+    if(newNear){oldI();newI()}else{newI();oldI()}
+    g.globalAlpha=1;g.setTransform(dpr,0,0,dpr,0,0);
+    tr.raf=requestAnimationFrame(frame)})()}
 function v3TransRun(T,was){
   if((V3.bay!=null)===was)return;   // 바뀌지 않았으면(그 베이가 없음 등) 그만
   var cv=$("v3C"),box=cv.parentNode,b=v3Shot();if(!b)return;
@@ -5170,7 +5190,7 @@ function v3BaySet(h){
   var was=V3.bay!=null,TR=v3TransBegin(was,h);V3.bay=h;V3.hov=null;V3.hovI=null;V3.hovG=null;$("v3Tip").hidden=true;
   V3.B=h!=null?v3Bay(h):null;if(!V3.B)V3.bay=null;V3.sig=v3Sig();V3.seen=st.open;
   V3.an=null;V3.snap=V3.B?v3Snap(V3.B):null;   // 베이를 바꾸면 그 베이의 지금 모습에서 다시 시작
-  v3BayAng(was);v3BayUi();v3Info();v3Draw();if(TR)v3TransRun(TR,was)}
+  v3BayAng(was);v3BayUi();v3Info();v3Draw();if(TR){if(TR.slide)v3SlideRun(TR);else v3TransRun(TR,was)}}
 function v3BayAuto(){var P,L=v3Hatches(),best=null,n=-1;   // 어느 베이부터: 열어 둔 Bay Plan > 지정한 컨테이너의 베이 > 지난번 베이 > 화물이 가장 많은 베이
   if(st.open&&(P=PANELS[st.open]))return P.p.h;
   if(st.pick.length&&(P=PANELS[BOXP[st.pick[0]]]))return P.p.h;
@@ -5187,7 +5207,7 @@ function v3Build(){V3.M=v3Model();$("v3T").textContent="VESSEL VIEW  "+V3.M.name
   if(V3.bay!=null){if(st.open&&st.open!==V3.seen&&PANELS[st.open])V3.bay=V3.last=PANELS[st.open].p.h;   // 2D 에서 다른 베이를 열면 3D 도 그 베이로
     V3.B=v3Bay(V3.bay);V3.hovG=null;V3.sig=v3Sig();if(!V3.B){V3.bay=null;v3BayAng(true)}v3BayUi();
     var sn=V3.B?v3Snap(V3.B):null,an=V3.mode==="3d"?v3AnimDiff(V3.snap,sn):null;V3.snap=sn;   // 직전 모습과 견주어 움직임을 정함
-    if(an)V3.an=an;else if(V3.an&&(!sn||sn.k!==V3.an.k))V3.an=null}
+    if(an){if(V3.tr&&V3.tr.end>an.t0)an.t0=V3.tr.end;V3.an=an}else if(V3.an&&(!sn||sn.k!==V3.an.k))V3.an=null}
   V3.seen=st.open;
   wxLoad(v3Port());v3Info();v3Draw();if(V3.an)v3AnimRun()}
 function v3Draw(){
@@ -5440,7 +5460,7 @@ function v3Open(on){if(on==null)on=$("v3").hidden;$("v3").hidden=!on;v3MenuSync(
       cv.classList.toggle("pt",!!f);t.hidden=!f;if(f){t.textContent=bi!=null?v3BoxTip(bi):v3SlotTip(gc);tipAt(q)}return}
     if(b!==V3.hov||bi!==V3.hovI){V3.hov=b;V3.hovI=bi;v3Draw()}
     cv.classList.toggle("pt",!!f);t.hidden=!f;
-    if(f){t.textContent=bi!=null?v3BoxTip(bi):"BAY "+(b<10?"0":"")+b+(V3.mode==="3d"?"  ·  누르면 Bay Plan":"");
+    if(f){t.textContent=bi!=null?v3BoxTip(bi):"BAY "+(b<10?"0":"")+b+(V3.mode==="3d"?"  ·  누르면 베이 3D 플래닝":"  ·  누르면 Bay Plan");
       tipAt(q)}});
   cv.addEventListener("pointerup",function(e){var Bd=bd;bd=null;
     if(Bd&&Bd.on){d=null;bandOff();if(Bd.btn===2)noCtx=Date.now();
@@ -5451,6 +5471,7 @@ function v3Open(on){if(on==null)on=$("v3").hidden;$("v3").hidden=!on;v3MenuSync(
     if(v3BayOn()){if(f[2]!=null)v3BayBox(f[2],0,e);else if(f[3])v3Put(f[3],e);return}
     if(f[2]!=null)return v3PickBox(f[2],e.ctrlKey||e.metaKey||MULTI);
     var b=f[1],id=BAY2P[b]||BAY2P[b+1]||BAY2P[b-1];if(!id)return;
+    if(V3.mode==="3d"&&PANELS[id]){V3.last=PANELS[id].p.h;return v3BaySet(V3.last)}   // 입체 그림: 그 베이의 베이 3D 플래닝으로 확대해 들어감 (사용자 지시). Bay Plan(2D)은 그 안의 [Bay Plan] 버튼
     openBay(id)});
   // 컨테이너를 두 번 누르면 그 베이의 Bay Plan 이 그 컨테이너를 고른 채로 뜸. 오른쪽 버튼 = 그 컨테이너의 지정 풀기
   cv.addEventListener("dblclick",function(e){var q=xy(e),f=v3Hit(q[0],q[1]);if(!f||f[2]==null)return;var i=f[2],id=BOXP[i];if(!id)return;
