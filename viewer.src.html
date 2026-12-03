@@ -460,6 +460,17 @@ body.planning #gp .m[data-s]{cursor:crosshair}body.planning #gp .m[data-s]:hover
 .cknote{padding:6px 10px;font-size:12px;border-bottom:1px solid var(--edge);background:#fff8e1;color:#5b4500;line-height:1.6}
 .et.ckt td{white-space:nowrap}.et.ckt tr[data-gb] td{color:var(--fg2)}
 .cktag{display:inline-block;min-width:54px;text-align:center;padding:0 6px;border-radius:3px;font-size:11.5px;font-weight:700;color:#fff;background:#666}
+.cktag.kkE{background:#c50f1f}.cktag.kkW{background:#c05a00}.cktag.kkI{background:#666}.pvc b.kkw{color:#c05a00}
+#kkBar{margin:8px 0 0}body.empty #kkBar,body.static #kkBar{display:none!important}
+#kkBar button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;font:inherit;font-size:13px;min-height:36px;padding:6px 10px;border:1px solid var(--edge);border-left:5px solid #107c10;border-radius:6px;background:var(--win);color:var(--fg);cursor:pointer}
+#kkBar button.bad{border-left-color:#c50f1f}#kkBar button.warn{border-left-color:#c05a00}#kkBar span{font-weight:700;white-space:nowrap}
+#kkBar b{white-space:nowrap}#kkBar b.e{color:#c50f1f}#kkBar b.w{color:#c05a00}#kkBar b.ok{color:#107c10}
+#kkBar small{flex:1 1 60px;min-width:0;color:var(--fg2);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-theme="dark"] #kkBar b.e{color:#ff8a8a}[data-theme="dark"] #kkBar b.w{color:#ffb86b}[data-theme="dark"] #kkBar b.ok{color:#7bd97b}
+.edw.kk{padding:2px 8px 12px}.edw.kk details{border-bottom:1px solid var(--edge);padding:6px 0}.edw.kk summary{cursor:pointer;font-size:13px;padding:4px 0;min-height:28px}
+.edw.kk summary em{font-style:normal;font-weight:700;color:var(--num);margin-left:4px}.edw.kk p{margin:4px 0 6px;font-size:12px;color:var(--fg2);line-height:1.55;white-space:normal}
+.edw.kk button.ka{font:inherit;font-size:12px;padding:4px 10px;margin:0 0 6px;border:1px solid var(--edge);border-radius:5px;background:var(--win);color:var(--fg);cursor:pointer}
+.mli .fb.cmp{border-style:dashed;font-weight:700}.edw.kk .et td:nth-child(3){white-space:normal;min-width:170px}
 .cktag.ckA{background:#107c10}.cktag.ckR{background:#c50f1f}.cktag.ckM{background:#0b4fc4}.cktag.ckC{background:#c05a00}.cktag.ckG{background:#666}
 [data-theme="dark"] .cknote{background:#3a3110;color:#f3dc8a}
 [data-theme="dark"] .pvc b.ckbad{color:#ff8a8a}[data-theme="dark"] .pvc b.ckok{color:#7bd97b}.et.sft small{color:var(--fg2)}.et.pv td.sfc,.et.pv th.sfc{border-left:3px double #7a00c8}[data-theme="dark"] .et.pv td.sfc,[data-theme="dark"] .et.pv th.sfc{background:#2d2140;color:#cfa6ff}#cbfPo{font:inherit;font-size:12px;font-weight:700;padding:1px 4px;margin-right:6px;border:1px solid #8a8a8a;border-radius:3px}#llT tbody tr{cursor:pointer}#llT tr.on td{background:#ffd9d9}#llT td.msgbox{color:#667;white-space:normal;cursor:default}
@@ -1242,6 +1253,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
     <footer class="hFoot"><span>PLAN VIEWER &copy; junjae</span><span id="heroVer"></span></footer>
   </section>
   <div id="tabs" hidden role="tablist" aria-label="열어 둔 플랜"></div>
+  <div id="kkBar" hidden></div>
   <div id="plStrip" hidden><b id="plName"></b><span class="plBrush" hidden>POL<select data-b="pol" aria-label="팔레트 POL"></select><input data-b="pol" maxlength="5" list="palPolL" aria-label="팔레트 POL 직접 입력" hidden><datalist id="palPolL"></datalist> POD<select data-b="pod" aria-label="팔레트 POD"></select><input data-b="pod" maxlength="5" list="palPodL" aria-label="팔레트 POD 직접 입력" hidden><datalist id="palPodL"></datalist> SzTp<select data-b="type" aria-label="팔레트 SzTp"></select> ton<input data-bt="1" maxlength="5" class="w" inputmode="decimal" aria-label="팔레트 무게 톤" title="무게를 톤으로 (예: 14 또는 14.5)">
       <select data-b="fe" aria-label="팔레트 F/E"><option>F</option><option>E</option></select></span><span class="plMsg"></span></div>
   <div class="note" id="note" hidden></div>
@@ -1278,7 +1290,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
       <button type="button" id="zF" title="모든 베이가 보이는 가장 큰 비율로 다시 맞춰요">맞춤</button></span></div>
     <div class="gpx"><aside class="gi" id="gpInfo"></aside><div class="gpw" id="gpw"><div class="gp" id="gp"></div></div></div>
     <div class="rz rzr" data-rz="r" title="끌어서 너비 조절 (더블클릭: 원래대로)"></div><div class="rz rzb" data-rz="b" title="끌어서 높이 조절 (더블클릭: 원래대로)"></div><div class="rz rzc" data-rz="c" title="끌어서 크기 조절 (더블클릭: 원래대로)"></div></section>
-  <section class="win" id="edWin" hidden><div class="tb"><span class="etab"><button type="button" id="tabP">Pivot</button><button type="button" id="tabE">Editor</button><button type="button" id="tabS" title="쉬프팅한 컨테이너만 모아 봐요 (원래 자리 → 지금 자리)">Shifting</button><button type="button" id="tabC" title="플랜 비교: 탭으로 열어 둔 다른 플랜과 견주어 달라진 칸만 보여요 (PRE PLAN ↔ FINAL)">Compare</button></span>
+  <section class="win" id="edWin" hidden><div class="tb"><span class="etab"><button type="button" id="tabP">Pivot</button><button type="button" id="tabE">Editor</button><button type="button" id="tabS" title="쉬프팅한 컨테이너만 모아 봐요 (원래 자리 → 지금 자리)">Shifting</button><button type="button" id="tabC" title="플랜 비교: 탭으로 열어 둔 다른 플랜과 견주어 달라진 칸만 보여요 (PRE PLAN ↔ FINAL)">Compare</button><button type="button" id="tabK" title="자동 점검: 같은 번호 · 같은 자리 · 양하 순서가 뒤집힌 줄 · 20' 가 40' 위 · 무게 · 번호 오타 같은, 사람이 먼저 봐야 할 것만 모아 보여요">Check</button></span>
       <small id="edCnt"></small><button type="button" id="edQ" hidden title="컨테이너 찾기에 넣은 번호의 컨테이너만 보여 주는 중이에요. 누르면 찾기를 지우고 전체를 보여 줘요"></button><span id="edMail" hidden><button type="button" id="edMU" title="찾은 컨테이너 전부로 BPT 긴급양하 요청 메일을 만들어요 (그 컨테이너들이 지정돼요)"></button><button type="button" id="edMC" title="찾은 컨테이너 전부로 COD NOTICE 메일을 만들어요. POD를 바꾼 컨테이너여야 해요 (그 컨테이너들이 지정돼요)"></button></span><span class="sp"></span>
       <label class="fo" title="고른 컨테이너만 진하게, 나머지는 흐리게 (cCASP의 Highlight · Fade Out)"><input type="checkbox" id="edFade"> Fade Out</label>
       <button type="button" id="edCS" title="정렬 지우기 (Clear Sorters)">정렬 지우기</button><button type="button" id="edCF" title="조건 지우기 (Clear Filters)">조건 지우기</button></div>
@@ -1702,7 +1714,7 @@ function render(){
       '<h4>LOADING</h4><table><tr><th>POL</th><th>TEU</th><th>TON</th></tr>'+
         po.map(function(k){return lrow(k,pg[k],hexL[k]||CUSTOM[k]||POLFIX[k]||"#8c8c8c")}).join("")+lrow("TOTAL",{n20:n20,n40:n40,kg:kg})+'</table></div></div>';
   })();
-  ckCalc();
+  ckCalc();kkSync();
   var QT=qTerms(st.q), QF=QT.length?qFind(B,QT):null, q=!!QF, hits=0, GH=[];
   function qHit(b){return QF.hit[b.i]===1}
   QHIT=QF?QF.hit:null;QN=QF?QF.n:0;
@@ -1897,6 +1909,7 @@ function edDraw(){
   var em=$("edMsg");if(em.dataset.q!==st.q){em.innerHTML="";em.dataset.q=st.q}   // 메일 안내 글은 찾기가 바뀌면 지움
   $("tabE").className=ES.tab==="E"?"on":"";$("tabP").className=ES.tab==="P"?"on":"";$("edFade").checked=ES.fade;
   $("tabC").className=ES.tab==="C"?"on":"";
+  var kBad=!!(KK.r&&(KK.r.e||KK.r.w));$("tabK").className=(ES.tab==="K"?"on":"")+(kBad?" has":"");$("tabK").textContent="Check"+(kBad?" !":"");
   var nSf=sftRows().length;$("tabS").className=(ES.tab==="S"?"on":"")+(nSf?" has":"");$("tabS").textContent="Shifting"+(nSf?" !":"");   // 개수는 안 붙임. 쉬프팅이 있을 때만 'CNTR 지정중 !' 처럼 강조(사용자 지시)
   var body=$("edBody");
   if(ES.tab==="E"){
@@ -1908,6 +1921,8 @@ function edDraw(){
     edRows();
   }else if(ES.tab==="S"){
     body.innerHTML=sftHtml();
+  }else if(ES.tab==="K"){
+    $("edCnt").textContent="";var qsc=body.querySelector(".edw"),qst=qsc?qsc.scrollTop:0;body.innerHTML=kkHtml();qsc=body.querySelector(".edw");if(qsc)qsc.scrollTop=qst;
   }else if(ES.tab==="C"){
     if(!CK.r||CK.r.t!==ES.tab)ckCalc();
     $("edCnt").textContent="";var ksc=body.querySelector(".edw"),kst=ksc?ksc.scrollTop:0;body.innerHTML=ckHtml();ksc=body.querySelector(".edw");if(ksc)ksc.scrollTop=kst;
@@ -1943,7 +1958,9 @@ function edDraw(){
     if(!ES.on&&ES.fade){ES.fade=false;render()}else if(ES.tab==="C")render();else edDraw();   // Compare 탭은 플랜 칸의 표시도 같이 바뀜
     if(ES.on)W.scrollIntoView({block:"nearest"})};
   function tabTo(k){return function(){var was=ckTab();ES.tab=k;if(was||ckTab())render();else edDraw()}}
-  $("tabE").onclick=tabTo("E");$("tabP").onclick=tabTo("P");$("tabS").onclick=tabTo("S");$("tabC").onclick=tabTo("C");
+  $("tabE").onclick=tabTo("E");$("tabP").onclick=tabTo("P");$("tabS").onclick=tabTo("S");$("tabC").onclick=tabTo("C");$("tabK").onclick=tabTo("K");
+  $("kkBar").onclick=function(){QED=null;ES.on=true;ES.tab="K";try{localStorage.setItem("ascEdOn","1")}catch(_){}render();W.scrollIntoView({block:"start"})};
+  W.addEventListener("toggle",function(e){var g=e.target&&e.target.dataset&&e.target.dataset.kg;if(g)KK.open[g]=e.target.open},true);
   $("edFade").onchange=function(e){ES.fade=e.target.checked;render()};
   $("edCS").onclick=function(){ES.sort=[];edDraw()};$("edCF").onclick=function(){ES.flt={};edDraw()};
   W.addEventListener("input",function(e){var t=e.target;if(!t.classList.contains("ef"))return;ES.flt[t.dataset.k]=t.value.trim();t.classList.toggle("on",!!t.value.trim());edRows()});
@@ -1953,6 +1970,11 @@ function edDraw(){
     if(id==="pvR"){ES.pr=e.target.value;edDraw()}else if(id==="pvC"){ES.pc=e.target.value;edDraw()}else if(id==="pvV"){ES.pv=e.target.value;edDraw()}});
   W.addEventListener("click",function(e){
     if(e.target.id==="edQ"){QED=null;$("q").value="";st.q="";render();return}
+    if(ES.tab==="K"){var ka=e.target.closest("[data-ka]"),kr=e.target.closest("tr[data-ki]");
+      if(ka&&KK.r){var kg0=KK.r.g.filter(function(x){return x.k===ka.dataset.ka})[0];
+        if(kg0){st.pick=kg0.rows.map(function(x){return x.i}).filter(function(v,i,a){return a.indexOf(v)===i});render();say(kg0.t+" "+st.pick.length+"개를 지정했어요 (빨간 테두리).")}return}
+      if(kr){var ki=+kr.dataset.ki,kp=BOXP[ki]||(st.plan.boxes[ki]&&BAY2P[st.plan.boxes[ki].bay]);st.pick=[ki];if(kp)openBay(kp);else render();return}   // 줄을 누르면 그 컨테이너를 지정하고 그 베이를 엶
+      return}
     if(e.target.id==="edMU"||e.target.id==="edMC"){var em=$("edMsg");em.innerHTML="";em.dataset.q=st.q;mailGo(e.target.id==="edMC"?"cod":"urgent",true,em);return}   // 찾은 것 전부로 메일   // 전체 보기: 찾기를 지움 (창은 그대로 둠)
     if(e.target.id==="pvX"){var t=ES.pr;ES.pr=ES.pc;ES.pc=t;edDraw();return}
     if(e.target.id==="pvS"){ES.tab="S";edDraw();return}
@@ -1979,6 +2001,107 @@ function edDraw(){
   });
   W.addEventListener("dblclick",function(e){var tr=e.target.closest("tbody tr[data-i]");if(tr&&BOXP[+tr.dataset.i])openBay(BOXP[+tr.dataset.i])});
 })();
+// ---------- Check 탭 (자동 점검): 플랜을 열면 사람이 먼저 봐야 할 것부터 ----------
+// 파일에 적힌 것만으로 알 수 있는 것만 봄. 오류 = 파일이 틀렸을 가능성이 큰 것(같은 번호 · 같은 자리 · POD 없음),
+// 확인 = 일부러 그랬을 수도 있어 사람이 봐야 하는 것(양하 순서 역전 · 20' 가 40' 위 · 받침 · 무게 · 번호 검사 숫자 …), 참고 = 세어만 주는 것(위험물 · 냉동 · OOG).
+// 양하 순서 = 파일의 Port Rotation 에서 이 플랜의 포트(파일 이름, 없으면 선적이 가장 많은 POL) 다음 차례부터. 같은 줄(스택)만 보고, 해치커버 위 · 아래 관계는 선박마다 달라 보지 않음.
+// 플랜은 건드리지 않음(보기 전용). 계산은 플랜 내용이 바뀐 때만 다시 함.
+var KK={sig:"",r:null,open:{}};
+function kkCd(no){   // ISO 6346 검사 숫자. 영문 4 + 숫자 7 이 아니면(화주 소유 등) 보지 않음
+  if(!/^[A-Z]{4}\d{7}$/.test(no))return true;var s=0,i,n;
+  for(i=0;i<10;i++){if(i<4){n=no.charCodeAt(i)-65;n=10+n+Math.floor((n+9)/10)}else n=+no.charAt(i);s+=n*(1<<i)}
+  return (s%11)%10===+no.charAt(10)}
+function kkCalc(){
+  var P=st.plan,B=P.boxes,G=[],ro=P.rotation||[],pw={},k,here="",sh=curShip(),R;
+  B.forEach(function(b){pw[b.pol]=(pw[b.pol]||0)+1});
+  var mp=Object.keys(pw).sort(function(a,b){return pw[b]-pw[a]})[0]||"";
+  try{here=outInfo().port||""}catch(_){}
+  var s0=ro.indexOf(here);if(s0<0){here=mp;s0=ro.indexOf(mp)}
+  function rk(p){var j=ro.indexOf(p,s0<0?0:s0+1);return j<0&&s0>=0&&p===here?s0:j}
+  function srt(L){return L.sort(function(x,y){var a=B[x.i],b=B[y.i];return a.bay-b.bay||a.row-b.row||b.tier-a.tier})}
+  function add(k,lv,t,d,rows,n){G.push({k:k,lv:lv,t:t,d:d,rows:srt(rows),n:n!=null?n:rows.length})}
+  function lap(u,c){return u.bay===c.bay||(Math.abs(u.bay-c.bay)===1&&(u.bay%2===0||c.bay%2===0))}
+  function has(bay,row,tier){   // 선박 자료에 그 칸이 있나 (자료가 없으면 모름 = false). 40' 베이가 따로 없으면 앞뒤 20' 칸으로 봄
+    if(!sh||!sh.b)return false;var rs=sh.b[bay]&&sh.b[bay][tier],j;
+    if(rs){for(j=0;j<rs.length;j+=2)if(+rs.substr(j,2)===row)return true;return false}
+    return bay%2===0&&!sh.b[bay]?has(bay-1,row,tier)&&has(bay+1,row,tier):false}
+  // 같은 번호
+  var by={};R=[];B.forEach(function(b){if(b.cntr)(by[b.cntr]=by[b.cntr]||[]).push(b)});
+  for(k in by)if(by[k].length>1)by[k].forEach(function(b){R.push({i:b.i,x:"같은 번호가 "+by[k].length+"곳 — "+by[k].map(ckPos).join(", ")})});
+  if(R.length)add("dupno","E","같은 컨테이너 번호가 두 번","한 번호가 여러 자리에 적혀 있어요. 한쪽은 번호가 틀렸을 가능성이 커요.",R);
+  // 줄(로우)별로: 같은 자리 · 양하 순서 · 20' 가 40' 위 · 받침
+  var rows={},even=B.every(function(b){return b.tier%2===0}),dp={},ov={},s2={},sup=[];
+  B.forEach(function(b){(rows[b.row]=rows[b.row]||[]).push(b)});
+  for(k in rows)(function(L){
+    L.forEach(function(b){var low=0,dn=[];
+      L.forEach(function(a){if(a===b||!lap(a,b))return;
+        if(a.tier===b.tier){dp[b.i]=a;return}
+        if(a.tier>b.tier||(a.tier<80)!==(b.tier<80))return;      // a = b 의 아래, 같은 구역(홀드끼리 · 갑판끼리)
+        low++;if(a.tier===b.tier-2)dn.push(a);
+        if(b.bay%2===1&&a.bay%2===0&&!s2[b.i])s2[b.i]=a;
+        var ra=rk(a.pod),rb=rk(b.pod);if(ra>=0&&rb>=0&&rb>ra&&(!ov[b.i]||rk(ov[b.i].pod)>ra))ov[b.i]=a});
+      if(!even||dp[b.i])return;var t2=b.tier-2,inSec=t2>=2&&(t2<80)===(b.tier<80);
+      if(!dn.length){if(low||(inSec&&has(b.bay,b.row,t2)))sup.push({i:b.i,x:"바로 아래 칸이 비어 있어요"})}   // 아래에 다른 컨테이너가 있거나, 선박 자료에 그 아래 칸이 있는데 비어 있음
+      else if(b.bay%2===0&&dn.length===1&&dn[0].bay!==b.bay){var ms=dn[0].bay<b.bay?b.bay+1:b.bay-1;
+        if(!sh||has(ms,b.row,t2))sup.push({i:b.i,x:"40' 인데 아래에 20' 가 한쪽("+pad(dn[0].bay)+" 베이)에만 있어요"})}})})(rows[k]);   // 선수 · 선미처럼 그쪽 칸이 원래 없는 자리는 정상
+  R=Object.keys(dp).map(function(i){var a=dp[i];return {i:+i,x:"같은 자리에 "+(a.cntr||"번호 없는 컨테이너")+" ("+ckPos(a)+")"}});
+  if(R.length)add("duppos","E","한 자리에 컨테이너가 둘","같은 칸(또는 40' 와 겹치는 20' 칸)에 컨테이너가 둘 적혀 있어요.",R);
+  R=B.filter(function(b){return !b.pod}).map(function(b){return {i:b.i,x:"POD 없음"}});
+  if(R.length)add("nopod","E","POD 가 비어 있음","양하항이 적혀 있지 않아요.",R);
+  var seq=s0>=0?ro.slice(s0).filter(function(p,i,a){return p!==a[i-1]}).join(" › "):"";
+  if(s0>=0){var pc={};R=Object.keys(ov).map(function(i){var a=ov[i];pc[a.pod]=(pc[a.pod]||0)+1;return {i:+i,x:a.pod+" 에서 먼저 내릴 "+(a.cntr||"컨테이너")+" ("+ckPos(a)+") 위에 실려 있어요"}});
+    if(R.length)add("over","W","양하 순서 역전 (리핸들)","먼저 내릴 컨테이너 위에 더 나중에 내릴 컨테이너가 실려 있어요 — "+Object.keys(pc).sort(function(a,b){return rk(a)-rk(b)}).map(function(q){return q+" 에서 "+pc[q]+" VAN"}).join(", ")+" 리핸들. 같은 줄만 봤고, 해치커버 위 · 아래 관계는 보지 않았어요. 순서 : "+seq,R)}
+  R=Object.keys(s2).map(function(i){return {i:+i,x:"40' ("+ckPos(s2[i])+") 위에 20' 가 실려 있어요"}});
+  if(R.length)add("s20","W","20' 가 40' 위에","40' 컨테이너 위에 20' 가 실려 있어요.",R);
+  if(sup.length)add("sup","W","받침 확인","아래 칸이 비었거나 한쪽만 받쳐진 컨테이너예요. 선적분만 담긴 플랜이면 정상일 수 있어요.",sup);
+  if(ro.length){R=B.filter(function(b){return b.pod&&rk(b.pod)<0}).map(function(b){return {i:b.i,x:"POD "+b.pod+" 가 Port Rotation 에 없어요"}});
+    if(R.length)add("podrot","W","POD 가 기항 순서에 없음","파일의 Port Rotation ("+ro.join(" › ")+")"+(s0>=0?" 에서 "+here+" 다음 차례":"")+"에 없는 양하항이에요. 순서를 알 수 없어 양하 순서 점검에서도 빠졌어요.",R)}
+  R=B.filter(function(b){return b.pol&&b.pol===b.pod}).map(function(b){return {i:b.i,x:"POL = POD ("+b.pol+")"}});
+  if(R.length)add("same","W","POL 과 POD 가 같음","선적항과 양하항이 같게 적혀 있어요.",R);
+  R=[];B.forEach(function(b){if(b.fe!=="E"&&!b.kg)R.push({i:b.i,x:"Full 인데 무게가 0"});else if(b.kg>36000)R.push({i:b.i,x:ton(b.kg)+" t — 36 t 를 넘어요"});else if(b.fe==="E"&&!b.tk&&b.kg>6500)R.push({i:b.i,x:"Empty 인데 "+ton(b.kg)+" t"})});
+  if(R.length)add("wt","W","무게 확인","무게가 없거나, 컨테이너 한 개로는 너무 무겁게 적힌 것이에요.",R);
+  R=B.filter(function(b){return b.cntr&&!kkCd(b.cntr)}).map(function(b){return {i:b.i,x:"번호 끝자리(검사 숫자)가 안 맞아요 — 오타일 수 있어요"}});
+  if(R.length)add("cd","W","컨테이너 번호 확인","번호의 검사 숫자가 맞지 않아요 (영문 4자 + 숫자 7자인 번호만 봤어요).",R);
+  R=B.filter(function(b){return b.rf&&!b.rt}).map(function(b){return {i:b.i,x:"냉동 타입이 아닌데 온도 "+(b.temp||"")+" 가 적혀 있어요"}});
+  if(R.length)add("tmp","W","일반 컨테이너에 온도","타입(SzTp)은 냉동이 아닌데 온도가 적혀 있어요. 타입이나 온도 한쪽이 틀렸을 수 있어요.",R);
+  R=B.filter(function(b){return b.dgno&&!(P.dg[b.dgno]||[]).length}).map(function(b){return {i:b.i,x:"위험물 번호 "+b.dgno+" 의 내용(Class · UN)이 파일에 없어요"}});
+  if(R.length)add("dgx","W","위험물 내용 없음","위험물로 표시돼 있는데 Class · UN 이 파일의 위험물 표에 없어요.",R);
+  if(sh){try{var Vs=v3Model().vis;if(Vs&&Vs.ga&&Vs.blind>Vs.lim)add("vis","W","전방 시야(VISIBILITY) 초과","선수 앞 사각 "+(isFinite(Vs.blind)?Math.round(Vs.blind)+" m":"측정 불가")+" / 한도 "+Math.round(Vs.lim)+" m. VESSEL 3D VIEW 에서 시선을 볼 수 있어요.",[],1)}catch(_){}}
+  // 참고
+  R=B.filter(function(b){return b.dgno}).map(function(b){return {i:b.i,x:(P.dg[b.dgno]||[]).map(function(d){return "Class "+d.cls+" / UN "+d.un}).join(", ")}});
+  if(R.length)add("dg","I","위험물","이 플랜의 위험물 컨테이너예요.",R);
+  R=B.filter(function(b){return b.rf}).map(function(b){return {i:b.i,x:"온도 "+(b.temp||"")}});
+  if(R.length)add("rf","I","냉동 (온도 있음)","온도가 적힌 냉동 컨테이너예요.",R);
+  R=B.filter(function(b){return b.rt&&!b.rf&&b.fe!=="E"}).map(function(b){return {i:b.i,x:"냉동 컨테이너인데 온도가 없어요"}});
+  if(R.length)add("nor","I","냉동 컨테이너 · 온도 없음","NOR(일반 화물을 실은 냉동 컨테이너)이면 정상이에요. 가동해야 하는 화물이면 온도가 빠진 거예요.",R);
+  R=B.filter(function(b){return (b.ov||[]).some(function(v){return v>0})}).map(function(b){return {i:b.i,x:["H","P","S","F","A"].map(function(n,j){return b.ov[j]>0?n+" "+b.ov[j]:""}).filter(Boolean).join(" · ")+" cm"}});
+  if(R.length)add("oog","I","OOG","치수를 넘는 화물이에요 (H 높이 · P 좌 · S 우 · F 앞 · A 뒤).",R);
+  var nn=B.filter(function(b){return !b.cntr}).length;
+  if(nn)add("nono","I","번호 없는 컨테이너","PRE PLAN 이면 정상이에요.",[],nn);
+  var o={E:0,W:1,I:2};G.sort(function(a,b){return o[a.lv]-o[b.lv]});
+  return {g:G,e:G.filter(function(g){return g.lv==="E"}).length,w:G.filter(function(g){return g.lv==="W"}).length,n:G.filter(function(g){return g.lv==="I"}).length,
+    base:seq?"양하 순서 기준 : "+seq:"Port Rotation 을 읽지 못해 양하 순서는 보지 못했어요"+(P.edi?" (EDI 에는 기항 순서가 없어요)":"")}}
+function kkSync(){var bar=$("kkBar");if(!bar)return;
+  if(!st.plan||window.__STATIC__){bar.hidden=true;KK.r=null;KK.sig="";return}
+  var B=st.plan.boxes,s=[st.name,st.ship||"",(st.plan.rotation||[]).join("")],i,b;
+  for(i=0;i<B.length;i++){b=B[i];s.push(b.bay*10000+b.row*100+b.tier,b.pod,b.pol,b.kg,b.cntr,b.type,b.fe,b.temp||"",b.dgno||"")}
+  s=s.join("|");
+  if(s!==KK.sig){KK.sig=s;try{KK.r=kkCalc()}catch(e){KK.r={g:[],e:0,w:0,n:0,err:true,base:"점검하지 못했어요 ("+String(e&&e.message||e)+")"}}}
+  var R=KK.r,top=R.g.filter(function(g){return g.lv!=="I"}).map(function(g){return g.t+" "+g.n}).join(" · ");
+  bar.hidden=false;
+  bar.innerHTML='<button type="button" class="'+(R.e?"bad":R.w?"warn":"")+'" title="자동 점검 결과를 열어요 (PIVOT / EDITOR 창의 Check 탭)"><span>자동 점검</span>'+
+    (R.err?'<b class="w">못 함</b>':R.e||R.w?(R.e?'<b class="e">오류 '+R.e+'</b>':'')+(R.w?'<b class="w">확인 '+R.w+'</b>':''):'<b class="ok">이상 없음</b>')+'<small>'+esc(top||R.base)+'</small><span aria-hidden="true">›</span></button>'}
+function kkHtml(){var R=KK.r,B=st.plan?st.plan.boxes:[];if(!R)return '<div class="msgbox">플랜을 먼저 열어 주세요.</div>';
+  var LV={E:"오류",W:"확인",I:"참고"},h='<div class="pvc"><b class="'+(R.e?"ckbad":R.w?"kkw":"ckok")+'">'+(R.e||R.w?"오류 "+R.e+" · 확인 "+R.w:"이상 없음")+'</b><span>참고 '+R.n+'</span><span class="hint">줄을 누르면 그 컨테이너가 지정되고 그 베이가 열려요. '+esc(R.base)+'</span></div><div class="edw kk">';
+  R.g.forEach(function(g){var op=KK.open[g.k]!=null?KK.open[g.k]:(g.lv!=="I"&&g.rows.length<=40);
+    h+='<details data-kg="'+g.k+'"'+(op?" open":"")+'><summary><span class="cktag kk'+g.lv+'">'+LV[g.lv]+'</span> <b>'+esc(g.t)+'</b><em>'+g.n+'</em></summary><p>'+esc(g.d)+'</p>';
+    if(g.rows.length){h+=(g.rows.length>1?'<button type="button" class="ka" data-ka="'+g.k+'">'+g.rows.length+'개 전부 지정</button>':'')+
+      '<table class="et"><thead><tr><th>Cntr No</th><th>자리</th><th>내용</th><th>POL</th><th>POD</th><th>SzTp</th><th class="n">t</th></tr></thead><tbody>'+
+      g.rows.slice(0,200).map(function(x){var b=B[x.i];return '<tr data-ki="'+x.i+'"'+(st.pick.indexOf(x.i)>=0?' class="pk"':'')+'><td>'+esc(b.cntr||"(번호 없음)")+'</td><td>'+ckPos(b)+'</td><td>'+esc(x.x||"")+'</td><td>'+esc(b.pol)+'</td><td>'+esc(b.pod)+'</td><td>'+esc(b.type||"")+'</td><td class="n">'+ton(b.kg)+'</td></tr>'}).join("")+
+      (g.rows.length>200?'<tr class="more"><td colspan="7">… '+(g.rows.length-200)+'줄 더 있어요. «전부 지정»에는 전부 들어가요.</td></tr>':'')+'</tbody></table>'}
+    h+='</details>'});
+  if(!R.g.length)h+='<div class="msgbox">'+(R.err?esc(R.base):"걸리는 것이 없어요.")+'</div>';
+  return h+'</div>'}
 // ---------- Compare 탭 (PIVOT / EDITOR 창): 탭으로 열어 둔 다른 플랜과 견줌 ----------
 // 탭이 켜져 있는 동안만 계산하고, 달라진 컨테이너만 진하게(나머지는 흐리게) + 칸에 작은 표시를 붙임. 플랜 파일은 건드리지 않음(보기 전용).
 // 번호가 같으면 같은 컨테이너, 번호가 없는 쪽이 있으면 같은 자리끼리 짝(PRE PLAN ↔ FINAL).
@@ -2757,6 +2880,7 @@ var TABS=[],CUR=-1,TKEYS=["plan","name","example","filter","q","sel","open","shi
 function tabSave(){if(CUR<0||!st.plan)return;var o={};TKEYS.forEach(function(k){o[k]=st[k]});TABS[CUR]=o}
 function tabDraw(){homeDraw();var t=$("tabs");t.hidden=TABS.length<2;if(t.hidden){t.innerHTML="";return}
   t.innerHTML=TABS.map(function(T,i){var S=i===CUR?st:T,nm=((S.ship?S.ship+" ":"")+((S.plan&&S.plan.voy)||"")).trim()||S.name||"플랜";
+    if(/ - 이전 \d\d-\d\d \d{4}\.[a-z]+$/i.test(S.name||""))nm+=" · 이전 판";   // 메일함의 «이전 판과 비교»로 연 옛 플랜
     return '<span class="tab'+(i===CUR?' on':'')+'"><button type="button" class="tn" role="tab" aria-selected="'+(i===CUR)+'" data-tab="'+i+'" title="'+esc(S.name||"")+'">'+esc(nm)+'<small>'+(S.plan?S.plan.boxes.length+"개":"")+'</small></button>'+
       '<button type="button" class="tx" data-tabx="'+i+'" aria-label="'+esc(nm)+' 닫기" title="이 플랜 닫기">×</button></span>'}).join("")}
 function tabShow(){   // st 가 바뀐 뒤 화면 맞추기
@@ -3991,20 +4115,47 @@ function mlDraw(){
   R.slice(0,400).forEach(function(m){var d=mlDay(m.when);if(d!==day){day=d;o+='<div class="mld">'+d+'</div>'}
     o+='<div class="mli"><div class="mlfr">'+hl(m.from||"(보낸 사람 없음)")+'<small>'+hl(m.fd)+'</small></div><div class="mltm">'+esc(m.when.slice(11))+'</div><div class="mlsb">'+hl(m.sub||"(제목 없음)")+'</div>'+
       '<div class="mlfs">'+m.files.map(function(f){var edi=/\.edi$/i.test(f.n);return '<button type="button" class="fb'+(edi?' edi':'')+'" data-mid="'+esc(m.id)+'" data-mi="'+esc(String(f.i))+'" title="'+esc(f.n)+'">'+hl(f.n)+'</button>'}).join("")+
+      (mlPrev(m)?'<button type="button" class="fb cmp" data-cmp="'+esc(m.id)+'" title="같은 선박 · 항차 · 포트로 그 전에 온 플랜('+esc(mlPrev(m).when.slice(5))+' · '+esc(mlPrev(m).from||"")+')과 바로 견줘요 — 두 플랜을 열고 달라진 것만 보여 줘요">이전 판과 비교</button>':'')+
       (inbOn()?'<button type="button" class="fb inb" data-inb="'+esc(m.id)+'" title="이 메일의 플랜을 INBOUND 메일로 보내요 — 양하 갯수 · 중량물 · T/C 중량과 엑셀을 만들어 붙이고, 받는 사람을 확인한 뒤 보내기">INBOUND 송부</button>':'')+
       '<span class="mltg">'+esc(m.c)+(mlShip(m)?" · "+mlShip(m):"")+'</span></div></div>'});
   B.innerHTML=o+(R.length>400?'<div class="msgbox">앞의 400건만 보여요. 기간을 줄이거나 검색으로 좁혀 주세요.</div>':'')+wider}
 function mlOpen(on){if(on==null)on=$("mailV").hidden;$("mailV").hidden=!on;if(on){if(!ML.items.length||ML.err)mlLoad();else mlDraw();setTimeout(function(){$("mlQ").focus()},50)}}
+function mlPut(m,f,buf,tag){   // 메일의 첨부 하나를 플랜으로 엶. 탭 이름 = 메일 제목(같은 종류가 여러 개면 파일 이름을 덧붙임). 돌려주는 것 = 열린 이름(못 열면 "")
+  var ext=(/\.[a-z0-9]+$/i.exec(f.n)||[".asc"])[0],nm=String(m.sub||f.n).replace(/^\s*((RE|FW|FWD)\s*:\s*)+/i,"").replace(/[\\\/:*?"<>|\r\n\t]+/g," ").replace(/\s+/g," ").trim().slice(0,90);
+  var same=m.files.filter(function(x){return /\.[a-z0-9]+$/i.exec(x.n)&&/\.[a-z0-9]+$/i.exec(x.n)[0].toLowerCase()===ext.toLowerCase()}).length>1;   // 한 메일에 같은 종류가 여러 개면 원래 파일 이름을 덧붙여 구분
+  var name=(nm||"plan")+(same?" - "+f.n.replace(/\.[a-z0-9]+$/i,""):"")+(tag?" - "+tag:"")+ext;
+  loadBytes(new Uint8Array(buf),name);if(st.name!==name)return "";
+  MREF[st.name]={id:m.id,sub:m.sub,key:m.from+"|"+m.fd};                                                      // 이 플랜이 붙어 온 메일 (포트를 못 읽을 때 단서로 씀)
+  pmSync();
+  if(!st.ship){var c=detectShip(f.n);if(c){pickShip(c);render();tabDraw()}}                                 // 제목에서 선박을 못 찾으면 원래 파일 이름으로
+  return name}
+// ---------- 이전 판과 비교: 같은 선박 · 항차 · 포트로 그 전에 온 플랜 메일을 찾아, 두 플랜을 열고 Compare 탭을 바로 보여 줌 ----------
+function mlVoy(t){var m=/(?:^|[^A-Z0-9])(\d{3,4}[EWSN])(?![A-Z0-9])/.exec(String(t||"").toUpperCase());return m?m[1]:""}
+function mlOne(m){return m.files.filter(function(f){return /\.asc$/i.test(f.n)})[0]||m.files[0]}   // 그 메일에서 견줄 파일: ASC 먼저
+function mlVk(m){if(m.vk!==undefined)return m.vk;var sp=mlShip(m),ns=m.files.map(function(f){return f.n}),v=mlVoy(m.sub),p="",k;
+  for(k=0;!v&&k<ns.length;k++)v=mlVoy(ns[k]);
+  try{for(k=0;!p&&k<ns.length;k++)p=portOfName(ns[k],sp)||"";if(!p)p=portOfName(m.sub,sp)||""}catch(_){p=""}
+  return m.vk=sp&&v&&m.files.length?sp+"|"+v+"|"+p:""}
+function mlPrev(m){if(m.pv!==undefined&&m.pvN===ML.items.length)return m.pv;var k=mlVk(m),best=null;
+  if(k)ML.items.forEach(function(x){if(x===m||x.when>=m.when||mlVk(x)!==k)return;
+    if(!best||x.when>best.when)best=x});
+  m.pvN=ML.items.length;return m.pv=best}
+function mlCmp(id,btn){
+  var m=ML.items.filter(function(x){return x.id===id})[0],p=m&&mlPrev(m);if(!p)return;
+  var fo=mlOne(p),fn=mlOne(m),old=btn.textContent;btn.textContent="두 플랜을 여는 중…";btn.disabled=true;
+  function get(x,f){return grOn()?grFile(x.id,f.i):mlGet("/file?id="+encodeURIComponent(x.id)+"&i="+f.i,true)}
+  get(p,fo).then(function(a){return get(m,fn).then(function(b){return [a,b]})}).then(function(bufs){
+    mlOpen(false);
+    var no=mlPut(p,fo,bufs[0],"이전 "+p.when.slice(5).replace(":","")),nn=no&&mlPut(m,fn,bufs[1]);
+    if(!no||!nn)return say("두 플랜 가운데 열지 못한 것이 있어요.",true);
+    CK.ct=no;QED=null;ES.on=true;ES.tab="C";render();$("edWin").scrollIntoView({block:"start"});
+    var r=CK.r||{};if(r.add)say("이전 판("+p.when.slice(5)+")과 견줬어요 — 추가 "+r.add.length+" · 삭제 "+r.del.length+" · 자리 이동 "+r.mov.length+" · 내용 변경 "+r.chg.length)
+  }).catch(function(e){say("메일에서 파일을 가져오지 못했어요 ("+String(e&&e.message||e)+"). 메일함에서 새로고침한 뒤 다시 해 주세요.",true)}).then(function(){btn.textContent=old;btn.disabled=false})}
 function mlPick(id,i,btn){
   var m=ML.items.filter(function(x){return x.id===id})[0];if(!m)return;var f=m.files.filter(function(x){return String(x.i)===String(i)})[0];if(!f)return;
   var old=btn.textContent;btn.textContent="여는 중…";btn.disabled=true;
   (grOn()?grFile(id,i):mlGet("/file?id="+encodeURIComponent(id)+"&i="+i,true)).then(function(buf){
-    var ext=(/\.[a-z0-9]+$/i.exec(f.n)||[".asc"])[0],nm=String(m.sub||f.n).replace(/^\s*((RE|FW|FWD)\s*:\s*)+/i,"").replace(/[\\\/:*?"<>|\r\n\t]+/g," ").replace(/\s+/g," ").trim().slice(0,90);
-    var same=m.files.filter(function(x){return /\.[a-z0-9]+$/i.exec(x.n)&&/\.[a-z0-9]+$/i.exec(x.n)[0].toLowerCase()===ext.toLowerCase()}).length>1;   // 한 메일에 같은 종류가 여러 개면 원래 파일 이름을 덧붙여 구분
-    mlOpen(false);loadBytes(new Uint8Array(buf),(nm||"plan")+(same?" - "+f.n.replace(/\.[a-z0-9]+$/i,""):"")+ext);
-    MREF[st.name]={id:m.id,sub:m.sub,key:m.from+"|"+m.fd};                                                      // 이 플랜이 붙어 온 메일 (포트를 못 읽을 때 단서로 씀)
-    pmSync();
-    if(!st.ship){var c=detectShip(f.n);if(c){pickShip(c);render();tabDraw()}}                                 // 제목에서 선박을 못 찾으면 원래 파일 이름으로
+    mlOpen(false);mlPut(m,f,buf);
   }).catch(function(e){say("메일에서 파일을 가져오지 못했어요 ("+String(e&&e.message||e)+"). 메일함에서 새로고침한 뒤 다시 해 주세요.",true)}).then(function(){btn.textContent=old;btn.disabled=false})}
 // LOAD LIST 창 옮기기: 제목줄(파란 줄)을 끌면 원하는 자리로. 자리는 기억함(ascLlPos). 제목줄을 두 번 누르면 처음 자리(왼쪽 아래)로.
 (function(){var f=$("llBox"),hd=f.querySelector(".llh"),d=null;
@@ -4591,6 +4742,7 @@ function inbGo(mode,again){
     if(b&&b.id==="mlRetry"){mlLoad();return}
     if(b&&b.id==="mlWide"){ML.days=window.__PCSRV__?14:30;$("mlD").value=String(ML.days);mlLoad();return}
     if(b&&b.dataset.inb){inbOpen(b.dataset.inb);return}
+    if(b&&b.dataset.cmp){mlCmp(b.dataset.cmp,b);return}
     if(b&&b.dataset.mid)mlPick(b.dataset.mid,b.dataset.mi,b)});
   $("mlB").addEventListener("keydown",function(e){if(e.target.id==="mlConnIn"){e.stopPropagation();if(e.key==="Enter"){var c=mcDecode(e.target.value);if(c){mcSet(c);location.reload()}}}});
   $("mailV").addEventListener("click",function(e){if(e.target.id==="mailV")mlOpen(false)});
