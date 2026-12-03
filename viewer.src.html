@@ -718,7 +718,7 @@ header.win .body{background:#fff}
 .btn{padding:7px 16px;font-weight:600}
 .tb button{height:26px}
 #openBtn{background:var(--acc);border-color:var(--acc);color:#fff}#openBtn:hover{background:var(--acc2);border-color:var(--acc2)}
-#edBtn[aria-pressed="true"],#v3 .tb button[aria-pressed="true"],#v3Btn[aria-pressed="true"]{background:#cce4f7;color:#003e73;border-color:var(--acc);box-shadow:none}
+#edBtn[aria-pressed="true"],#v3 .tb button[aria-pressed="true"],#v3Btn[aria-pressed="true"],#v3PBtn[aria-pressed="true"]{background:#cce4f7;color:#003e73;border-color:var(--acc);box-shadow:none}
 #saveBtn,#bwM{background:#fde7e9;color:#a4262c;border-color:#e8a3a8}#bwM:hover,#saveBtn:hover{background:#fbd0d4;border-color:#a4262c}
 #bwC{background:#eff6fc;color:#005a9e;border-color:#9cc7ee}
 #bwX,#v3X{background:#e81123;color:#fff;border-color:#e81123;font-weight:700;min-width:38px;text-shadow:none}#bwX:hover,#v3X:hover{background:#c50f1f;border-color:#c50f1f}
@@ -791,7 +791,7 @@ header.win .body{background:#fff}
 #gsBtn[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--num)}
 /* VESSEL VIEW 묶음 (General Plan 윗줄): 켜져 있는 것에 표시 */
 #vvMn .mnp{z-index:60}#vvMn .mnp>button[aria-pressed="true"]::after{content:"\CF1C\C9D0  \2713";font-weight:400;color:var(--num)}
-body.static #vvMn{display:none}
+body.static #v3PBtn,body.static #v3Btn{display:none}
 [data-skin="new"] #gsBtn[aria-pressed="true"]{box-shadow:none;background:var(--fg);color:var(--win)}
 /* COD 리핸들링 계산 창 (INBOUND 송부 창과 같은 뼈대: 가운데만 스크롤, 버튼 줄은 늘 보임) */
 #codV{position:fixed;top:0;right:0;bottom:0;left:0;z-index:59;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.32);padding:16px;box-sizing:border-box}#codV[hidden]{display:none}
@@ -875,7 +875,7 @@ body.static #vvMn{display:none}
 [data-theme="dark"] .btn,[data-theme="dark"] .x,[data-theme="dark"] .tb button,[data-theme="dark"] .bwin .tb button,[data-theme="dark"] .etab button,[data-theme="dark"] .bwf button,[data-theme="dark"] #eMsg button,[data-theme="dark"] #imgBtn,[data-theme="dark"] #v3 .tb button,[data-theme="dark"] .mwin .tb button,[data-theme="dark"] .askb button,[data-theme="dark"] .seg button,[data-theme="dark"] #llBox .llh button,[data-theme="dark"] #llForm button{background:var(--btn);border-color:#666;color:var(--fg)}
 [data-theme="dark"] .btn:hover,[data-theme="dark"] .tb button:hover,[data-theme="dark"] .seg button:hover,[data-theme="dark"] .bwf button:hover{background:var(--btn-h);border-color:#4cc2ff}
 [data-theme="dark"] .seg button[aria-pressed="true"],[data-theme="dark"] #openBtn{background:var(--acc);border-color:var(--acc);color:#fff}
-[data-theme="dark"] #edBtn[aria-pressed="true"],[data-theme="dark"] #v3 .tb button[aria-pressed="true"],[data-theme="dark"] #v3Btn[aria-pressed="true"]{background:#0f4a78;color:#fff;border-color:#4cc2ff}
+[data-theme="dark"] #edBtn[aria-pressed="true"],[data-theme="dark"] #v3 .tb button[aria-pressed="true"],[data-theme="dark"] #v3Btn[aria-pressed="true"],[data-theme="dark"] #v3PBtn[aria-pressed="true"]{background:#0f4a78;color:#fff;border-color:#4cc2ff}
 [data-theme="dark"] #saveBtn,[data-theme="dark"] #bwM{background:#4a2326;color:#ffb3b8;border-color:#8c3a40}[data-theme="dark"] #bwC{background:#1b3548;color:#9fd4ff;border-color:#2f6a94}
 [data-theme="dark"] #bwX,[data-theme="dark"] #v3X,[data-theme="dark"] .hwin .tb button{background:#c42b1c;border-color:#c42b1c;color:#fff}
 [data-theme="dark"] #ship,[data-theme="dark"] #q,[data-theme="dark"] .tb select,[data-theme="dark"] .pvc select,[data-theme="dark"] .ef,[data-theme="dark"] .ei,[data-theme="dark"] .mwin .tb select,[data-theme="dark"] .mwin .tb input,[data-theme="dark"] .plBrush input,[data-theme="dark"] #llForm input,[data-theme="dark"] .plBrush select,[data-theme="dark"] #llForm select,[data-theme="dark"] #fbox #q{background:#1c1c1c;color:var(--fg);border-color:#777}
@@ -938,7 +938,7 @@ body.static #vvMn{display:none}
 [data-skin="new"] .tb button{height:28px;border-radius:8px;font-weight:600}
 [data-skin="new"] #openBtn,[data-skin="new"] .owf button.go,[data-skin="new"] .seg button[aria-pressed="true"]{background:linear-gradient(180deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;font-weight:700;box-shadow:0 2px 8px rgba(37,99,235,.3)}
 [data-skin="new"] #openBtn:hover{filter:brightness(1.07);background:linear-gradient(180deg,var(--acc),var(--acc2))}
-[data-skin="new"] #edBtn[aria-pressed="true"],[data-skin="new"] #v3 .tb button[aria-pressed="true"],[data-skin="new"] #v3Btn[aria-pressed="true"],[data-skin="new"] #rcBtn[aria-pressed="true"],[data-skin="new"] .mn.open>.mnb{background:var(--nsoft);color:var(--nink);border-color:var(--acc);box-shadow:none}
+[data-skin="new"] #edBtn[aria-pressed="true"],[data-skin="new"] #v3 .tb button[aria-pressed="true"],[data-skin="new"] #v3Btn[aria-pressed="true"],[data-skin="new"] #v3PBtn[aria-pressed="true"],[data-skin="new"] #rcBtn[aria-pressed="true"],[data-skin="new"] .mn.open>.mnb{background:var(--nsoft);color:var(--nink);border-color:var(--acc);box-shadow:none}
 [data-skin="new"] #saveBtn,[data-skin="new"] #bwM{background:#fdecec;color:#b91c1c;border-color:#f3b4b4}
 [data-skin="new"][data-theme="dark"] #saveBtn,[data-skin="new"][data-theme="dark"] #bwM{background:#3a1c1f;color:#fca5a5;border-color:#7f2d32}
 [data-skin="new"] #bwC{background:var(--nsoft);color:var(--nink);border-color:var(--acc)}
@@ -1034,7 +1034,7 @@ body.static #vvMn{display:none}
 [data-skin="new"] #openBtn,[data-skin="new"] .owf button.go,[data-skin="new"] .seg button[aria-pressed="true"]{background:var(--acc);border-color:transparent;color:#fff;font-weight:600;box-shadow:none}
 [data-skin="new"] #openBtn:hover,[data-skin="new"] .owf button.go:hover{background:var(--acc2);filter:none}
 [data-skin="new"] .owf button.danger{background:#c50f1f;color:#fff}
-[data-skin="new"] #edBtn[aria-pressed="true"],[data-skin="new"] #v3 .tb button[aria-pressed="true"],[data-skin="new"] #v3Btn[aria-pressed="true"],[data-skin="new"] #rcBtn[aria-pressed="true"],[data-skin="new"] .mn.open>.mnb{border-color:transparent;background:var(--fg);color:var(--win)}
+[data-skin="new"] #edBtn[aria-pressed="true"],[data-skin="new"] #v3 .tb button[aria-pressed="true"],[data-skin="new"] #v3Btn[aria-pressed="true"],[data-skin="new"] #v3PBtn[aria-pressed="true"],[data-skin="new"] #rcBtn[aria-pressed="true"],[data-skin="new"] .mn.open>.mnb{border-color:transparent;background:var(--fg);color:var(--win)}
 [data-skin="new"] #saveBtn,[data-skin="new"] #bwM{border-color:transparent}[data-skin="new"] #bwC{border-color:transparent}
 [data-skin="new"] #bwX,[data-skin="new"] #v3X,[data-skin="new"] .hwin .tb button{background:transparent;border-color:transparent;color:var(--fg);border-radius:4px;font-size:16px}
 [data-skin="new"] #bwX:hover,[data-skin="new"] #v3X:hover,[data-skin="new"] .hwin .tb button:hover{background:var(--btn-h)}
@@ -1221,6 +1221,7 @@ body.split #spBar{display:flex;align-items:center;gap:8px;position:fixed;left:0;
 #spBar .nm{opacity:.7;max-width:24vw;overflow:hidden;text-overflow:ellipsis;padding:4px 8px;border-radius:6px;cursor:default}
 #spBar .nm.on{opacity:1;font-weight:700;box-shadow:inset 0 -2px 0 #2468d6}
 #spBar .nm i{font-style:normal;color:#c2410c;margin-left:4px}
+#spBar #spL.off{opacity:.55;border-style:dashed}#spBar #spL em{font-style:normal;color:#fbbf24;margin-left:6px}#spBar #spL[aria-pressed="false"] em{color:#c2410c}
 body.split #spWrap{display:flex;position:fixed;left:0;right:0;top:44px;bottom:0;background:#c8d0dc}
 #spWrap.v{flex-direction:column}#spWrap.sw{flex-direction:row-reverse}#spWrap.v.sw{flex-direction:column-reverse}
 #spWrap iframe{flex:1 1 50%;min-width:0;min-height:0;width:0;height:0;border:0;border-top:3px solid transparent;background:#fff;box-sizing:border-box}
@@ -1232,7 +1233,7 @@ body.split #spWrap{display:flex;position:fixed;left:0;right:0;top:44px;bottom:0;
 #tabs .tsp{font:inherit;font-size:12.5px;align-self:center;margin-left:6px;padding:5px 10px;border:1px solid var(--line,#b8c2d0);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
 #tabs .tsp:hover{border-color:#2468d6}
 #bwFl{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bwFl[hidden]{display:none}
-body.pane #spBtn,body.pane #instBtn,body.pane #heroInst,body.pane:not(.empty) header.win>.tb{display:none!important}   /* 칸: 맨 윗줄(PLAN VIEWER · 항차)은 틀의 띠에 있으니 숨겨서 세로 자리를 아낌 */
+body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.pane:not(.empty) header.win>.tb{display:none!important}   /* 칸: 맨 윗줄(PLAN VIEWER · 항차)은 틀의 띠에 있으니 숨겨서 세로 자리를 아낌 */
 /* ---- 터치 기기(폰 · 태블릿): 누르는 것은 손가락 크기(40px)로, 한 줄에 안 들어가면 다음 줄로. 맨 끝에 둬서 양식(NEW · CASP)보다 뒤에 적용 ---- */
 @media (hover:none),(pointer:coarse){
   .tools .btn,.tools button,.tools select,#ship,.tb button,.tb select,.etab button,.pvc select,.pvc button,.edw.kk button.ka,#llBox button,#llBox select,#tabs .tsp,#spBar button,
@@ -1275,7 +1276,9 @@ body.pane #spBtn,body.pane #instBtn,body.pane #heroInst,body.pane:not(.empty) he
         <button class="btn" id="edBtn" type="button" aria-pressed="false" title="집계표(Pivot)와 컨테이너 목록(Editor) 창을 켜고 꺼요 (Alt + E)">PIVOT / EDITOR</button>
         <button class="btn" id="cbfBtn" type="button" hidden title="전산 부킹(B/K) · CBF 와 플랜 대조, 변동분, 마감 점검을 한 창에서 봐요">CBF · 마감 점검</button>
         <button class="btn" id="codBtn" type="button" title="COD 문의: 컨테이너 번호를 붙여 넣으면 선내 위치와, 위에 실려 있어 들었다 놔야 하는 컨테이너 · 예상 비용을 계산해요">COD 리핸들링 계산</button>
-        <button class="btn" id="spBtn" type="button" title="플랜 두 개를 한 창에 나란히 띄워 양쪽 다 고쳐요 (북신 · 신북 동시 플래닝). 한쪽에서 베이를 열면 반대쪽도 같은 베이가 열려요">화면 나누기 <small>플랜 두 개 나란히</small></button></div></span>
+        <button class="btn" id="spBtn" type="button" title="플랜 두 개를 한 창에 나란히 띄워 양쪽 다 고쳐요 (북신 · 신북 동시 플래닝). 한쪽에서 베이를 열면 반대쪽도 같은 베이가 열려요">화면 나누기 <small>플랜 두 개 나란히</small></button>
+        <button class="btn" id="preBtn" type="button" aria-pressed="false" hidden></button>
+        <button class="btn" id="preOut" type="button" hidden></button></div></span>
       <span class="pltop" id="plTop"><span class="seg plModes"><button type="button" data-pm="v" title="보기만 (플래닝 끔)">보기</button><button type="button" data-pm="ll" title="Planning by Load List (Alt + S)">로드리스트</button><button type="button" data-pm="pal" title="Planning by Palette (Alt + Q)">팔레트</button><button type="button" data-pm="sft" title="Shift Mode (Alt + W) — 컨테이너를 눌러 빼낸 뒤 다른 자리에 다시 싣기">Shift</button></span>
     <span class="seg plMir"><button type="button" data-mir="S" title="Single — 누른 칸에만 (Alt + Z)">S</button><button type="button" data-mir="2FA" title="Mirror for Fore and Aft — 같은 해치의 앞·뒤 20' 베이에 같이 싣고, 옮기거나 지울 때도 같이 해요 (Alt + C)">2F/A</button></span></span>
       <span class="mn" data-mn="etc"><button class="btn mnb" type="button" aria-haspopup="true" aria-expanded="false" title="단축키 모음 · 화면 설정">도움말 · 설정</button><div class="mnp" hidden role="menu">
@@ -1325,11 +1328,9 @@ body.pane #spBtn,body.pane #instBtn,body.pane #heroInst,body.pane:not(.empty) he
       <div id="v3Tip" hidden></div><div id="v3Info" hidden></div></div></section>
   <section class="win" id="gpWin"><div class="tb">General Plan <small>선수가 오른쪽 · 베이를 더블클릭하면 Bay Plan이 떠요</small><span class="sp"></span>
     <button type="button" id="pkBtn" hidden aria-describedby="pkTip">CNTR 지정중 !</button>
-    <span class="mn" id="vvMn"><button type="button" class="mnb" id="vvBtn" aria-haspopup="true" aria-expanded="false" title="선박 모양으로 보기 — General Plan 선체 윤곽 · 선박 그림 창 · 베이 3D 플래닝">VESSEL VIEW</button><div class="mnp" hidden role="menu">
-      <button type="button" id="gsBtn" aria-pressed="true" title="이 배의 모양을 옅게 깔아요 — 베이 줄 밑에 옆모습(선체 · 선수 · 선미, 거주구는 실제 자리), 베이 그림마다 선체 단면(옆판 · 빌지 · 갑판선). 다시 누르면 꺼져요"><span>General Plan 선체 윤곽 <small>베이 밑에 배 모양을 옅게</small></span></button>
-      <button type="button" id="v3Btn" aria-pressed="false" title="General Plan 위에 선박 그림 창을 켜고 꺼요 (입체 · 옆모습 · 윗모습). 입체 그림에서 컨테이너를 눌러 지정할 수 있어요"><span>선박 그림 창 <small>입체 · 옆모습 · 윗모습</small></span></button>
-      <button type="button" id="v3PBtn" aria-pressed="false" title="베이 하나만 크게 입체로 띄워서 싣고 옮겨요. 지금 실을 수 있는 빈 칸이 초록 상자로 보여요. 베이 그림 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아가요"><span>베이 3D 플래닝 <small>베이 하나를 입체로 싣고 옮기기</small></span></button></div></span>
-    <button type="button" id="rcBtn" aria-pressed="false" title="플랜 리모컨 — General Plan 을 보면서 아래 조작판으로 컨테이너를 집고 · 놓고 · 바꿔요 (폰에서 고치기 좋게)">리모컨</button>
+    <button type="button" id="v3PBtn" aria-pressed="false" title="베이 하나만 크게 입체로 띄워서 싣고 옮겨요. 지금 실을 수 있는 빈 칸이 초록 상자로 보여요. 베이 그림 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아가요. 다시 누르면 꺼져요">베이 3D 플래닝</button>
+    <button type="button" id="v3Btn" aria-pressed="false" title="General Plan 위에 선박 그림 창을 켜고 꺼요 (입체 · 옆모습 · 윗모습). 입체 그림에서 컨테이너를 눌러 지정할 수 있어요">선박 그림 창</button>
+    <button type="button" id="rcBtn" aria-pressed="false" title="플랜 리모컨 — General Plan 을 보면서 아래 조작판으로 컨테이너를 집고 · 놓고 · 바꿔요 (폰에서 고치기 좋게)">모바일 리모컨</button>
     <button type="button" id="imgBtn" title="지금 보이는 General Plan을 포트 표·BSA와 함께 그림(PNG)으로 저장해요">이미지로 저장</button>
     <select id="lay" aria-label="베이 배열" title="베이 배열">
       <option value="row">한 줄로</option><option value="wrap">여러 줄로</option></select>
@@ -1439,7 +1440,7 @@ body.pane #spBtn,body.pane #instBtn,body.pane #heroInst,body.pane:not(.empty) he
   <div class="llw"><table id="llT"></table></div>
   <div class="llf" id="llF"></div></div>
 <div id="rc" hidden role="region" aria-label="플랜 리모컨">
-  <div class="rct"><b id="rcTtl">리모컨</b><input id="rcPos" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" title="베이-로우-단 을 입력하면 그 칸으로 가요 (예: 01-04-86). 컨테이너가 있으면 지정돼요" placeholder="베이-로우-단 입력"><span class="sp"></span><button type="button" data-rc="bay" id="rcBayB" title="커서가 있는 베이의 Bay Plan 을 열어요 (POD 같은 내용은 거기서 고쳐요)">Bay Plan</button><button type="button" id="rcX" aria-label="리모컨 닫기">×</button></div>
+  <div class="rct"><b id="rcTtl">모바일 리모컨</b><input id="rcPos" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" title="베이-로우-단 을 입력하면 그 칸으로 가요 (예: 01-04-86). 컨테이너가 있으면 지정돼요" placeholder="베이-로우-단 입력"><span class="sp"></span><button type="button" data-rc="bay" id="rcBayB" title="커서가 있는 베이의 Bay Plan 을 열어요 (POD 같은 내용은 거기서 고쳐요)">Bay Plan</button><button type="button" id="rcX" aria-label="리모컨 닫기">×</button></div>
   <div id="rcInfo"></div><div id="rcHeld"></div><span class="plMsg"></span>
   <div class="rcx" id="rcPalT" hidden><span class="plBrush" hidden>POL<select data-b="pol" aria-label="팔레트 POL"></select><input data-b="pol" maxlength="5" list="palPolL" aria-label="팔레트 POL 직접 입력" hidden> POD<select data-b="pod" aria-label="팔레트 POD"></select><input data-b="pod" maxlength="5" list="palPodL" aria-label="팔레트 POD 직접 입력" hidden> SzTp<select data-b="type" aria-label="팔레트 SzTp"></select> <select data-b="fe" aria-label="팔레트 F/E"><option>F</option><option>E</option></select></span></div>
   <div class="rcx rcg" id="rcLlT" hidden></div>
@@ -1839,13 +1840,13 @@ function render(){
   else if(st.shipBad){nt.hidden=false;nt.className="note";nt.textContent=st.ship+" 구조 파일이 이 플랜과 맞지 않아서, 실린 칸 기준으로 그렸어요. 선박이 다르면 ‘선박’ 칸에서 골라 주세요."}
   else if(SHIPS&&!st.ship){nt.hidden=false;nt.className="note";nt.textContent="파일 이름에서 선박을 찾지 못해 실린 칸 기준으로 그렸어요. ‘선박’ 칸에서 고르면 실제 선박 모양으로 보여요."}
   else nt.hidden=true;
-  var dn=dirtyN();$("saveBtn").hidden=!dn;$("saveBtn").textContent="ASC 저장 ("+dn+")";
+  var dn=dirtyN();$("saveBtn").hidden=!dn;$("saveBtn").textContent="ASC 저장 ("+dn+")";preDraw();
   if(st.saved){nt.hidden=false;nt.className="note";nt.textContent=st.saved}
   $("ship").value=st.ship;
   BAY2P={};ORD.forEach(function(id){var nm=PANELS[id].p.name.match(/\d+/g)||[];nm.forEach(function(n){if(!(+n in BAY2P))BAY2P[+n]=id})});
   var oe=$("ogSum");if(oe){if(OGN.n||OGN.bad)oe.innerHTML='<span>OOG</span><b>'+OGN.n+(OGN.bad?' <small style="color:var(--warn)" title="DEAD 칸에 실렸거나, 폭 · 높이 초과 화물과 겹치는 컨테이너예요. 플랜에서 빨간 테두리로 보여요">✗ 겹침 '+OGN.bad+'</small>':'')+'</b>';else oe.remove()}
   pvSnap(); edDraw(); pickFlag(); if(!$("v3").hidden)v3Build();
-  wsTouch();if(PANE)paneBay();
+  wsTouch();if(PANE){paneBay();lkScan()}
 }
 
 function drawWin(){
@@ -2456,7 +2457,7 @@ function codOpen(on){var v=$("codV");if(on==null)on=v.hidden;if(on&&!st.plan)ret
 //  · 거주구는 실제 자리(선박 자료의 '그 베이 뒤')에 베이 줄 사이의 빈 칸으로 들어가고, 그 칸에 옅은 거주구 · 연돌을 그림. 자료가 없는 배는 맨 뒤에 점선으로.
 //  · 베이 줄마다 밑에 선체가 깔리고, 01 베이가 있는 줄의 오른쪽 끝은 선수, 마지막 줄의 왼쪽 끝은 선미. 여러 줄로 접히면 줄마다 같은 배의 한 토막(이어지는 쪽은 반듯하게 잘림).
 // 베이 그림 자체는 그대로. '이미지로 저장'에는 넣지 않음.
-var GS={on:true,raf:0};try{GS.on=localStorage.getItem("ascGpShip")!=="0"}catch(_){}
+var GS={on:false,raf:0};   // General Plan 선체 윤곽 모드는 없앰 (사용자 지시) — 버튼(gsBtn)도 없음. 그리는 코드는 남겨 둠
 function gsHouseAt(HS,sh){   // 거주구 칸이 들어갈 자리(해치 차례에서 몇 번째 뒤) — [자리, 자료가 있나]
   var da=sh&&sh.g?+sh.g[3]:-1,at=HS.length;if(da===0)return [0,true];if(!(da>0))return [at,false];
   at=0;HS.forEach(function(h,k){if(h-1<=da)at=k+1});return [at,true]}
@@ -2854,6 +2855,67 @@ function reparse(){var O=st.plan,P=parseAsc(st.lines.join("\n"));
   if(O&&O.voyAlt!=null&&String(P.voy||"").trim().toUpperCase()===O.voyAlt){P.voyAlt=O.voyAlt;P.voy=O.voy;P.voyWhy=O.voyWhy}
   st.plan=P}
 function dirtyN(){var n=0;if(st.lines)for(var i=0;i<st.lines.length;i++)if(st.lines[i]!==st.orig[i])n++;return n}
+// ---------- 먼저 가는 포트 플랜만 내보내기 ----------
+// 같이 열어 둔 첫 포트 플랜(탭)을 바탕으로 함 — 머리말 · ROB · 두 번째 포트에서 내리는 짐은 첫 포트 플랜에만 있어서(실제 파일 두 항차에서 11 · 20 VAN) 이 플랜만으로는 만들 수 없음.
+// 첫 포트 짐만 지금 이 플랜의 배치로 바꿈: 같은 컨테이너를 번호 → (자리+내용) → 내용 → 자리 순으로 짝지어 자리 · 값을 옮겨 적고, 짝 없는 것은 빼거나 새로 넣음. 바탕 탭은 건드리지 않음.
+function preDraw(){var b=$("preBtn"),x=$("preOut");if(!b||!x)return;var ep=st.plan&&st.lines&&!f604()?prePol():"";
+  b.hidden=!ep;x.hidden=!ep||!!PANE;if(!ep)return;var on=!!st.pre||(LK.on&&LK.pol===ep);
+  b.setAttribute("aria-pressed",on);b.title=ep+" 에서 싣는 짐을 이 플랜에서 다시 배치할 때 켜요. 켜면 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요. "+ep+" 출항 뒤의 실제 쉬프팅을 적을 때는 꺼 두세요.";
+  b.innerHTML=(on?"✓ ":"")+ep+" 짐도 플래닝 <small>"+(on?"켜짐 · Shift 없이 옮김, 쉬프팅 아님":"꺼짐 · 지금은 ROB 로 다룸")+"</small>";
+  x.title=ep+" 플랜 파일을 바탕으로, "+ep+" 짐만 지금 이 플랜의 배치대로 바꾼 "+ep+" 출항 플랜(ASC)을 저장해요. "+ep+" 플랜도 탭으로 열려 있어야 해요.";
+  x.innerHTML=ep+" 플랜만 내보내기 <small>"+ep+" 짐을 지금 배치대로</small>"}
+function preBase(ep){tabSave();var I=outInfo(),hit=-1;
+  TABS.forEach(function(T,i){if(i===CUR||!T||!T.plan||!T.lines||(T.lines[0]||"").indexOf("$604")===0)return;var J=outInfoOf(T.name,T.plan,T.ship);
+    if(J.port===ep&&J.vsl===I.vsl&&J.voy===I.voy)hit=i});return hit}
+function preBuild(ep,T){
+  // 짝짓기 ① 이 플랜을 열었을 때의 모습(st.orig)으로: 번호가 같거나, 같은 자리에 같은 짐(POL · POD · SzTp · 무게 · F/E)  → 그 뒤로 바뀐 칸만 바탕 줄에 옮겨 적음
+  //        ② 그래도 짝이 없는 것(고친 파일을 다시 연 경우 등)은 지금 모습으로: 내용이 같은 것(자리만 다름) → 자리가 같은 것(값을 고침)
+  //        ③ 끝까지 짝 없는 지금 짐은 새로 넣고, 짝 없는 바탕 짐은 뺌 (첫 포트 짐은 이 플랜이 기준)
+  var cut=function(l){return l.slice(6,60)+l.slice(64,177)+l.slice(182)},epL=function(l){return !!l&&l.slice(27,30)===ep},isEp=function(b){return String(b.pol).slice(-3)===ep&&b.li!=null&&b.li>=0};
+  var base=T.plan.boxes.filter(isEp).map(function(b){return {b:b,l:lkPad(T.lines[b.li]),m:null,how:""}}),rest=T.plan.boxes.filter(function(b){return !isEp(b)});
+  var nowB={},oldB={},cur=[],i;st.plan.boxes.forEach(function(b){if(b.li!=null&&b.li>=0)nowB[b.li]=b});
+  parseAsc(st.orig.map(function(x){return x===undefined?"":x}).join("\n")).boxes.forEach(function(b){if(b.li!=null&&b.li>=0)oldB[b.li]=1});
+  for(i=0;i<st.lines.length;i++){var o=oldB[i]?lkPad(st.orig[i]):null,l=nowB[i]?lkPad(st.lines[i]):null;if(epL(o)||epL(l))cur.push({o:o,l:l,b:nowB[i]||null,m:null})}
+  function pass(kb,kc){var M={};base.forEach(function(x){if(x.m)return;var k=kb(x);if(k==null)return;(M[k]=M[k]||[]).push(x)});
+    cur.forEach(function(y){if(y.m)return;var k=kc(y),a=k==null?null:M[k];if(!a||!a.length)return;var j=0;if(kc.ok){for(j=0;j<a.length&&!kc.ok(a[j],y);j++);if(j===a.length)return}
+      var x=a.splice(j,1)[0];x.m=y;y.m=x;x.how=kc.how})}
+  var num=function(l){return l?l.slice(7,18).trim()||null:null},k1=function(y){return num(y.o)},k2=function(y){return y.o?y.o.slice(0,6):null},k3=function(y){return y.l?cut(y.l):null},k4=function(y){return y.l?y.l.slice(0,6):null};
+  k1.how=k2.how="o";k3.how="mv";k4.how="ed";k2.ok=function(x,y){return lkSame(y.o,x.l)};
+  pass(function(x){return num(x.l)},k1);pass(function(x){return x.l.slice(0,6)},k2);pass(function(x){return cut(x.l)},k3);pass(function(x){return x.l.slice(0,6)},k4);
+  var rp={},drop={},add=[],s={n:0,same:0,mv:0,ed:0,out:0,nw:0,dg:0,df:0},bad=[],ser=0,nd=0;
+  base.forEach(function(x){var li=x.b.li,y=x.m,n,c;if(!y||!y.l){drop[li]=1;nd++;s.out++;return}
+    if(x.how==="o"){n="";for(c=0;c<198;c++)n+=(c<6||y.o.charAt(c)!==y.l.charAt(c))?y.l.charAt(c):x.l.charAt(c);   // 자리는 언제나 이 플랜 것, 나머지는 이번에 고친 칸만
+      if(n.slice(27,33)+n.slice(44,52)+n.slice(80,85)!==y.l.slice(27,33)+y.l.slice(44,52)+y.l.slice(80,85))s.df++}
+    else if(x.how==="mv")n=y.l.slice(0,6)+x.l.slice(6);
+    else n=y.l.slice(0,60)+x.l.slice(60,64)+y.l.slice(64,177)+x.l.slice(177,182)+y.l.slice(182);
+    s.n++;if(n===x.l){s.same++;return}rp[li]=n;if(n.slice(0,6)!==x.l.slice(0,6))s.mv++;if(n.slice(6)!==x.l.slice(6))s.ed++});
+  T.lines.forEach(function(l){if(/^\d{6} /.test(l)){var v=+l.slice(177,182);if(v>ser)ser=v}});
+  cur.forEach(function(y){if(y.m||!y.l)return;s.nw++;s.n++;if(y.l.slice(60,64).trim())s.dg++;
+    add.push(y.l.slice(0,60)+"    "+y.l.slice(64,177)+(ser?("0000"+(++ser)).slice(-5):"     ")+y.l.slice(182))});
+  cur.forEach(function(y){if(!y.b)return;rest.forEach(function(r){if(lkHit(y.b,r))bad.push(p6d(y.l.slice(0,6))+"  ←  "+ep+" 출항 때 "+p6d(p6(r.bay,r.row,r.tier))+" 에 "+String(r.pol).slice(-3)+"→"+r.pod+" "+(r.cntr||r.type||""))})});
+  var isBox={},last=-1,out=[],used={},n=0,inDg=false;T.plan.boxes.forEach(function(b){if(b.li!=null&&b.li>=0){isBox[b.li]=1;if(b.li>last)last=b.li}});
+  function put(l,box){out.push(l);if(box){n++;var d=lkPad(l).slice(60,64).trim();if(d)used[d]=1}}
+  T.lines.forEach(function(l,i){if(l===""&&T.orig[i]!==""){nd++}else if(!drop[i])put(rp[i]||l,isBox[i]);if(i===last)add.forEach(function(a){put(a,1)})});
+  if(last<0)add.forEach(function(a){put(a,1)});
+  if(nd)out=out.filter(function(l){if(l.indexOf("***")===0){inDg=/IMDG/i.test(l);return true}return !(inDg&&/^\d{6}/.test(l)&&!used[l.slice(0,4)]&&!used[l.slice(0,4).trim()])});
+  out[0]=out[0].replace(/RECORD=\s*\d+\s*/,function(m){return fx("RECORD="+n,m.length)});
+  return {text:out.join(T.eol||"\r\n"),s:s,bad:bad,n:n}}
+function preExport(){var ep=prePol();if(!ep||!st.lines||f604())return;var me=planPort(),i=preBase(ep);
+  if(i<0)return askDo(ep+" 플랜만 내보내기",ep+" 플랜 파일도 탭으로 같이 열어 주세요 (같은 선박 · 같은 항차).\n\n"+me+" 플랜에는 "+me+" 에서 내리는 짐이 없어서, 이 플랜만으로는 "+ep+" 출항 플랜을 만들 수 없어요. 열어 둔 "+ep+" 플랜을 바탕으로 "+ep+" 짐의 자리만 바꿔서 내보내요.","확인",function(){});
+  var T=TABS[i],R=preBuild(ep,T),s=R.s,nm=(T.name||"plan.asc").replace(/\.asc$/i,"")+"_EDIT.asc";
+  if(R.bad.length)return askDo(ep+" 플랜만 내보내기","아직 내보낼 수 없어요.\n"+ep+" 짐을 놓은 자리 중 "+R.bad.length+"곳은 "+ep+" 출항 때 다른 컨테이너가 아직 실려 있는 자리예요 ("+me+" 에서 내리는 짐 등).\n\n"+R.bad.slice(0,10).join("\n")+(R.bad.length>10?"\n… 외 "+(R.bad.length-10)+"곳":"")+"\n\n이 자리의 "+ep+" 짐을 다른 곳으로 옮긴 뒤 다시 눌러 주세요.","확인",function(){});
+  askDo(ep+" 플랜만 내보내기","바탕 파일: "+T.name+"\n"+ep+" 짐 "+s.n+" VAN 을 지금 이 플랜("+me+")의 배치대로 넣어요.\n\n자리 옮김 "+s.mv+" · 값 고침 "+s.ed+" · 뺌 "+s.out+" · 새로 넣음 "+s.nw+" · 그대로 "+s.same+"\nROB · "+me+" 에서 내리는 짐 · 머리말은 "+ep+" 플랜 그대로예요 (모두 "+R.n+" VAN)."+
+    (s.df?"\n\n※ "+s.df+" VAN 은 POD · 규격 · 무게가 "+ep+" 플랜과 원래부터 달라요 — 이번에 고친 것이 아니라서 "+ep+" 플랜 값을 그대로 뒀어요 (자리만 반영).":"")+
+    (s.dg?"\n\n⚠ 새로 넣는 것 중 위험물 "+s.dg+" VAN 은 위험물 내용이 같이 가지 않아요 — cCASP 에서 확인해 주세요.":"")+"\n\n저장 이름: "+nm,"내보내기",function(){
+    var t=R.text,u=new Uint8Array(t.length);for(var k=0;k<t.length;k++)u[k]=t.charCodeAt(k)&255;
+    var a=document.createElement("a"),url=URL.createObjectURL(new Blob([u],{type:"application/octet-stream"}));
+    a.href=url;a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove()},4000);
+    say("“"+nm+"”로 저장했어요 ("+ep+" 짐 "+s.n+" VAN, 자리 옮김 "+s.mv+"). 보내기 전에 cCASP에 올려서 한 번 확인해 주세요.")})}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#preBtn,#preOut");if(!t||!st.plan)return;
+  if(t.id==="preOut")return preExport();
+  var ep=prePol();if(!ep)return;if(LK.on&&LK.pol===ep)return say("화면 나누기의 «같이 고치기» 가 켜져 있어서 "+ep+" 짐은 이미 Shift 없이 옮겨져요.");
+  st.pre=!st.pre;st.pick=[];if(typeof PL==="object"&&PL)PL.cp=false;render();
+  say(st.pre?ep+" 짐도 플래닝을 켰어요. "+ep+" 에서 싣는 짐이 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요. 다 짜면 도구 › «"+ep+" 플랜만 내보내기».":ep+" 짐도 플래닝을 껐어요. "+ep+" 짐은 다시 ROB 로 다뤄요 (옮기면 쉬프팅).")});
 function saveAsc(){
   if(!st.lines)return;
   var t=ascOut(),u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i)&255;
@@ -2936,7 +2998,7 @@ var PANE=(/[?&]pane=([AB])(&|$)/.exec(location.search)||[])[1]||"";if(PANE&&wind
 if(PANE)document.body.classList.add("pane");
 var PTO=location.protocol==="file:"?"*":location.origin;   // 틀 ↔ 칸 사이에 주고받을 때의 상대 주소 (PC 설치판은 파일이라 주소가 없음)
 var ZW=window.__INBOX__?"\u200B":"";   // PC 설치판 창 표시(제목 끝의 안 보이는 글자): 실행 파일이 이 창을 찾아 다음 파일을 넘겨줌
-var TABS=[],CUR=-1,TKEYS=["plan","name","example","filter","q","sel","open","ship","shipBad","pick","lines","orig","eol","plan0","p0","undo","mod","saved","raw","ll","sft"];
+var TABS=[],CUR=-1,TKEYS=["plan","name","example","filter","q","sel","open","ship","shipBad","pick","lines","orig","eol","plan0","p0","undo","mod","saved","raw","ll","sft","pre"];
 function tabSave(){if(CUR<0||!st.plan)return;var o={};TKEYS.forEach(function(k){o[k]=st[k]});TABS[CUR]=o}
 function tabDraw(){homeDraw();wsTouch();var t=$("tabs");t.hidden=TABS.length<2;if(t.hidden){t.innerHTML="";return}
   var NM=tabNames();t.innerHTML=TABS.map(function(T,i){var S=i===CUR?st:T,nm=NM[i];
@@ -2982,10 +3044,10 @@ function wsSnap(full){   // 지금 열려 있는 탭들 → 적어 둘 모양. f
     if(T.lines){for(k=0;k<T.lines.length;k++)if(T.lines[k]!==T.orig[k])ch.push(k+":"+T.lines[k]);
       if(ch.length||T.lines.length!==T.raw.split(/\r?\n/).length){o.lines=T.lines.slice();o.orig=T.orig.slice()}o.dirty=ch.length}
     else if(T.mod){o.boxes=T.plan.boxes;o.dirty=1}
-    if(T.sft&&Object.keys(T.sft).length)o.sft=T.sft;
+    if(T.sft&&Object.keys(T.sft).length)o.sft=T.sft;if(T.pre)o.pre=1;
     if(T.ll&&T.ll.length)o.ll=T.ll;
     if(full){o.undo=T.undo||[];o.open=T.open||null}else if(PANE)o.open=T.open||null;
-    try{ex=JSON.stringify([o.sft||0,o.ll||0])}catch(_){delete o.ll}
+    try{ex=JSON.stringify([o.sft||0,o.ll||0,o.pre||0])}catch(_){delete o.ll}
     sig.push(T.name,o.ship,o.saved,T.raw.length,ch.length,wsHash(ch),wsHash([ex]),o.boxes?o.boxes.length:0,o.mref?o.mref.id:"");out.push(o)});
   return {t:Date.now(),tabs:out,sig:sig.join("|")}}
 function wsSave(){if(!WS.ok||!WS.ready||WS.busy)return;var S;try{S=SP.on?spWs():wsSnap()}catch(_){return}
@@ -2999,7 +3061,7 @@ function wsRestore(W){   // 적어 둔 탭들을 다시 엶. 돌려주는 것 = 
     loadBytes(wsBytes(o.raw),o.name);if(!st.plan||st.name!==o.name)return;n++;
     if(o.lines&&st.lines){st.lines=o.lines;st.orig=o.orig;reparse();voyFix(st.plan,st.name,st.ship)}
     else if(o.boxes&&st.plan.edi){st.plan.boxes=o.boxes;st.mod=true}
-    st.sft=o.sft||{};st.ll=o.ll||[];st.saved=o.saved||"";st.pick=[];st.sel=-1;
+    st.sft=o.sft||{};st.ll=o.ll||[];st.pre=!!o.pre;st.saved=o.saved||"";st.pick=[];st.sel=-1;
     if(o.ship&&o.ship!==st.ship&&SHIPS&&SHIPS[o.ship])pickShip(o.ship);
     if(o.mref)MREF[st.name]=o.mref;
     if(o.undo&&o.undo.length)st.undo=o.undo;
@@ -3034,8 +3096,32 @@ window.addEventListener("pagehide",wsLeave);
 // «한 화면으로» = 두 칸의 탭을 도로 받아 탭으로 엶. 두 칸에 같은 이름의 파일이 있으면 뒤의 것 이름에 (오른쪽)을 붙임(한쪽 수정이 덮이지 않게).
 // 같은 베이 따라가기: 한 칸에서 베이(Bay Plan · 베이 3D)를 열면 다른 칸도 그 해치를 엶. 플랜 내용은 서로 건드리지 않음(2단계에서 따로).
 // PC 설치판은 파일로 뜬 페이지라 칸과 틀이 서로의 화면을 직접 못 봄 → 전부 postMessage 로만 주고받음.
-var SP={on:false,ending:false,fr:{},init:{},snap:{},lab:{},ok:{},act:"A",follow:true,dir:"",sw:false,ver:0,rid:0,wait:{},tm:0};
-try{SP.follow=localStorage.getItem("ascSpFollow")!=="0";SP.dir=localStorage.getItem("ascSpDir")||""}catch(_){}
+var SP={on:false,ending:false,fr:{},init:{},snap:{},lab:{},ok:{},act:"A",follow:true,link:true,lkR:null,lkSig:"",dir:"",sw:false,ver:0,rid:0,wait:{},tm:0};
+try{SP.follow=localStorage.getItem("ascSpFollow")!=="0";SP.link=localStorage.getItem("ascSpLink")!=="0";SP.dir=localStorage.getItem("ascSpDir")||""}catch(_){}
+// ----- 같이 고치기 (2단계, 사용자 지시): 나란히 놓은 두 플랜이 이어지는 두 포트(북항 PUS → 신항 PNC, 또는 그 반대)의 것이면,
+// 먼저 가는 포트에서 싣는 짐(POL = 그 포트)은 두 플랜에 똑같이 들어 있음(실제 파일로 확인: 같은 자리 · 같은 내용). 그 짐을 어느 쪽에서 고치든 반대쪽에도 그대로 반영.
+//  · 반영하는 것: 자리 옮기기 · 값 고치기(POD · 무게 …) · 로드리스트로 내리기 / 지우기 · 싣기. 한쪽에서 되돌리면 반대쪽도 돌아감.
+//  · 반영하지 않는 것: 나중 포트에서 싣는 짐(그 플랜에만 있음) · ROB(다른 포트에서 실은 것) · 쉬프팅으로 남긴 이동.
+//  · 짝 찾기: 반대쪽 플랜의 같은 자리에 있는 같은 컨테이너(번호가 양쪽에 있으면 번호, 없으면 POL · POD · SzTp · 무게 · F/E). 없거나, 옮겨 갈 자리에 다른 것이 있으면 그 건은 건너뛰고 알림.
+//  · 어느 포트가 먼저인지: 상대 포트에서 실은 짐이 이쪽 플랜에 들어 있는 쪽이 나중(없으면 파일의 Port Rotation 순서).
+var LK={on:false,pol:"",prev:null,key:"",mute:false};
+function spLinkEval(){var a=SP.lab.A&&SP.lab.A.n?SP.lab.A.lk:null,b=SP.lab.B&&SP.lab.B.n?SP.lab.B.lk:null,R={ok:false,why:"",pol:"",late:"",n:0,diff:[]};
+  if(!a||!b)R.why="양쪽에 플랜이 하나씩 열려 있어야 해요.";
+  else if(!a.ok||!b.ok)R.why="ASC($609) 플랜끼리만 돼요.";
+  else if(!a.port||!b.port)R.why="파일 이름에서 포트를 읽지 못했어요 (예: …_KRPUS_… · … PNC …).";
+  else if(a.port===b.port)R.why="두 플랜의 포트가 같아요 ("+a.port+"). 북항 · 신항처럼 이어지는 두 포트의 플랜일 때만 같이 고쳐요.";
+  else if(a.ship&&b.ship&&a.ship!==b.ship)R.why="선박이 서로 달라요 ("+a.ship+" / "+b.ship+").";
+  else if(a.voy&&b.voy&&a.voy!==b.voy)R.why="항차가 서로 달라요 ("+a.voy+" / "+b.voy+").";
+  else{var inB=b.pols[a.port]||0,inA=a.pols[b.port]||0,first="";
+    if(inB&&!inA)first="A";else if(inA&&!inB)first="B";
+    else{var rot=String(a.rot||b.rot||"").split(","),ia=rot.indexOf(a.port),ib=rot.indexOf(b.port);if(ia>=0&&ib>=0&&ia!==ib)first=ia<ib?"A":"B"}
+    if(!first)R.why="어느 포트를 먼저 가는지 알 수 없어요 ("+a.port+" · "+b.port+").";
+    else{R.ok=true;R.pol=first==="A"?a.port:b.port;R.late=first==="A"?b.port:a.port;
+      var m={},k,i;(a.keys||[]).forEach(function(x){if(x.split("|")[1]===R.pol){m[x]=(m[x]||0)+1;R.n++}});
+      (b.keys||[]).forEach(function(x){if(x.split("|")[1]!==R.pol)return;if(m[x])m[x]--;else R.diff.push(x)});for(k in m)for(i=0;i<m[k];i++)R.diff.push(k)}}
+  return R}
+function spLinkSync(){if(!SP.on)return;var R=spLinkEval(),on=SP.link&&R.ok,sig=(on?1:0)+"|"+R.pol;SP.lkR=R;
+  if(sig!==SP.lkSig){SP.lkSig=sig;spSend("A",{k:"lk-set",on:on,pol:R.pol});spSend("B",{k:"lk-set",on:on,pol:R.pol})}}
 var PB={sig:"",mute:false,ready:false,last:""};
 function spCan(){return !PANE&&!window.__STATIC__&&window.innerWidth>=640}
 function spSend(id,m){var f=SP.fr[id];if(!f||!f.contentWindow)return;m.pv="pane";
@@ -3049,7 +3135,13 @@ function spBar(){if(!SP.on)return;var same=SP.lab.A&&SP.lab.B&&SP.lab.A.n&&SP.la
     e.classList.toggle("on",SP.act===id);if(f)f.classList.toggle("on",SP.act===id)});
   var w=$("spWrap");if(w){w.classList.toggle("v",SP.dir==="v");w.classList.toggle("sw",SP.sw)}
   var d=$("spD");if(d)d.textContent=SP.dir==="v"?"좌우로":"위아래로";
-  var F=$("spF");if(F)F.setAttribute("aria-pressed",SP.follow)}
+  var F=$("spF");if(F)F.setAttribute("aria-pressed",SP.follow);
+  var K=$("spL"),R=SP.lkR;if(K){var dn=R&&R.ok?R.diff.length:0,pos={};if(dn)R.diff.forEach(function(x){var q=x.slice(0,6);pos[q.slice(0,2)+"-"+q.slice(2,4)+"-"+q.slice(4,6)]=1});
+    K.className=R&&R.ok?"":"off";K.setAttribute("aria-pressed",!!(R&&R.ok&&SP.link));
+    K.innerHTML=R&&R.ok?"같이 고치기 · "+esc(R.pol)+" 짐"+(dn?"<em>⚠ 서로 다름 "+Object.keys(pos).length+"곳</em>":""):"같이 고치기 ✕";
+    K.title=R&&R.ok?esc(R.pol)+" 에서 싣는 짐 "+R.n+" VAN 은 두 플랜("+R.pol+" → "+R.late+")에 똑같이 들어 있어요. 켜 두면 어느 쪽에서 옮기거나 고쳐도 반대쪽 플랜에 그대로 반영돼요. "+R.late+" 에서 싣는 짐 · ROB · 쉬프팅은 반영하지 않아요."+
+      (dn?"\n\n지금 두 플랜에서 서로 다른 "+R.pol+" 짐 자리: "+Object.keys(pos).slice(0,12).join(", ")+(Object.keys(pos).length>12?" …":""):"")
+      :"지금은 같이 고칠 수 없어요 — "+((R&&R.why)||"")}}
 function spGo(){
   if(PANE||SP.on)return;if(!spCan())return say("화면이 좁아서 나란히 놓을 수 없어요 — 폰은 가로로 눕히거나, 탭 줄의 «⇄ 같은 베이»로 두 플랜을 넘겨 보세요.",true);
   mnShut();var S=wsSnap(true).tabs,ci=-1,A=[],B=[];
@@ -3062,12 +3154,13 @@ function spGo(){
   $("note").hidden=true;$("sheet").hidden=true;$("v3").hidden=true;
   var bar=document.createElement("div"),wr=document.createElement("div"),url=location.href.split(/[?#]/)[0];bar.id="spBar";wr.id="spWrap";
   bar.innerHTML='<b>PLAN VIEWER</b><span class="nm" id="spNA"></span><span style="opacity:.4">│</span><span class="nm" id="spNB"></span><span class="sp"></span>'+
+    '<button type="button" id="spL"></button>'+
     '<button type="button" id="spF" title="한쪽에서 베이를 열면(Bay Plan · 베이 3D) 반대쪽도 같은 베이가 열려요. 플랜 내용은 서로 바꾸지 않아요">같은 베이 따라가기</button>'+
     '<button type="button" id="spD" title="두 플랜을 좌우로 / 위아래로 놓기"></button><button type="button" id="spS" title="두 플랜의 자리를 서로 바꿔요">자리 바꾸기</button>'+
     '<button type="button" id="spX" title="나누기를 끝내고 두 플랜을 탭으로 되돌려요 (고친 내용 · 되돌리기 단계 그대로)">한 화면으로</button>';
   wr.innerHTML='<iframe id="spFA" title="첫째 플랜" allow="clipboard-read; clipboard-write"></iframe><div id="spDiv" title="끌어서 두 칸의 크기를 바꿔요 (두 번 누르면 반반)"></div><iframe id="spFB" title="둘째 플랜" allow="clipboard-read; clipboard-write"></iframe>';
   document.body.appendChild(bar);document.body.appendChild(wr);SP.fr={A:$("spFA"),B:$("spFB")};
-  document.body.classList.add("split");SP.on=true;document.title="화면 나누기 · PLAN VIEWER"+ZW;tabDraw();spBar();
+  document.body.classList.add("split");SP.on=true;SP.lkSig="";SP.lkR=null;document.title="화면 나누기 · PLAN VIEWER"+ZW;tabDraw();spBar();
   SP.fr.A.src=url+"?pane=A";SP.fr.B.src=url+"?pane=B";
   clearTimeout(SP.tm);SP.tm=setTimeout(function(){if(SP.on&&!(SP.ok.A&&SP.ok.B))spEnd(true)},10000)}
 function spAsk(id){return new Promise(function(ok){if(!SP.ok[id])return ok(SP.snap[id]||[]);var rid=++SP.rid,done=false;
@@ -3088,15 +3181,18 @@ function spMsg(e){var m=e.data;if(!m||m.pv!=="pane")return;
   if(PTO!=="*"&&e.origin!==location.origin)return;
   if(PANE){if(e.source===window.parent)paneIn(m);return}
   if(!SP.on)return;var id=SP.fr.A&&e.source===SP.fr.A.contentWindow?"A":SP.fr.B&&e.source===SP.fr.B.contentWindow?"B":"";if(!id)return;
-  if(m.k==="ready"){SP.ok[id]=1;spSend(id,{k:"init",tabs:SP.snap[id]||SP.init[id]||[],follow:SP.follow})}
-  else if(m.k==="snap"){if(m.tabs){SP.snap[id]=m.tabs;SP.lab[id]={label:m.label,file:m.file,n:m.n,dirty:m.dirty};SP.ver++}   // tabs 가 없으면 = 칸이 못 떠 줌 → 마지막으로 받은 것을 씀
+  if(m.k==="ready"){SP.ok[id]=1;SP.lkSig="";spSend(id,{k:"init",tabs:SP.snap[id]||SP.init[id]||[],follow:SP.follow})}
+  else if(m.k==="snap"){if(m.tabs){SP.snap[id]=m.tabs;SP.lab[id]={label:m.label,file:m.file,n:m.n,dirty:m.dirty,lk:m.lk||null};SP.ver++;spLinkSync()}   // tabs 가 없으면 = 칸이 못 떠 줌 → 마지막으로 받은 것을 씀
     if(m.rid&&SP.wait[m.rid]){var f=SP.wait[m.rid];delete SP.wait[m.rid];f(SP.snap[id])}spBar();wsTouch()}
   else if(m.k==="bay"){if(SP.follow)spSend(id==="A"?"B":"A",{k:"bay",open:m.open,h:m.h})}
+  else if(m.k==="lk"){if(SP.link&&SP.lkR&&SP.lkR.ok)spSend(id==="A"?"B":"A",{k:"lk-do",ops:m.ops})}
+  else if(m.k==="lk-done"){spSend(id==="A"?"B":"A",{k:"lk-res",ok:m.ok,bad:m.bad})}
   else if(m.k==="focus"){if(SP.act!==id){SP.act=id;spBar()}}}
 window.addEventListener("message",spMsg);
 document.addEventListener("click",function(e){if(!SP.on)return;var t=e.target.id;
   if(t==="spX")spEnd();
   else if(t==="spF"){SP.follow=!SP.follow;try{localStorage.setItem("ascSpFollow",SP.follow?"1":"0")}catch(_){}spSend("A",{k:"follow",on:SP.follow});spSend("B",{k:"follow",on:SP.follow});spBar()}
+  else if(t==="spL"||(e.target.parentNode&&e.target.parentNode.id==="spL")){SP.link=!SP.link;try{localStorage.setItem("ascSpLink",SP.link?"1":"0")}catch(_){}spLinkSync();spBar()}
   else if(t==="spD"){SP.dir=SP.dir==="v"?"h":"v";try{localStorage.setItem("ascSpDir",SP.dir)}catch(_){}SP.fr.A.style.flex=SP.fr.B.style.flex="";spBar()}
   else if(t==="spS"){SP.sw=!SP.sw;spBar()}
   else if(t==="spNA"||t==="spNB"||(e.target.parentNode&&/^spN[AB]$/.test(e.target.parentNode.id||""))){var id=(/^spN([AB])$/.exec(t)||/^spN([AB])$/.exec(e.target.parentNode.id||"")||[])[1];if(id){SP.act=id;spBar();try{SP.fr[id].contentWindow.focus()}catch(_){}}}});
@@ -3112,17 +3208,72 @@ function panePost(m){m.pv="pane";try{window.parent.postMessage(m,PTO)}catch(_){i
 function paneSnap(rid){if(!PANE||!PB.ready)return;var S;try{S=wsSnap(!!rid)}catch(_){if(rid)panePost({k:"snap",tabs:null,rid:rid});return}
   if(!rid&&S.sig===PB.last)return;PB.last=S.sig;
   var dn=0;S.tabs.forEach(function(o){if(o.dirty&&!o.saved)dn++});
-  panePost({k:"snap",tabs:S.tabs,n:S.tabs.length,dirty:dn,rid:rid||0,file:String(st.name||(S.tabs[0]&&S.tabs[0].name)||"").replace(/\.(asc|edi)$/i,""),label:st.plan?(((st.ship?st.ship+" ":"")+(st.plan.voy||"")).trim()||String(st.name||"").replace(/\.(asc|edi)$/i,"")):(S.tabs[0]?String(S.tabs[0].name).replace(/\.(asc|edi)$/i,""):"")})}
+  panePost({k:"snap",tabs:S.tabs,n:S.tabs.length,dirty:dn,rid:rid||0,lk:lkInfo(),file:String(st.name||(S.tabs[0]&&S.tabs[0].name)||"").replace(/\.(asc|edi)$/i,""),label:st.plan?(((st.ship?st.ship+" ":"")+(st.plan.voy||"")).trim()||String(st.name||"").replace(/\.(asc|edi)$/i,"")):(S.tabs[0]?String(S.tabs[0].name).replace(/\.(asc|edi)$/i,""):"")})}
 function paneIn(m){
   if(m.k==="init"){if(PB.ready)return;SP.follow=!!m.follow;if(m.tabs&&m.tabs.length)wsRestore({tabs:m.tabs});PB.ready=true;PB.last="";paneSnap()}
   else if(m.k==="snap?")paneSnap(m.rid||-1);
   else if(m.k==="file"){try{loadBytes(m.u,m.name||"plan.asc")}catch(_){}}
   else if(m.k==="follow")SP.follow=!!m.on;
+  else if(m.k==="lk-set"){LK.on=!!m.on;LK.pol=m.pol||"";LK.prev=null;LK.key="";lkScan()}
+  else if(m.k==="lk-do"){var r=lkApply(m.ops);panePost({k:"lk-done",ok:r.ok,bad:r.bad})}
+  else if(m.k==="lk-res"){if(m.bad&&m.bad.length)say("반대쪽 플랜에 반영하지 못한 것 "+m.bad.length+"건 — "+m.bad.slice(0,4).map(lkBadTxt).join(" / ")+(m.bad.length>4?" …":"")+". 반대쪽은 그 건만 그대로예요.",true)}
   else if(m.k==="bay")bayFollow(m)}
 function paneBay(){   // 이 칸에서 베이를 열었으면(또는 다른 베이로 넘겼으면) 틀에 알림 → 다른 칸이 따라옴
   if(!PANE||!st.plan)return;var v=typeof V3==="object"&&V3&&!$("v3").hidden&&V3.bay!=null?V3.bay:null,s=(st.open||"")+"|"+(v==null?"":v);
   if(s===PB.sig)return;PB.sig=s;if(PB.mute||!PB.ready||(!st.open&&v==null))return;
   panePost({k:"bay",open:st.open||null,h:v!=null?v:(PANELS[st.open]?PANELS[st.open].p.h:null)})}
+// --- 같이 고치기 (칸 쪽) ---
+function lkPad(l){l=String(l||"");return l.length<198?l+new Array(199-l.length).join(" "):l}
+function lkInfo(){if(!st.plan)return null;var I=outInfo(),pols={},keys=[];
+  st.plan.boxes.forEach(function(b){var q=String(b.pol).slice(-3);pols[q]=(pols[q]||0)+1;keys.push(p6(b.bay,b.row,b.tier)+"|"+q+"|"+b.pod+"|"+b.type+"|"+b.kg)});
+  return {port:I.port||"",ship:st.ship||I.vsl||"",voy:I.voy||"",rot:(st.plan.rotation||[]).join(","),ok:!!st.lines&&!f604(),pols:pols,keys:keys}}
+function lkSame(a,y){var ca=a.slice(7,18).trim(),cy=y.slice(7,18).trim();if(ca&&cy)return ca===cy;   // 같은 컨테이너인가: 번호가 양쪽에 있으면 번호, 아니면 POL · POD · SzTp · 무게 · F/E
+  return a.slice(27,33)===y.slice(27,33)&&a.slice(44,48)===y.slice(44,48)&&a.slice(48,51)===y.slice(48,51)&&a.slice(80,85)===y.slice(80,85)&&a.slice(51,52)===y.slice(51,52)}
+function lkHit(u,v){if(u.row!==v.row||u.tier!==v.tier)return false;   // 같은 자리를 차지하나 (40' 는 앞뒤 20' 베이까지)
+  var a0=u.size===40?u.bay-1:u.bay,a1=u.size===40?u.bay+1:u.bay,b0=v.size===40?v.bay-1:v.bay,b1=v.size===40?v.bay+1:v.bay;return a0<=b1&&b0<=a1}
+function lkBadTxt(x){var d=function(q){return q?q.slice(0,2)+"-"+q.slice(2,4)+"-"+q.slice(4,6):""};
+  return x.why==="occ"?(x.pos?d(x.pos)+" → ":"")+d(x.to)+" (그 자리에 다른 컨테이너 "+(x.by||"")+")":d(x.pos||x.to)+" (그 자리에 같은 컨테이너가 없음)"}
+function lkScan(){   // 이 칸에서 방금 바뀐 것을 찾아 틀에 알림 → 반대쪽 칸이 똑같이 고침. 줄 번호(li)가 같은 컨테이너의 앞뒤 모습을 견줌
+  if(!PANE)return;if(!LK.on||!LK.pol||!st.plan||!st.lines){LK.prev=null;return}
+  var cur={},L=st.lines,P=LK.prev,key=st.name,ops=[],li,a,b,pol=LK.pol,sf=st.sft||{};
+  st.plan.boxes.forEach(function(x){if(x.li!=null)cur[x.li]=L[x.li]});LK.prev=cur;
+  if(LK.key!==key||!P||LK.mute){LK.key=key;return}
+  function pl(l){return l.slice(27,30).trim()}
+  for(li in P){a=P[li];b=cur[li];if(a===b)continue;
+    if(b==null){if(pl(a)!==pol)continue;var e=(st.ll||[]).filter(function(x){return x.li===+li})[0];if(e&&e.sft)continue;ops.push({t:"out",a:a,ll:!!e})}
+    else{if(pl(a)!==pol&&pl(b)!==pol)continue;if(sf[li])continue;ops.push({t:"set",a:a,b:b})}}
+  for(li in cur)if(P[li]==null){b=cur[li];if(pl(b)!==pol||sf[li])continue;ops.push({t:"in",b:b})}
+  if(ops.length)panePost({k:"lk",ops:ops})}
+function lkApply(ops){   // 반대쪽 칸에서 바뀐 것을 이 플랜에 똑같이. 돌려주는 값 {ok: 반영한 건수, bad: 못 한 것}
+  var bad=[];if(!LK.on||!st.plan||!st.lines||f604()||!ops||!ops.length)return {ok:0,bad:bad};
+  var L=st.lines,byPos={},act=[];st.plan.boxes.forEach(function(x){byPos[p6(x.bay,x.row,x.tier)]=x});
+  ops.forEach(function(o){var q={o:o,b:null,t:null},pa=o.a?o.a.slice(0,6):"",pb=o.b?o.b.slice(0,6):"";
+    if(o.a){var y=byPos[pa];if(!y||y.li==null||!lkSame(lkPad(o.a),lkPad(L[y.li]))){
+        var z=o.b?byPos[pb]:null;if(z&&z.li!=null&&lkSame(lkPad(o.b),lkPad(L[z.li])))return;   // 이미 그렇게 돼 있음(예: 아까 이쪽에 반영하지 못한 것을 반대쪽에서 되돌린 경우) → 할 일 없음
+        bad.push({pos:pa,to:pb,why:"none"});return}q.b=y}
+    if(o.b&&pa!==pb){q.t=parseAsc("$609\n"+o.b).boxes[0]||null;if(!q.t){bad.push({pos:pa,to:pb,why:"none"});return}}
+    act.push(q)});
+  for(var again=true;again;){again=false;   // 옮겨 갈 자리가 비어 있나 (같이 옮기는 것들은 먼저 비운 것으로 봄 — 서로 자리 바꾸기도 됨). 막힌 건은 빼고 다시 봄
+    var mv=act.filter(function(q){return q.b&&(q.t||q.o.t==="out")}).map(function(q){return q.b}),occ=st.plan.boxes.filter(function(x){return mv.indexOf(x)<0}),put=[];
+    for(var i=0;i<act.length;i++){var q=act[i],hit=null;if(!q.t)continue;
+      occ.concat(put).some(function(x){if(lkHit(x,q.t)){hit=x;return true}return false});
+      if(hit){bad.push({pos:q.o.a?q.o.a.slice(0,6):"",to:q.o.b.slice(0,6),why:"occ",by:hit.cntr||((hit.pol||"")+"→"+(hit.pod||""))});act.splice(i,1);again=true;break}
+      put.push(q.t)}}
+  if(!act.length)return {ok:0,bad:bad};
+  pushUndo();
+  act.filter(function(q){return q.o.t!=="in"}).forEach(function(q){var o=q.o,b=q.b;
+    if(o.t==="out"){if(o.ll)toLL([b],false);else dropBoxes([b]);return}
+    if(q.t)setPos(b,q.t);
+    var A=lkPad(o.a),B=lkPad(o.b),y=lkPad(st.lines[b.li]),r=y.slice(0,6),c;for(c=6;c<198;c++)r+=A.charAt(c)!==B.charAt(c)?B.charAt(c):y.charAt(c);   // 자리 말고 바뀐 칸(POD · 무게 …)만 그대로 옮겨 적음
+    st.lines[b.li]=r});
+  act.filter(function(q){return q.o.t==="in"}).forEach(function(q){var o=q.o,e=null;
+    (st.ll||[]).some(function(x){if(x.raw&&lkSame(lkPad(o.b),lkPad(x.raw))){e=x;return true}return false});   // 이쪽 로드리스트에 내려 둔 같은 컨테이너가 있으면 그것을 실음
+    if(e){addBox(e.b,q.t,e);st.ll=st.ll.filter(function(x){return x!==e});PL.lsel=PL.lsel.filter(function(i){return i!==e.id})}
+    else{var li=insAt();st.lines.splice(li,0,putCol(lkPad(o.b),177,182,("0000"+nextSerial()).slice(-5)));st.orig.splice(li,0,undefined)}});
+  reparse();PL.cp=false;st.pick=[];st.sel=-1;st.saved="";$("sheet").hidden=true;
+  LK.mute=true;try{render()}catch(_){}LK.mute=false;
+  plSay("반대쪽에서 고친 "+LK.pol+" 짐 "+act.length+" VAN 을 이 플랜에도 반영했어요"+(bad.length?" (못 한 것 "+bad.length+"건)":"")+". 되돌리면 양쪽 다 돌아가요.");
+  return {ok:act.length,bad:bad}}
 if(PANE){window.addEventListener("pointerdown",function(){panePost({k:"focus"})},true);window.addEventListener("focus",function(){panePost({k:"focus"})})}
 // 다른 플랜에서 연 베이를 이 플랜에서도 엶 (화면 나누기의 따라가기 · 탭 줄의 «⇄ 같은 베이»). m = {open: Bay Plan 창의 이름, h: 해치 번호}
 function bayFollow(m){if(!st.plan||!m)return;PB.mute=true;
@@ -3180,7 +3331,7 @@ function load(text,name){
   tabSave();var same=-1;TABS.forEach(function(T,i){if((i===CUR?st.name:T.name)===name)same=i});   // 같은 이름의 파일을 다시 열면 그 탭을 새로 읽음
   if(same>=0)CUR=same;else{TABS.push({name:name});CUR=TABS.length-1}
   st.raw=null;
-  st.plan=P;st.name=name;st.example=false;pickShip(detectShip(name)||shipByName(P.vsl));voyFix(P,name,st.ship);st.filter=[];st.sel=-1;st.pick=[];st.lines=st.orig=st.plan0=st.p0=null;st.undo=[];st.mod=false;st.saved="";st.ll=[];st.sft={};sumReset();st.open=null;st.q="";$("q").value="";$("sheet").hidden=true;
+  st.plan=P;st.name=name;st.example=false;pickShip(detectShip(name)||shipByName(P.vsl));voyFix(P,name,st.ship);st.filter=[];st.sel=-1;st.pick=[];st.lines=st.orig=st.plan0=st.p0=null;st.undo=[];st.mod=false;st.saved="";st.ll=[];st.sft={};st.pre=false;sumReset();st.open=null;st.q="";$("q").value="";$("sheet").hidden=true;
   document.title=name.replace(/\.(asc|edi)$/i,"")+" · PLAN VIEWER"+ZW;
   render(); if(typeof autoFit==="function")autoFit(); else toBow();
   tabDraw();
@@ -3665,7 +3816,14 @@ var PPORT={k:"",v:""};
 function planPort(){var me=outInfo().port||"";if(!me||!st.plan)return "";var k=st.name+"|"+me+"|"+st.plan.boxes.length;
   if(PPORT.k!==k){PPORT.k=k;PPORT.v=st.plan.boxes.some(function(b){return String(b.pol).slice(-3)===me})?me:""}   // 이름에서 읽은 포트로 실은 컨테이너가 하나도 없으면(잘못 읽었거나 다른 표기) 가리지 않음
   return PPORT.v}
-function thisPort(b){var me=planPort();return !!me&&(String(b.pol).slice(-3)===me||!!fromOf(b)||isNew(b))}
+// 먼저 가는 포트 짐도 플래닝 (북신 · 신북): 두 번째 포트(북신이면 PNC) 플랜에는 첫 포트(PUS)에서 싣는 짐도 들어 있음.
+// 켜면(st.pre) 그 짐을 '여기서 싣는 짐'처럼 다룸 — Shift 없이 옮겨지고 쉬프팅으로 남지 않음. 사용자 제안: "2nd port 플래닝을 할 때 1st port loading 도 바꿀 수 있도록".
+var PREP={k:"",v:""};
+function prePol(){if(!st.plan)return "";var me=planPort();if(me!=="PUS"&&me!=="PNC")return "";var o=me==="PUS"?"PNC":"PUS",k=st.name+"|"+st.plan.boxes.length+"|"+(st.ll||[]).length;
+  if(PREP.k!==k){PREP.k=k;PREP.v=st.plan.boxes.some(function(b){return String(b.pol).slice(-3)===o})||(st.ll||[]).some(function(e){return e&&e.b&&String(e.b.pol).slice(-3)===o})?o:""}return PREP.v}
+function earlyPol(){return LK.on&&LK.pol?LK.pol:(st.pre?prePol():"")}
+function thisPort(b){var ep=earlyPol();if(ep&&String(b.pol).slice(-3)===ep)return true;   // 화면 나누기 · 같이 고치기: 먼저 가는 포트의 짐은 어느 쪽 플랜에서든 '싣는 짐'으로 다룸 (Shift 없이 옮겨지고, 쉬프팅으로 남지 않음)
+  var me=planPort();return !!me&&(String(b.pol).slice(-3)===me||!!fromOf(b)||isNew(b))}
 function setPos(b,t){   // 실려 있는 컨테이너를 자리 t 로. 원래 자리를 쉬프팅 내역으로 남김(원래 자리로 돌아오면 지움)
   var old=p6(b.bay,b.row,b.tier),pos=p6(t.bay,t.row,t.tier),from=fromOf(b)||(thisPort(b)?null:old);if(from===pos)from=null;   // cCASP: 이 포트에서 싣는 것을 옮기면 그냥 다시 놓는 것, ROB 를 옮기면 쉬프팅
   if(st.lines){st.lines[b.li]=putCol(st.lines[b.li],0,6,pos);st.sft=st.sft||{};if(from)st.sft[b.li]=from;else delete st.sft[b.li]}
@@ -3789,7 +3947,7 @@ function plCtrl(btn,alt,G,hit,shift,i0){
   var B=st.plan.boxes,sel=PL.cp?st.pick.map(function(i){return B[i]}).filter(Boolean):[],me=planPort(),notes=[];
   function ok(b){return !me||thisPort(b)}
   function show(){st.sel=-1;$("sheet").hidden=true;PL.cp=st.pick.length>0;render();if(notes.length)plSay(notes.join("  "),true)}
-  function rob(n){notes.push("이 포트("+me+")에서 싣지 않은 컨테이너(ROB) "+n+" VAN 은 Shift 를 같이 눌러야 지정 · 이동돼요 (Ctrl + Shift).")}
+  function rob(n){notes.push("이 포트("+me+")에서 싣지 않은 컨테이너(ROB) "+n+" VAN 은 Shift 를 같이 눌러야 지정 · 이동돼요 (Ctrl + Shift)."+(prePol()&&!earlyPol()?" "+prePol()+" 선적 자리를 다시 짜는 거면 도구 › «"+prePol()+" 짐도 플래닝» 을 켜세요.":""))}
   if(PL.mir==="2FA"&&hit.length)hit=plMirBoxes(hit);   // 2F/A: 20' 를 지정 · 해제하면 같은 해치 반대쪽 20' 베이의 짝도 같이 (사용자: "2F/A 로 20' 앞뒤로 지정 안 됨")
   if(btn===2){st.pick=alt?[]:st.pick.filter(function(i){return hit.indexOf(B[i])<0});return show()}
   var all=hit,no=0;if(!shift){hit=all.filter(ok);no=all.length-hit.length}
@@ -4075,7 +4233,7 @@ var pe=$("rcPos");if(document.activeElement!==pe)pe.value=e?pad(bay)+"-"+pad(c.r
   $("rcHeld").textContent=held.length?"집은 것 "+held.length+"개 · "+vanSum(held).join(", "):(LL.length?"LOAD LIST "+LL.length+"개":"");
   // 큰 버튼 3개 ↔ 하위 버튼
   $("rcMain").hidden=!!m;$("rcMv").hidden=m!=="mv";$("rcPal").hidden=m!=="pal";$("rcLl").hidden=m!=="ll";$("rcPalT").hidden=m!=="pal";$("rcLlT").hidden=m!=="ll";
-  $("rcTtl").textContent={mv:"CNTR MOVE",pal:"PALETTE MODE",ll:"LOAD LIST MODE"}[m]||"리모컨";
+  $("rcTtl").textContent={mv:"CNTR MOVE",pal:"PALETTE MODE",ll:"LOAD LIST MODE"}[m]||"모바일 리모컨";
   var anc=!!RC.anc,k=RC.ancKind;
   if(m==="mv"){$("rcPickB").textContent=b&&st.pick.indexOf(b.i)>=0?"놓아주기":"집기";$("rcPickB").disabled=!b;$("rcDropB").disabled=!(empty&&held.length);$("rcSwapB").disabled=!(b&&held.length===1&&held[0]!==b);
     $("rcDownB").disabled=!(b||held.length);$("rcClrB").disabled=!(held.length||anc);$("rcDelB").disabled=!(b||held.length);
@@ -6039,16 +6197,10 @@ function v3Open(on){if(on==null)on=$("v3").hidden;$("v3").hidden=!on;v3MenuSync(
   window.addEventListener("resize",function(){v3Draw()});
 })();
 // ---------- VESSEL VIEW 묶음 (General Plan 윗줄) ----------
-// 선박 모양으로 보는 세 가지를 한 버튼 안에: General Plan 선체 윤곽(예전 '선박 모양' 버튼) · 선박 그림 창(예전 포트 색 줄의 VESSEL VIEW 버튼) · 베이 3D 플래닝.
+// (예전에는 VESSEL VIEW 묶음 버튼 하나였음 — 사용자 지시로 선체 윤곽은 없애고 «베이 3D 플래닝» · «선박 그림 창» 버튼 둘로 나눠 «모바일 리모컨» 왼쪽에 둠) 예전 설명: 선박 모양으로 보는 세 가지를 한 버튼 안에: General Plan 선체 윤곽(예전 '선박 모양' 버튼) · 선박 그림 창(예전 포트 색 줄의 VESSEL VIEW 버튼) · 베이 3D 플래닝.
 // 버튼 id 와 하는 일은 그대로(gsBtn · v3Btn)이고 자리만 묶음 안으로 옮김.
 function v3MenuSync(){var e=$("v3PBtn");if(e)e.setAttribute("aria-pressed",!$("v3").hidden&&V3.bay!=null&&V3.mode==="3d");e=$("v3Btn");if(e)e.setAttribute("aria-pressed",!$("v3").hidden)}
-(function(){var m=$("vvMn");if(!m)return;var b=$("vvBtn"),p=m.querySelector(".mnp");
-  function shut(){if(p.hidden)return;p.hidden=true;b.setAttribute("aria-expanded","false")}
-  b.onclick=function(){if(!p.hidden)return shut();mnShut();v3MenuSync();p.hidden=false;p.style.left="0px";var r=p.getBoundingClientRect(),ov=r.right-(Math.min(window.innerWidth,document.documentElement.clientWidth)-6);if(ov>0)p.style.left=-Math.min(ov,Math.max(0,r.left-6))+"px";   // 화면 오른쪽 · 왼쪽 어디로도 안 넘치게
-    b.setAttribute("aria-expanded","true")};
-  p.addEventListener("click",function(e){if(e.target.closest("button"))shut()},true);   // 고른 일을 하기 전에 먼저 닫음 (열린 메뉴가 General Plan 크기 맞춤 계산에 끼지 않게)
-  document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("#vvMn"))shut()},true);
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){shut();e.preventDefault();e.stopImmediatePropagation()}},true);   // 메뉴가 열려 있으면 Esc 는 메뉴만 닫음(다른 창은 그대로)
+(function(){if(!$("v3PBtn"))return;
   $("v3PBtn").onclick=function(){if(!st.plan)return;
     if(!$("v3").hidden&&V3.mode==="3d"&&V3.bay!=null)return v3BaySet(null);            // 켜져 있으면 끔 (선박 그림 창은 그대로 둠)
     if($("v3").hidden)v3Open(true);if(V3.mode!=="3d")document.querySelector('#v3M [data-vm="3d"]').click();
@@ -6078,10 +6230,11 @@ var KEYS=[
   {keys:["Shift","클릭"],d:"Editor 목록에서 범위로 고르기 · 열 제목은 여러 열 정렬"},
   {keys:["Alt","휠"],d:"General Plan 확대 · 축소"},
   {keys:["더블클릭"],d:"베이를 Bay Plan 창으로 열기"},
-  {keys:["VESSEL VIEW"],d:"General Plan 윗줄의 묶음 버튼: General Plan 선체 윤곽 · 선박 그림 창(입체 · 옆모습 · 윗모습) · 베이 3D 플래닝을 켜고 꺼요"},
+  {keys:["베이 3D 플래닝","선박 그림 창"],d:"General Plan 윗줄, «모바일 리모컨» 왼쪽의 버튼 두 개: 베이 3D 플래닝(베이 하나를 입체로 싣고 옮기기) · 선박 그림 창(입체 · 옆모습 · 윗모습)을 켜고 꺼요"},
   {keys:["VESSEL VIEW","클릭"],d:"선박 입체 그림에서 컨테이너나 베이를 누르면 그 베이의 3D 플래닝으로 — 지정은 되지 않음 (Ctrl+클릭 = 머문 채 지정 · 여러 개, 오른쪽 버튼 = 해제). 베이 3D 플래닝에서는 클릭 = 지정, 더블클릭 = 그 베이의 Bay Plan. 지정은 General Plan · Bay Plan 과 같은 것"},
   {keys:["베이 3D 플래닝","클릭"],d:"베이 하나를 입체로 띄워 플래닝: 컨테이너를 눌러 지정 → 초록 빈 칸을 누르면 이동 (ROB 는 Shift+클릭). 로드리스트 · 팔레트 모드에서는 초록 칸 = 싣기, 컨테이너에 오른쪽 버튼 = 내리기 · 지우기. 빨간 칸 = OOG 때문에 못 쓰는 칸(DEAD). General Plan 에서 베이를 누르면 3D 도 그 베이로 넘어가요. Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정, 지정한 뒤(또는 로드리스트 · 팔레트에서) 초록 칸 위로 Ctrl + 끌기 = 여러 칸에 한꺼번에 놓기. 오른쪽 버튼 끌기 = 네모 안의 것 내리기 · 지우기. 베이 그림 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아가요"},
-  {keys:["화면 나누기"],d:"플랜 두 개를 한 창에 나란히: 도구 › 화면 나누기, 또는 탭 줄의 «◫ 나란히 보기». 지금 보던 플랜이 왼쪽, 나머지가 오른쪽에 뜨고 양쪽 다 그대로 고치고 저장 · 회신할 수 있어요. «같은 베이 따라가기»를 켜 두면 한쪽에서 연 베이가 반대쪽에도 열려요. «한 화면으로»를 누르면 고친 내용 그대로 탭으로 돌아와요. 탭 줄의 «⇄ 같은 베이» = 나누지 않고, 같은 베이를 다른 플랜에서 바로 보기 (폰에서 쓰기 좋아요)"},
+  {keys:["북신 · 신북"],d:"두 번째 포트 플랜(북신이면 PNC)에서 첫 포트(PUS) 짐도 같이 짜기: 도구 › «PUS 짐도 플래닝» 을 켜면 PUS 에서 싣는 짐이 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요. 다 짜면 도구 › «PUS 플랜만 내보내기» — 탭으로 같이 열어 둔 PUS 플랜을 바탕으로(ROB · PNC 에서 내리는 짐 · 머리말 그대로) PUS 짐만 지금 배치대로 바꾼 ASC 가 저장돼요. PUS 출항 때 아직 다른 컨테이너가 있는 자리에 놓은 것이 있으면 그 자리를 알려 주고 내보내지 않아요. 신북이면 PUS · PNC 가 반대"},
+  {keys:["화면 나누기"],d:"플랜 두 개를 한 창에 나란히: 도구 › 화면 나누기, 또는 탭 줄의 «◫ 나란히 보기». 지금 보던 플랜이 왼쪽, 나머지가 오른쪽에 뜨고 양쪽 다 그대로 고치고 저장 · 회신할 수 있어요. «같은 베이 따라가기»를 켜 두면 한쪽에서 연 베이가 반대쪽에도 열려요. «같이 고치기»: 두 플랜이 이어지는 두 포트(북항 → 신항, 신항 → 북항)의 것이면, 먼저 가는 포트에서 싣는 짐은 어느 쪽에서 옮기거나 고쳐도 반대쪽 플랜에 그대로 반영돼요(나중 포트의 짐 · ROB · 쉬프팅은 빼고). 반영하지 못한 것은 알려 주고, 띠에 서로 다른 자리 수가 보여요. «한 화면으로»를 누르면 고친 내용 그대로 탭으로 돌아와요. 탭 줄의 «⇄ 같은 베이» = 나누지 않고, 같은 베이를 다른 플랜에서 바로 보기 (폰에서 쓰기 좋아요)"},
   {keys:["←"],or:["→"],d:"Bay Plan 창에서 옆 베이로 넘기기"},
   {keys:["Enter"],d:"찾은 컨테이너의 베이 열기 · 고친 값 반영"},
   {keys:["Esc"],d:"열려 있는 창 닫기"}
