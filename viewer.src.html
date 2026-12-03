@@ -848,7 +848,7 @@ body.static #vvMn{display:none}
 .owc{margin-top:10px;padding:10px 12px;border:2px solid #c50f1f;border-radius:4px;background:#fff5f5;color:#3b0a0a;font-size:13px;line-height:1.7}.owc>b{display:block;margin-bottom:4px}.owc .owf span{color:#6b3a3a}
 #setV{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.32);padding:16px}#setV[hidden]{display:none}
 .setr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 2px}.setr b{min-width:76px}.seth{margin:10px 2px 2px;color:var(--fg2);font-size:12px;line-height:1.5}
-.mcrow{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:4px}#mcIn{flex:1 1 180px;min-width:0;font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--edge);border-radius:7px;background:var(--win);color:var(--fg)}#mcInfo{font-size:12.5px;font-weight:700}#mcInfo.ok{color:#0a7a2f}#mcInfo.no{color:var(--fg2)}
+.mcrow{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:4px}#mcIn{flex:1 1 180px;min-width:0;font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--edge);border-radius:7px;background:var(--win);color:var(--fg)}#mcInfo,#pnInfo{font-size:12.5px;font-weight:700}#pnInfo.ok{color:#0a7a2f}#pnInfo.no{color:var(--fg2)}#mcInfo.ok{color:#0a7a2f}#mcInfo.no{color:var(--fg2)}
 #thSeg button{padding:6px 18px;font-size:13px}
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -1329,7 +1329,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
   <div class="tb">메일함 <small id="mlS"></small><span class="sp"></span>
     <select id="mlD" aria-label="기간"><option value="1">오늘 · 어제</option><option value="3" selected>최근 3일</option><option value="7">최근 7일</option><option value="14">최근 14일</option><option value="30">최근 30일</option></select>
     <label class="mlq"><span>검색</span><input id="mlQ" type="search" placeholder="선박 · 항차 · 포트 · 보낸 곳 (띄어 쓰면 모두 포함)" autocomplete="off" aria-label="메일 검색"></label>
-    <button type="button" id="mlR" title="아웃룩에서 다시 읽기">새로고침</button><button type="button" id="mlX" aria-label="닫기" title="닫기 (Esc)">×</button></div>
+    <button type="button" id="mlBell" hidden title="새 플랜 메일이 오면 이 기기로 알려 줘요">알림 켜기</button><button type="button" id="mlR" title="아웃룩에서 다시 읽기">새로고침</button><button type="button" id="mlX" aria-label="닫기" title="닫기 (Esc)">×</button></div>
   <div class="mlx"><nav class="mlc" id="mlC" aria-label="메일 폴더"></nav>
   <div class="mlb" id="mlB"></div></div></div></div>
 <div id="setV" hidden><div class="win hwin" role="dialog" aria-label="설정">
@@ -1338,6 +1338,9 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
     <p class="seth">NEW VERSION 은 흰 바탕 · 얇은 선 · 납작한 버튼의 새 모습(기본), CASP6.9 VERSION 은 예전에 쓰던 모습이에요. 누르면 바로 바뀌고 이 기기에 기억돼요. 플랜 칸의 포트 색은 같아요.</p>
     <div class="setr"><b>화면 모드</b><span class="seg" id="thSeg"><button type="button" data-th="light">밝게</button><button type="button" data-th="dark">어둡게</button></span></div>
     <p class="seth">고른 모드는 이 기기에 기억돼요. 플랜 칸의 포트 색은 두 모드에서 같아요. ‘이미지로 저장’은 항상 밝은 바탕으로 저장돼요.</p>
+    <div class="setr" id="pnRow" hidden><b>새 플랜 알림</b> <span id="pnInfo"></span>
+      <div class="mcrow"><button type="button" id="pnOn" class="btn">알림 켜기</button><button type="button" id="pnTest" class="btn" hidden>시험 알림 보내기</button><button type="button" id="pnOff" class="btn" hidden>끄기</button></div>
+      <p class="seth" id="pnHelp"></p></div>
     <div class="setr"><b>폰 메일 연결</b> <span id="mcInfo"></span>
       <div class="mcrow"><input id="mcIn" type="text" autocomplete="off" spellcheck="false" placeholder="PC 에서 받은 연결 코드 (ascmail...)"><button type="button" id="mcSave" class="btn">연결</button><button type="button" id="mcClear" class="btn">지우기</button></div>
       <p class="seth">퇴근 후 폰에서 메일함을 쓰려면, 회사 PC 에서 <b>mail-phone-setup</b> 을 한 번 실행해 나온 연결 코드를 붙여넣으세요. 메일은 바깥 서버를 거치지 않고 회사 PC 에서 사설망(Tailscale)으로 바로 와요.</p></div></div></div></div>
@@ -4729,7 +4732,8 @@ function setTheme(t,keep){t=t==="dark"?"dark":"light";if(t==="dark")document.doc
   $("setV").addEventListener("click",function(e){if(e.target.id==="setV")box(false)});
   $("thSeg").addEventListener("click",function(e){var b=e.target.closest("[data-th]");if(b){setTheme(b.dataset.th,true);if(st.plan)render()}});
   function mcShow(){var c=mlConn(),el=$("mcInfo");if(!el)return;if(c&&c.pc){el.textContent=(window.__PCSRV__.link?"공유 링크 · ":"로그인 · ")+(window.__PCSRV__.user||"");el.className="ok";return}if(c){var h=c.base.split("://").pop().split("/")[0];el.textContent="연결됨 · "+h;el.className="ok"}else{el.textContent="연결 안 됨";el.className="no"}}
-  var _box=box;box=function(on){_box(on);if(!$("setV").hidden)mcShow()};$("setBtn").onclick=function(){box()};
+  var _box=box;box=function(on){_box(on);if(!$("setV").hidden){mcShow();pnShow()}};$("setBtn").onclick=function(){box()};
+  $("pnOn").onclick=$("mlBell").onclick=pnOnGo;$("pnOff").onclick=pnOffGo;$("pnTest").onclick=pnTestGo;
   $("mcSave").onclick=function(){var c=mcDecode($("mcIn").value);if(!c){$("mcIn").style.borderColor="#c50f1f";return say("연결 코드를 알아볼 수 없어요. PC 에서 받은 ascmail... 코드를 그대로 붙여넣어 주세요.",true)}mcSet(c);say("폰 메일 연결을 저장했어요. 메일함이 이 PC 에서 직접 와요.");location.reload()};
   $("mcClear").onclick=function(){mcSet(null);$("mcIn").value="";mcShow();say("폰 메일 연결을 지웠어요.");location.reload()};
   if(window.__PCSRV__){   // 폰 서버판: 연결 코드가 필요 없음 → 그 자리에 로그아웃
@@ -5777,10 +5781,53 @@ if(E&&E.b64){var bin=atob(E.b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.
   loadBytes(u,E.name||"plan.asc")}
 if(!st.plan)document.body.classList.add("empty");
 hashPlan();   // 처음 화면은 비워 둠 (예시 플랜을 보여 주지 않음)
+// ---------- 새 플랜 알림 (폰 서버판): 이 기기를 알림 받을 곳으로 올려 둠 ----------
+// 서버가 3분마다 내 회사 PC 의 메일 목록을 보고, 처음 보는 플랜 메일이 있으면 이 기기로 알림을 보냄. 회사 PC · 아웃룩이 멈춘 때도.
+// 아이폰은 «홈 화면에 추가»로 설치한 앱에서만 됨(사파리 탭에서는 PushManager 가 없음).
+var PN={sub:null,busy:false};
+function pnCan(){return !!(window.__PCSRV__&&window.__PCSRV__.push)}
+function pnSup(){return ("serviceWorker" in navigator)&&("PushManager" in window)&&("Notification" in window)}
+function pnKey(s){s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function pnSame(s,key){try{var a=new Uint8Array(s.options.applicationServerKey),b=pnKey(key);if(a.length!==b.length)return false;for(var i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true}catch(_){return true}}
+function pnPost(path,o){return fetch(mlConn().base+path,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(o)}).then(function(r){
+  if(!r.ok)return r.text().then(function(t){throw new Error(t||("HTTP "+r.status))});return r.json()})}
+function pnSrvKey(){return fetch(mlConn().base+"/pushkey").then(function(r){if(!r.ok)throw new Error("서버가 알림을 보낼 준비가 안 돼 있어요.");return r.json()}).then(function(j){return j.key})}
+function pnNew(reg,key){return reg.pushManager.getSubscription().then(function(old){return old?old.unsubscribe():0}).then(function(){
+  return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pnKey(key)})}).then(function(s){PN.sub=s;return pnPost("/pushsub",s.toJSON())})}
+function pnBell(){var b=$("mlBell");if(b)b.hidden=!(pnCan()&&pnSup()&&!PN.sub&&Notification.permission!=="denied")}
+function pnShow(){var row=$("pnRow");if(!row||!pnCan())return;row.hidden=false;
+  var el=$("pnInfo"),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  function set(t,c,on,rest,help){el.textContent=t;el.className=c;$("pnOn").hidden=!on;$("pnTest").hidden=$("pnOff").hidden=!rest;
+    $("pnHelp").textContent=help||"새 플랜 메일이 내 회사 PC 에 들어오면 3분 안쪽으로 이 기기에 알려 줘요. 회사 PC 나 아웃룩이 멈췄을 때 · 다시 살아났을 때도 알려요. 알림 글(보낸 곳 · 제목)은 이 기기만 풀 수 있게 암호화돼서 와요.";pnBell()}
+  if(!pnSup())return set(ios?"설치한 앱에서만 켤 수 있어요":"이 브라우저는 알림을 못 받아요","no",false,false,
+    ios?"아이폰 · 아이패드는 사파리의 공유 버튼 → «홈 화면에 추가»로 설치한 PLAN VIEWER 앱에서만 알림을 받을 수 있어요. 홈 화면의 앱을 열고 이 설정으로 다시 와 주세요.":"크롬 · 엣지 · 삼성 인터넷 같은 브라우저로 열어 주세요.");
+  if(Notification.permission==="denied")return set("이 기기에서 알림이 막혀 있어요","no",false,false,"폰의 설정 → 알림(또는 브라우저의 사이트 설정)에서 PLAN VIEWER 의 알림을 허용한 뒤 다시 열어 주세요.");
+  navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(s){PN.sub=s;set(s?"켜짐 · 이 기기":"꺼짐",s?"ok":"no",!s,!!s)},function(){set("꺼짐","no",true,false)})}
+function pnOnGo(){if(PN.busy||!pnCan())return;
+  if(!pnSup()){$("setV").hidden=false;return pnShow()}   // 못 켜는 기기: 까닭을 설정에서 보여 줌
+  PN.busy=true;say("알림을 켜는 중…");
+  Promise.resolve(Notification.permission==="granted"?"granted":Notification.requestPermission()).then(function(p){
+    if(p!=="granted")throw new Error("알림을 허용하지 않았어요.");
+    return Promise.all([navigator.serviceWorker.ready,pnSrvKey()])})
+  .then(function(a){return pnNew(a[0],a[1])})
+  .then(function(){say("새 플랜 알림을 켰어요. 설정의 «시험 알림 보내기»로 잘 오는지 확인해 보세요.")},function(e){say("알림을 켜지 못했어요: "+((e&&e.message)||e),true)})
+  .then(function(){PN.busy=false;pnShow()})}
+function pnOffGo(){var s=PN.sub;if(!s)return pnShow();var ep=s.endpoint;
+  s.unsubscribe().catch(function(){}).then(function(){return pnPost("/pushsub",{endpoint:ep,off:true}).catch(function(){})}).then(function(){PN.sub=null;say("이 기기의 알림을 껐어요.");pnShow()})}
+function pnTestGo(){if(!PN.sub)return pnShow();
+  pnPost("/pushtest",{endpoint:PN.sub.endpoint}).then(function(){say("시험 알림을 보냈어요. 몇 초 안에 와요.")},function(e){say("시험 알림을 보내지 못했어요: "+((e&&e.message)||e),true)})}
+function pnSync(){   // 열 때마다: 켜 둔 기기면 서버에 다시 올려 둠(서버가 잊었거나 열쇠가 바뀐 때를 위해)
+  if(!pnCan()||!pnSup())return;if(Notification.permission!=="granted")return pnBell();
+  navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){PN.sub=s;pnBell();if(!s)return;
+    return pnSrvKey().then(function(key){return pnSame(s,key)?pnPost("/pushsub",s.toJSON()):pnNew(reg,key)})})}).catch(function(){})}
+function pnMail(){if(!mlOn())return;$("mailV").hidden=false;mlLoad()}   // 알림을 눌러 들어옴: 메일함을 새로 읽어 보여 줌
 // ---------- 앱(설치판): 깃허브 페이지에서만 켜짐 (manifest 가 연결돼 있을 때) ----------
 // 안드로이드 크롬: '앱 설치' 버튼 → 홈 화면 아이콘. 설치하면 아웃룩 등에서 .asc 를 '공유 → PLAN VIEWER'로 바로 열 수 있음.
 if(!window.__STATIC__&&document.querySelector('link[rel="manifest"]')&&"serviceWorker" in navigator){
   navigator.serviceWorker.register("sw.js").catch(function(){});
+  navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.pv==="mail")pnMail()});
+  if(/[?&]mail=1/.test(location.search)){try{history.replaceState(null,"",location.pathname)}catch(_){}setTimeout(pnMail,300)}
+  pnSync();
   var dp=null;
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;$("instBtn").hidden=false});
   window.addEventListener("appinstalled",function(){dp=null;$("instBtn").hidden=true});

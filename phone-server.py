@@ -16,6 +16,11 @@
 #     그 사람 회사 PC 의 도우미가 자기 아웃룩으로 보낸다(또는 임시 보관함에 초안으로). 공유 링크로는 절대 안 됨 — 글과 받는 사람을 폰이 정하는 길이라서.
 #     받는 사람은 도우미가 한 번 더 거른다: 그 PC 가 이미 아는 주소(설정 파일 · 회신하는 그 메일의 사람들 · 플랜을 보내온 사람들)와 사내 주소만.
 #     한 사람이 한 시간에 30통까지. 같은 메일을 두 번 누르면(다시 시도) 한 번만 나간다.
+#   - 알림 (Web Push, 2026-12-03): 폰의 뷰어 설정에서 «알림 켜기»를 한 기기로, 새 플랜 메일이 들어오면 알려 준다.
+#     이 서버가 3분마다 그 사람 회사 PC 도우미에게 메일 목록을 물어 보고(읽기), 처음 보는 메일이 있으면 그 기기로 알림을 보낸다.
+#     회사 PC 도우미가 6분 넘게 응답이 없을 때 · 아웃룩이 답하지 않을 때 · 이 서버가 꺼졌다 켜졌을 때도 알린다.
+#     알림 글(보낸 사람 · 제목)은 그 기기의 열쇠로 암호화해서 보내므로 중간의 알림 서비스(애플 · 구글)는 내용을 못 본다.
+#     알림을 보낼 곳은 애플 · 구글 · 모질라 · 마이크로소프트의 알림 주소만 받는다. python 의 cryptography 꾸러미가 없으면 이 기능만 꺼진다.
 # 127.0.0.1 에서만 듣는다. 켜고 끄기: phone-setup.ps1 (끄기는 -Off). 죽으면 phone-watch.py 가 2분 안에 다시 켠다.
 #
 # 사람 관리 (서버 PC 에서):
@@ -27,6 +32,7 @@
 #   python phone-server.py --link [아이디]              지금 링크 보기 (없으면 만듦)
 #   python phone-server.py --new-link [아이디]          새로 만듦 (앞의 링크는 바로 못 쓰게 됨)
 #   python phone-server.py --del-link [아이디]          없앰
+import base64
 import collections
 import ctypes
 import gzip
@@ -36,10 +42,12 @@ import json
 import os
 import re
 import secrets
+import struct
 import sys
 import threading
 import time
 import urllib.parse
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -49,6 +57,8 @@ STATE = os.environ.get("PV_TEST_DIR") or os.path.join(os.environ.get("LOCALAPPDA
 LOG_FILE = os.path.join(STATE, "phone-server.log")
 SESS_FILE = os.path.join(STATE, "phone-sessions.json")
 AGENT_FILE = os.path.join(STATE, "phone-agents.json")
+PUSH_FILE = os.path.join(STATE, "phone-push.json")      # 알림: 이 서버의 열쇠 · 기기별 알림 주소 · 이미 알린 메일
+BEAT_FILE = os.path.join(STATE, "phone-server.beat")    # 이 서버가 살아 있던 마지막 때 (꺼졌다 켜진 것을 알리려고)
 COOKIE = "pvs"
 # 공유 링크: https://<주소>/t/<열쇠>/  — 링크를 가진 사람은 로그인 없이 그 주인의 메일함(플랜 메일)을 본다. 열쇠가 틀리면 아무것도 안 열림.
 LINK_TOKEN = re.compile(r"[A-Za-z0-9_-]{20,64}")
@@ -110,7 +120,7 @@ def init_config():
 class Config:
     def __init__(self):
         self.mt = None
-        self.d = {"port": 47800, "sessionDays": 180, "users": {}, "links": {}, "inbound": False, "inboundLink": False, "send": False}
+        self.d = {"port": 47800, "sessionDays": 180, "users": {}, "links": {}, "inbound": False, "inboundLink": False, "send": False, "pushContact": "mailto:planviewer@example.com"}
         self.lock = threading.Lock()
 
     def _load(self):
@@ -135,7 +145,8 @@ class Config:
                     links[tok] = uid
             self.d = {"port": int(j.get("port") or 47800), "sessionDays": int(j.get("sessionDays") or 180), "users": users, "links": links,
                       "inbound": j.get("inboundSend") is True, "inboundLink": j.get("inboundSend") is True and j.get("inboundLink") is True,
-                      "send": j.get("phoneSend") is True}
+                      "send": j.get("phoneSend") is True,
+                      "pushContact": j["pushContact"] if re.fullmatch(r"(mailto:[^\s@]+@[^\s@]+|https://\S+)", str(j.get("pushContact") or "")) else "mailto:planviewer@example.com"}
         except Exception as e:                    # 잘못 고친 파일: 직전 값을 그대로 씀
             log("config: " + str(e))
 
@@ -430,6 +441,221 @@ class Sends:
 
 
 SENDS = Sends()
+
+
+# ---------- 알림 (Web Push: RFC 8291 내용 암호화 + RFC 8292 VAPID) ----------
+try:
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+    PUSH_OK = True
+except Exception:                      # 꾸러미가 없는 PC: 알림만 꺼짐
+    PUSH_OK = False
+PUSH_HOST = re.compile(r"(^|\.)(fcm\.googleapis\.com|push\.apple\.com|push\.services\.mozilla\.com|notify\.windows\.com)$")
+PUSH_EVERY = 180                       # 메일함을 물어 보는 간격(초)
+
+
+def b64u(b):
+    return base64.urlsafe_b64encode(b).rstrip(b"=").decode("ascii")
+
+
+def b64d(s):
+    s = str(s)
+    return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
+
+
+def push_encrypt(p256dh, auth, plain):
+    """알림 글을 그 기기만 풀 수 있게 (aes128gcm). 돌려주는 것 = 알림 서비스에 보낼 몸통."""
+    ua_pub, auth = b64d(p256dh), b64d(auth)
+    ua = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), ua_pub)
+    me = ec.generate_private_key(ec.SECP256R1())
+    me_pub = me.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+    ikm = HKDF(hashes.SHA256(), 32, auth, b"WebPush: info\x00" + ua_pub + me_pub).derive(me.exchange(ec.ECDH(), ua))
+    salt = os.urandom(16)
+    cek = HKDF(hashes.SHA256(), 16, salt, b"Content-Encoding: aes128gcm\x00").derive(ikm)
+    nonce = HKDF(hashes.SHA256(), 12, salt, b"Content-Encoding: nonce\x00").derive(ikm)
+    return salt + struct.pack(">IB", 4096, len(me_pub)) + me_pub + AESGCM(cek).encrypt(nonce, plain + b"\x02", None)
+
+
+class Push:
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.d = _load_json(PUSH_FILE) if PUSH_OK else {}
+        self.d.setdefault("subs", {})
+        self.d.setdefault("seen", {})
+        self.priv = None
+        self.jwt = {}                                   # 알림 서비스 -> (만든 때, 토큰)
+
+    def _save(self):
+        _save_json(PUSH_FILE, self.d)
+
+    def key(self):
+        """이 서버의 알림 열쇠(공개 쪽). 처음 부를 때 만든다."""
+        with self.lock:
+            if not self.priv:
+                if not self.d.get("priv"):
+                    k = ec.generate_private_key(ec.SECP256R1())
+                    self.d["priv"] = b64u(k.private_numbers().private_value.to_bytes(32, "big"))
+                    self.d["pub"] = b64u(k.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint))
+                    self._save()
+                self.priv = ec.derive_private_key(int.from_bytes(b64d(self.d["priv"]), "big"), ec.SECP256R1())
+            return self.d["pub"]
+
+    def users(self):
+        with self.lock:
+            return [u for u, L in self.d["subs"].items() if L]
+
+    def add(self, uid, endpoint, p256dh, auth, link=""):
+        with self.lock:
+            L = [x for x in self.d["subs"].get(uid, []) if x.get("e") != endpoint]
+            L.append({"e": endpoint, "p": p256dh, "a": auth, "lk": link, "t": int(time.time())})
+            self.d["subs"][uid] = L[-12:]              # 한 사람에 기기 12대까지 (오래된 것부터 밀려남)
+            self._save()
+
+    def remove(self, uid, endpoint):
+        with self.lock:
+            L = self.d["subs"].get(uid, [])
+            n = [x for x in L if x.get("e") != endpoint]
+            if len(n) != len(L):
+                self.d["subs"][uid] = n
+                self._save()
+
+    def has(self, uid, endpoint):
+        with self.lock:
+            return any(x.get("e") == endpoint for x in self.d["subs"].get(uid, []))
+
+    def _auth(self, endpoint):
+        u = urllib.parse.urlsplit(endpoint)
+        aud = "%s://%s" % (u.scheme, u.netloc)
+        with self.lock:
+            j = self.jwt.get(aud)
+            if j and time.time() - j[0] < 6 * 3600:
+                return j[1]
+        # sub = 연락처(형식상 꼭 있어야 함). 사람 · 서버 주소를 바깥에 알리지 않으려고 기본은 뜻 없는 주소. phone-server.json 의 "pushContact" 로 바꿀 수 있음.
+        head = b64u(json.dumps({"typ": "JWT", "alg": "ES256"}, separators=(",", ":")).encode())
+        body = b64u(json.dumps({"aud": aud, "exp": int(time.time()) + 12 * 3600, "sub": CFG.get("pushContact")}, separators=(",", ":")).encode())
+        self.key()
+        r, s_ = decode_dss_signature(self.priv.sign((head + "." + body).encode("ascii"), ec.ECDSA(hashes.SHA256())))
+        tok = "vapid t=%s.%s.%s, k=%s" % (head, body, b64u(r.to_bytes(32, "big") + s_.to_bytes(32, "big")), self.d["pub"])
+        with self.lock:
+            self.jwt[aud] = (time.time(), tok)
+        return tok
+
+    def send(self, uid, note, only=None):
+        """그 사람의 기기들로 알림. 보낸 수를 돌려줌. 없어진 기기(404 · 410)는 지움."""
+        if not PUSH_OK:
+            return 0
+        with self.lock:
+            subs = list(self.d["subs"].get(uid, []))
+        live = {_sha(t) for t, u in CFG.get("links").items() if u == uid}
+        data, sent = json.dumps(note, ensure_ascii=False).encode("utf-8"), 0
+        for x in subs:
+            if only and x.get("e") != only:
+                continue
+            if x.get("lk") and x["lk"] not in live:      # 없앤 공유 링크로 켠 알림: 더 보내지 않고 지움
+                self.remove(uid, x["e"])
+                continue
+            try:
+                req = urllib.request.Request(x["e"], data=push_encrypt(x["p"], x["a"], data), method="POST", headers={
+                    "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", "TTL": "14400", "Urgency": "high",
+                    "Authorization": self._auth(x["e"])})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    r.read()
+                sent += 1
+            except urllib.error.HTTPError as e:
+                if e.code in (404, 410):
+                    self.remove(uid, x["e"])
+                log("push: HTTP %d  %s" % (e.code, urllib.parse.urlsplit(x["e"]).netloc))
+            except Exception as e:
+                log("push: %r" % (e,))
+        return sent
+
+    def fresh(self, uid, items):
+        """메일 목록에서 처음 보는 것. 그 사람을 처음 볼 때는 전부 '이미 본 것'으로 치고 아무것도 알리지 않음."""
+        keys = {}
+        for m in items:
+            keys[hashlib.sha1(("%s|%s|%s" % (m.get("sub"), m.get("when"), m.get("from"))).encode("utf-8")).hexdigest()[:16]] = m
+        with self.lock:
+            first = uid not in self.d["seen"]
+            old = set(self.d["seen"].get(uid, []))
+            new = [] if first else [m for k, m in keys.items() if k not in old]
+            if first or new or len(old - set(keys)) > 200:
+                self.d["seen"][uid] = sorted(set(keys) | (old if len(old) < 3000 else set()))
+                self._save()
+        cut = time.strftime("%Y-%m-%d %H:%M", time.localtime(time.time() - 12 * 3600))     # 한참 전 메일이 뒤늦게 목록에 들어온 것은 알리지 않음
+        return [m for m in new if str(m.get("when") or "") >= cut]
+
+
+PUSH = Push()
+
+
+def watch_once(state, uid, started):
+    """한 사람: 도우미가 살아 있나 보고, 살아 있으면 메일 목록을 물어 새 메일을 알림."""
+    st = state.setdefault(uid, {"off": False, "bad": 0, "t": 0})
+    seen = AGENTS.info(uid).get("seen") or 0
+    if not seen:
+        return                                           # 도우미를 붙인 적이 없는 사람
+    if not HUB.online(uid):
+        if not st["off"] and time.time() - seen > 360 and time.time() - started > 420:
+            st["off"] = True
+            PUSH.send(uid, {"title": "회사 PC 응답 없음", "tag": "pc", "body": "%s 이후로 회사 PC 가 응답하지 않아요. PC 가 켜져 있고 윈도우에 로그인돼 있는지 확인이 필요해요. 그동안 새 플랜 알림 · 메일함 · 메일 보내기가 안 돼요." % time.strftime("%H:%M", time.localtime(seen))})
+            log("watch: agent offline  " + uid)
+        return
+    if st["off"]:
+        st["off"] = False
+        PUSH.send(uid, {"title": "회사 PC 다시 연결됨", "tag": "pc", "body": "회사 PC 가 다시 응답해요 (%s)." % time.strftime("%H:%M")})
+    if time.time() - st["t"] < PUSH_EVERY:
+        return
+    st["t"] = time.time()
+    try:
+        code, ctype, data = HUB.submit(uid, "list", {"days": "2"}, timeout=150)
+        items = json.loads(data.decode("utf-8")).get("items") if code == 200 else None
+    except Exception:
+        items = None
+    if items is None:
+        st["bad"] += 1
+        if st["bad"] == 2:
+            PUSH.send(uid, {"title": "아웃룩 응답 없음", "tag": "pc", "body": "회사 PC 는 켜져 있는데 아웃룩이 메일 목록을 주지 않아요. 아웃룩이 닫혔거나 멈춘 것 같아요."})
+            log("watch: outlook not answering  " + uid)
+        return
+    if st["bad"] >= 2:
+        PUSH.send(uid, {"title": "아웃룩 다시 응답함", "tag": "pc", "body": "메일 목록을 다시 읽을 수 있어요 (%s)." % time.strftime("%H:%M")})
+    st["bad"] = 0
+    new = PUSH.fresh(uid, items)
+    if new:
+        new.sort(key=lambda m: str(m.get("when") or ""), reverse=True)
+        line = lambda m: "%s — %s" % (str(m.get("from") or "")[:30], str(m.get("sub") or "")[:90])
+        note = ({"title": "새 플랜 메일", "body": line(new[0])} if len(new) == 1
+                else {"title": "새 플랜 메일 %d건" % len(new), "body": "\n".join(line(m) for m in new[:4]) + ("\n…" if len(new) > 4 else "")})
+        note["tag"] = "mail"
+        n = PUSH.send(uid, note)
+        log("watch: %d new mail(s) -> %d device(s)  %s" % (len(new), n, uid))
+
+
+def watcher():
+    started, state = time.time(), {}
+    try:
+        gap0 = os.path.getmtime(BEAT_FILE)
+    except OSError:
+        gap0 = 0
+    told = not gap0 or started - gap0 < 600               # 10분 넘게 꺼져 있었으면 다시 켜졌다고 한 번 알림
+    while True:
+        try:
+            with open(BEAT_FILE, "w") as f:
+                f.write(str(int(time.time())))
+            if not told and time.time() - started > 45:
+                told = True
+                for uid in PUSH.users():
+                    PUSH.send(uid, {"title": "폰 서버 다시 켜짐", "tag": "pc", "body": "%s 부터 %s 까지 폰 서버가 꺼져 있었어요 (PC 재시작 등). 그 사이에 온 플랜은 메일함에서 확인해 주세요." % (
+                        time.strftime("%m-%d %H:%M", time.localtime(gap0)), time.strftime("%H:%M", time.localtime(started)))})
+            for uid in PUSH.users():
+                if CFG.user(uid):                         # 없앤 아이디는 건너뜀
+                    watch_once(state, uid, started)
+        except Exception as e:
+            log("watch: %r" % (e,))
+        time.sleep(20)
 MAIL_KINDS = {"reply", "urgent", "cod"}
 MAIL_ADDR = re.compile(r"^[^\s<>\"',;]{1,64}@[A-Za-z0-9.-]{3,120}$")
 INB_KEYS = {"id": 600, "i": 3, "vsl": 5, "voy": 5, "pol": 3, "tag": 1, "g": 120, "again": 1}       # INBOUND 송부 때 폰이 넘길 수 있는 것 전부 (이름: 최대 글자 수)
@@ -612,6 +838,8 @@ class Handler(BaseHTTPRequestHandler):
         a = AGENTS.info(uid)
         if name == "me":
             return self.out(200, json.dumps({"user": uid, "name": CFG.user(uid)["name"], "pc": "" if link else a.get("pc") or "", "online": HUB.online(uid), "link": link}), JSON_T)
+        if name == "pushkey":                           # 알림을 켤 때 기기가 받아 가는 이 서버의 열쇠(공개 쪽)
+            return self.out(200, json.dumps({"key": PUSH.key()}), JSON_T) if PUSH_OK else self.out(404, "not found")
         if name not in GET_API:
             return self.out(404, "not found")
         if name == "inbprep" and not CFG.get("inboundLink" if link else "inbound"):
@@ -649,7 +877,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.redirect("/t/%s/" % tok)   # 끝에 / 가 있어야 화면 안의 주소들이 이 링크 아래로 풀림
         if rest in ("/", "/index.html"):
             log("link open      %s  %s" % (owner, ip))
-            flag = "window.__PCSRV__=%s;" % json.dumps({"send": False, "inb": bool(CFG.get("inboundLink")), "user": owner, "link": True})
+            flag = "window.__PCSRV__=%s;" % json.dumps({"send": False, "inb": bool(CFG.get("inboundLink")), "user": owner, "link": True, "push": PUSH_OK})
             return self.static("index.html", "private, no-cache", flag.encode("ascii"))
         if rest in PUBLIC:
             return self.static(PUBLIC[rest], "private, max-age=3600")
@@ -683,7 +911,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/", "/index.html"):
             if not uid:
                 return self.login_page()
-            flag = "window.__PCSRV__=%s;" % json.dumps({"send": bool(CFG.get("send")), "inb": bool(CFG.get("inbound")), "user": uid})
+            flag = "window.__PCSRV__=%s;" % json.dumps({"send": bool(CFG.get("send")), "inb": bool(CFG.get("inbound")), "user": uid, "push": PUSH_OK})
             return self.static("index.html", "private, no-cache", flag.encode("ascii"))
         if path in PRIVATE or path.startswith("/api/"):
             if not uid:
@@ -745,6 +973,17 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/mailsend" and uid and CFG.get("send"):
                 return self.mail_send(uid, body)
             lm = LINK_PATH.match(u.path)
+            if u.path in ("/api/pushsub", "/api/pushtest") and uid:
+                return self.push_api(uid, u.path[5:], body)
+            if lm and lm.group(2) in ("/api/pushsub", "/api/pushtest"):              # 공유 링크로 보는 기기도 알림을 켤 수 있음 (링크를 없애면 그 알림도 끊김)
+                ip = self.ip()
+                if GUARD.blocked(ip):
+                    return self.out(429, "잠시 뒤에 다시 해 주세요.")
+                owner = CFG.link_user(lm.group(1))
+                if not owner:
+                    GUARD.fail(ip)
+                    return self.out(410, "이 링크는 더 이상 쓸 수 없어요. 새 링크를 받아 주세요.")
+                return self.push_api(owner, lm.group(2)[5:], body, _sha(lm.group(1)))
             if lm and lm.group(2) == "/api/inbsend" and CFG.get("inboundLink"):      # 공유 링크로 INBOUND 송부 (따로 켠 때만)
                 ip = self.ip()
                 if GUARD.blocked(ip):
@@ -778,6 +1017,38 @@ class Handler(BaseHTTPRequestHandler):
         except TimeoutError:
             return self.out(504, "회사 PC 가 답하는 데 너무 오래 걸려요. 보냈는지는 메일함(부산 운항팀)에서 확인해 주세요.")
         self.out(code, data, ctype)
+
+    def push_api(self, uid, name, body, link=""):
+        """알림 켜기 · 끄기 · 시험: 그 기기의 알림 주소를 맡아 둠. 주소는 알려진 알림 서비스의 것만 받음(이 서버가 엉뚱한 곳으로 요청을 보내지 않게)."""
+        if not PUSH_OK:
+            return self.out(404, "not found")
+        try:
+            j = json.loads(body.decode("utf-8"))
+            ep = str(j.get("endpoint") or "")
+            u = urllib.parse.urlsplit(ep)
+            ok = u.scheme == "https" and len(ep) <= 1000 and not u.port and "@" not in u.netloc and PUSH_HOST.search(u.hostname or "")
+            if name == "pushsub" and not j.get("off"):
+                k = j.get("keys") or {}
+                ok = ok and len(b64d(k.get("p256dh"))) == 65 and 8 <= len(b64d(k.get("auth"))) <= 32
+        except Exception:
+            ok = False
+        if not ok:
+            return self.out(400, "이 기기의 알림 주소를 받아들일 수 없어요.")
+        if name == "pushtest":
+            if not PUSH.has(uid, ep):
+                return self.out(404, "이 기기는 알림이 켜져 있지 않아요.")
+            n = PUSH.send(uid, {"title": "PLAN VIEWER 알림 시험", "tag": "test", "body": "알림이 잘 와요. 새 플랜 메일이 들어오면 이렇게 알려 드려요 (%s)." % time.strftime("%H:%M")}, only=ep)
+            if not n:
+                return self.out(502, "알림 서비스가 이 기기로 보내 주지 않았어요. 알림을 껐다가 다시 켜 주세요.")
+            return self.out(200, json.dumps({"sent": n}), JSON_T)
+        if j.get("off"):
+            PUSH.remove(uid, ep)
+            log("push off  %s  %s" % (uid, self.ip()))
+            return self.out(200, json.dumps({"on": False}), JSON_T)
+        if not PUSH.has(uid, ep):                        # 켜 둔 기기는 뷰어를 열 때마다 다시 올림: 처음일 때만 기록
+            log("push on%s  %s  %s  %s" % (" (link)" if link else "", uid, u.hostname, self.ip()))
+        PUSH.add(uid, ep, str(k["p256dh"]), str(k["auth"]), link)
+        self.out(200, json.dumps({"on": True}), JSON_T)
 
     def mail_send(self, uid, body):
         """폰에서 쓴 메일(회신 · 긴급양하 · COD): 모양만 확인하고 그 사람 회사 PC 도우미에게 맡김. 받는 사람은 도우미가 한 번 더 거르고, 보내는 것은 그 PC 의 아웃룩."""
@@ -973,6 +1244,8 @@ def main():
     except Exception:
         pass
     log("server started on 127.0.0.1:%d" % port)
+    if PUSH_OK:
+        threading.Thread(target=watcher, daemon=True).start()
     try:
         srv.serve_forever()
     finally:
