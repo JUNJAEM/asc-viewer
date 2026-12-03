@@ -1190,7 +1190,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-03 13:00 판</small></div>
+  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-03 13:08 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -5444,8 +5444,7 @@ function v3Open(on){if(on==null)on=$("v3").hidden;$("v3").hidden=!on;v3MenuSync(
     if(v3BayOn()){if(f[2]!=null)v3BayBox(f[2],0,e);else if(f[3])v3Put(f[3],e);return}
     if(f[2]!=null){var bx=f[2],ad=e.ctrlKey||e.metaKey||MULTI,pid=BOXP[bx];
       if(V3.mode!=="3d"||ad||!pid||!PANELS[pid])return v3PickBox(bx,ad);   // Ctrl(터치: 여러 개 고르기) = 선박 그림에 머문 채 지정만 더하기 · 빼기
-      // 입체 그림에서 컨테이너를 그냥 누르면: 그 컨테이너를 지정한 채로, 그 컨테이너가 있는 베이의 베이 3D 플래닝으로 확대해 들어감 (사용자 지시)
-      if(st.pick.length!==1||st.pick[0]!==bx)v3PickBox(bx,false);
+      // 입체 그림에서 컨테이너를 그냥 누르면: 그 컨테이너가 있는 베이의 베이 3D 플래닝으로 확대해 들어가기만 함. 지정은 하지 않음 — 지정은 들어간 뒤 베이 그림에서 다시 눌러야 됨 (사용자 지시). 이미 해 둔 지정은 그대로
       V3.last=PANELS[pid].p.h;V3.inAt=performance.now();return v3BaySet(V3.last)}
     var b=f[1],id=BAY2P[b]||BAY2P[b+1]||BAY2P[b-1];if(!id)return;
     if(V3.mode==="3d"&&PANELS[id]){V3.last=PANELS[id].p.h;V3.inAt=performance.now();return v3BaySet(V3.last)}   // 입체 그림: 그 베이의 베이 3D 플래닝으로 확대해 들어감 (사용자 지시). Bay Plan(2D)은 그 안의 [Bay Plan] 버튼
@@ -5534,7 +5533,7 @@ var KEYS=[
   {keys:["Alt","휠"],d:"General Plan 확대 · 축소"},
   {keys:["더블클릭"],d:"베이를 Bay Plan 창으로 열기"},
   {keys:["VESSEL VIEW"],d:"General Plan 윗줄의 묶음 버튼: General Plan 선체 윤곽 · 선박 그림 창(입체 · 옆모습 · 윗모습) · 베이 3D 플래닝을 켜고 꺼요"},
-  {keys:["VESSEL VIEW","클릭"],d:"선박 입체 그림에서 컨테이너나 베이를 누르면 그 베이의 3D 플래닝으로 (Ctrl+클릭 = 머문 채 지정 · 여러 개, 오른쪽 버튼 = 해제). 베이 3D 플래닝에서는 클릭 = 지정, 더블클릭 = 그 베이의 Bay Plan. 지정은 General Plan · Bay Plan 과 같은 것"},
+  {keys:["VESSEL VIEW","클릭"],d:"선박 입체 그림에서 컨테이너나 베이를 누르면 그 베이의 3D 플래닝으로 — 지정은 되지 않음 (Ctrl+클릭 = 머문 채 지정 · 여러 개, 오른쪽 버튼 = 해제). 베이 3D 플래닝에서는 클릭 = 지정, 더블클릭 = 그 베이의 Bay Plan. 지정은 General Plan · Bay Plan 과 같은 것"},
   {keys:["베이 3D 플래닝","클릭"],d:"베이 하나를 입체로 띄워 플래닝: 컨테이너를 눌러 지정 → 초록 빈 칸을 누르면 이동 (ROB 는 Shift+클릭). 로드리스트 · 팔레트 모드에서는 초록 칸 = 싣기, 컨테이너에 오른쪽 버튼 = 내리기 · 지우기. 빨간 칸 = OOG 때문에 못 쓰는 칸(DEAD). General Plan 에서 베이를 누르면 3D 도 그 베이로 넘어가요. Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정, 지정한 뒤(또는 로드리스트 · 팔레트에서) 초록 칸 위로 Ctrl + 끌기 = 여러 칸에 한꺼번에 놓기. 오른쪽 버튼 끌기 = 네모 안의 것 내리기 · 지우기"},
   {keys:["←"],or:["→"],d:"Bay Plan 창에서 옆 베이로 넘기기"},
   {keys:["Enter"],d:"찾은 컨테이너의 베이 열기 · 고친 값 반영"},
