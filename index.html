@@ -1125,6 +1125,15 @@ body.empty header.win,body.empty .cr{display:none!important}
 body.empty .wrap{gap:0}
 body.empty #hero{display:block;color:#171a20;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px));background:#fff}
 #hero button{font:inherit;cursor:pointer}
+/* 윗줄의 PLAN VIEWER 를 누르면 시작 화면으로 (플랜 탭은 그대로). 시작 화면에는 «열어 둔 플랜» 줄이 생기고, 누르면 그 플랜으로 돌아감 */
+#homeBtn{cursor:pointer;border-radius:3px}#homeBtn:hover{opacity:.65}#homeBtn:focus-visible{outline:2px solid #3e6ae1;outline-offset:3px}body.static #homeBtn{cursor:default;opacity:1}
+body.empty #tabs,body.empty #plStrip{display:none!important}
+#hero.back .hLogo{cursor:pointer}#hero.back .hLogo:hover{opacity:.65}
+#hero .hOpen{display:flex;align-items:center;gap:8px;padding:2px 48px 12px;background:#fff;color:#5c5e62;font-size:13px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}#hero .hOpen::-webkit-scrollbar{display:none}
+#hero .hOpen b{font-weight:600;flex:none;margin-right:4px}
+#hero .hOpen button{flex:none;height:32px;padding:0 14px;border:1px solid #d0d1d2;border-radius:4px;background:#f4f4f4;color:#171a20;font-size:13.5px;font-weight:600;transition:background-color .33s ease}
+#hero .hOpen button:hover{background:#e2e3e3}#hero .hOpen button small{font-weight:400;opacity:.75;margin-left:7px}
+#hero .hOpen button.last{background:#3e6ae1;border-color:#3e6ae1;color:#fff}#hero .hOpen button.last:hover{background:#3457b1}
 #hero .hNav{position:relative;z-index:6;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 48px;background:#fff;animation:tsIn .6s ease backwards}
 #hero .hLogo{font-size:15px;font-weight:800;letter-spacing:.42em;white-space:nowrap}
 #hero .hLinks{display:flex;gap:4px}
@@ -1178,6 +1187,8 @@ body.empty #hero{display:block;color:#171a20;padding-bottom:calc(72px + env(safe
 @media (max-width:700px){
   #hero .hNav{position:absolute;left:0;right:0;top:0;height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0 24px;background:transparent}
   #hero .hLogo{color:#fff;font-size:14px;letter-spacing:.38em}
+  #hero .hOpen{position:absolute;left:0;right:0;top:calc(52px + env(safe-area-inset-top,0px));z-index:6;background:transparent;color:#fff;padding:0 16px 0 24px}
+  #hero .hOpen button{height:30px;padding:0 12px;border-color:transparent;background:rgba(255,255,255,.92)}
   #hero .hIcons>button:not(.hMenuB){display:none}
   #hero .hIcons .hMenuB{display:block;color:#fff;background:rgba(190,196,206,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   #hero .hStage{height:66vh;height:66dvh;min-height:440px}
@@ -1190,7 +1201,8 @@ body.empty #hero{display:block;color:#171a20;padding-bottom:calc(72px + env(safe
 @media (max-height:520px) and (min-width:701px){#hero .hStage{height:calc(100vh - 56px - 96px);min-height:260px}#hero .hCap{top:22px}#hero .hBtns{margin-top:12px}}
 [data-theme="dark"] body.empty{background:#111317!important}
 [data-theme="dark"] body.empty #hero{background:#111317;color:#f4f5f7}
-[data-theme="dark"] #hero .hNav{background:#111317}[data-theme="dark"] #hero .hLinks button,[data-theme="dark"] #hero .hIcons button{color:#f4f5f7}
+[data-theme="dark"] #hero .hNav{background:#111317}[data-theme="dark"] #hero .hOpen{background:#111317;color:#a7abb3}[data-theme="dark"] #hero .hOpen button:not(.last){background:#22252b;border-color:#3a3e46;color:#f4f5f7}
+@media (max-width:700px){[data-theme="dark"] #hero .hOpen{background:transparent;color:#fff}}[data-theme="dark"] #hero .hLinks button,[data-theme="dark"] #hero .hIcons button{color:#f4f5f7}
 [data-theme="dark"] #hero .hLinks button:hover,[data-theme="dark"] #hero .hIcons button:hover{background:rgba(255,255,255,.1)}
 [data-theme="dark"] #hero .hMenu{background:#171a20;color:#f4f5f7}[data-theme="dark"] #hero .hMenu>button{color:#f4f5f7}[data-theme="dark"] #hero .hMenu>button:hover,[data-theme="dark"] #hero .hMh button{background:#262a33;color:#f4f5f7}
 [data-theme="dark"] #hero .hFoot{color:#a7abb3}
@@ -1200,7 +1212,7 @@ body.empty #hero{display:block;color:#171a20;padding-bottom:calc(72px + env(safe
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb">PLAN VIEWER <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-03 09:28 판</small></div>
+  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-03 09:43 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -1228,12 +1240,13 @@ body.empty #hero{display:block;color:#171a20;padding-bottom:calc(72px + env(safe
     </div>
   </header>
   <section id="hero" aria-label="시작 화면">
-    <nav class="hNav" aria-label="시작 화면 메뉴"><span class="hLogo">PLAN VIEWER</span>
+    <nav class="hNav" aria-label="시작 화면 메뉴"><span class="hLogo" id="heroLogo">PLAN VIEWER</span>
       <div class="hLinks"><button type="button" data-ha="open">플랜 열기</button><button type="button" data-ha="mail" class="hMailOnly">메일함</button><button type="button" data-ha="help">도움말</button><button type="button" data-ha="set">설정</button></div>
       <div class="hIcons"><button type="button" data-ha="help" aria-label="도움말" title="도움말"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.4 9.6a2.7 2.7 0 1 1 3.9 2.4c-.8.5-1.3 1-1.3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1" fill="currentColor"/></svg></button><button type="button" data-ha="set" aria-label="설정" title="설정 (화면 모드 · 양식)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.8a14 14 0 0 1 0 18.4M12 2.8a14 14 0 0 0 0 18.4M2.8 12h18.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" data-ha="inst" id="heroInst" hidden aria-label="앱 설치" title="앱으로 설치"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v8m0 0l-3.2-3.2M12 15l3.2-3.2M8 17.2h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="hMenuB" id="heroMenuB" aria-expanded="false" aria-controls="heroMenu">메뉴</button></div></nav>
     <div class="hMenu" id="heroMenu" hidden><div class="hMh"><b>메뉴</b><button type="button" id="heroMenuX" aria-label="닫기">×</button></div>
       <button type="button" data-ha="open">플랜 열기</button><button type="button" data-ha="mail" class="hMailOnly">메일함</button><button type="button" data-ha="help">도움말</button><button type="button" data-ha="set">설정</button><button type="button" data-ha="inst" class="hInstOnly">앱 설치</button></div>
+    <div class="hOpen" id="heroOpen" hidden aria-label="열어 둔 플랜"></div>
     <div class="hStage" id="heroStage">
       <div class="hSlide s1 on"><div class="hArt"><svg viewBox="0 0 1200 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><linearGradient id="sgH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4868"/><stop offset="1" stop-color="#1a2236"/></linearGradient><linearGradient id="sgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5dbe6"/></linearGradient><linearGradient id="sgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="sgM"><rect x="0" y="284" width="1200" height="76" fill="url(#sgR)"/></mask></defs><g id="sgS"><path d="M132 214 H1010 L1092 214 L1050 282 H176 Q140 282 134 250 Z" fill="url(#sgH)" stroke="#55648a" stroke-width="1.2"/><path d="M150 268 H1067 L1050 282 H176 Q156 282 150 268 Z" fill="#b8323f"/><rect x="196" y="118" width="84" height="96" rx="2" fill="url(#sgW)"/><rect x="186" y="104" width="104" height="16" rx="2" fill="#f6f8fb"/><rect x="196" y="110" width="84" height="4" fill="#2c3a55"/><rect x="204" y="132" width="68" height="3" fill="#aab4c4"/><rect x="204" y="146" width="68" height="3" fill="#aab4c4"/><rect x="204" y="160" width="68" height="3" fill="#aab4c4"/><rect x="204" y="174" width="68" height="3" fill="#aab4c4"/><rect x="204" y="188" width="68" height="3" fill="#aab4c4"/><rect x="228" y="72" width="22" height="34" rx="2" fill="#3a4766"/><rect x="228" y="80" width="22" height="7" fill="#b8323f"/><path d="M239 72 V52" stroke="#6b7896" stroke-width="2"/><path d="M1040 214 V170" stroke="#6b7896" stroke-width="2"/><rect x="318.0" y="199.4" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="318.0" y="184.8" width="30" height="13" rx="1.2" fill="#6fa8ff"/><rect x="318.0" y="170.2" width="30" height="13" rx="1.2" fill="#f2c94c"/><rect x="351.4" y="199.4" width="30" height="13" rx="1.2" fill="#2dbdb0"/><rect x="351.4" y="184.8" width="30" height="13" rx="1.2" fill="#d9dde5"/><rect x="351.4" y="170.2" width="30" height="13" rx="1.2" fill="#f2994a"/><rect x="351.4" y="155.6" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="384.8" y="199.4" width="30" height="13" rx="1.2" fill="#9b7fe8"/><rect x="384.8" y="184.8" width="30" height="13" rx="1.2" fill="#eb5757"/><rect x="384.8" y="170.2" width="30" height="13" rx="1.2" fill="#52b86a"/><rect x="384.8" y="155.6" width="30" height="13" rx="1.2" fill="#2dbdb0"/><rect x="384.8" y="141.0" width="30" height="13" rx="1.2" fill="#d9dde5"/><rect x="418.2" y="199.4" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="418.2" y="184.8" width="30" height="13" rx="1.2" fill="#6fa8ff"/><rect x="418.2" y="170.2" width="30" height="13" rx="1.2" fill="#f2c94c"/><rect x="418.2" y="155.6" width="30" height="13" rx="1.2" fill="#9b7fe8"/><rect x="418.2" y="141.0" width="30" height="13" rx="1.2" fill="#eb5757"/><rect x="451.6" y="199.4" width="30" height="13" rx="1.2" fill="#f2994a"/><rect x="451.6" y="184.8" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="451.6" y="170.2" width="30" height="13" rx="1.2" fill="#6fa8ff"/><rect x="451.6" y="155.6" width="30" height="13" rx="1.2" fill="#f2c94c"/><rect x="451.6" y="141.0" width="30" height="13" rx="1.2" fill="#9b7fe8"/><rect x="451.6" y="126.4" width="30" height="13" rx="1.2" fill="#eb5757"/><rect x="485.0" y="199.4" width="30" height="13" rx="1.2" fill="#52b86a"/><rect x="485.0" y="184.8" width="30" height="13" rx="1.2" fill="#2dbdb0"/><rect x="485.0" y="170.2" width="30" height="13" rx="1.2" fill="#d9dde5"/><rect x="485.0" y="155.6" width="30" height="13" rx="1.2" fill="#f2994a"/><rect x="485.0" y="141.0" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="485.0" y="126.4" width="30" height="13" rx="1.2" fill="#6fa8ff"/><rect x="518.4" y="199.4" width="30" height="13" rx="1.2" fill="#f2c94c"/><rect x="518.4" y="184.8" width="30" height="13" rx="1.2" fill="#9b7fe8"/><rect x="518.4" y="170.2" width="30" height="13" rx="1.2" fill="#eb5757"/><rect x="518.4" y="155.6" width="30" height="13" rx="1.2" fill="#52b86a"/><rect x="518.4" y="141.0" width="30" height="13" rx="1.2" fill="#2dbdb0"/><rect x="518.4" y="126.4" width="30" height="13" rx="1.2" fill="#d9dde5"/><rect x="561.8" y="199.4" width="30" height="13" rx="1.2" fill="#f2994a"/><rect x="561.8" y="184.8" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="561.8" y="170.2" width="30" height="13" rx="1.2" fill="#6fa8ff"/><rect x="561.8" y="155.6" width="30" height="13" rx="1.2" fill="#f2c94c"/><rect x="561.8" y="141.0" width="30" height="13" rx="1.2" fill="#9b7fe8"/><rect x="595.2" y="199.4" width="30" height="13" rx="1.2" fill="#d9dde5"/><rect x="595.2" y="184.8" width="30" height="13" rx="1.2" fill="#f2994a"/><rect x="595.2" y="170.2" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="595.2" y="155.6" width="30" height="13" rx="1.2" fill="#6fa8ff"/><rect x="595.2" y="141.0" width="30" height="13" rx="1.2" fill="#f2c94c"/><rect x="595.2" y="126.4" width="30" height="13" rx="1.2" fill="#9b7fe8"/><rect x="628.6" y="199.4" width="30" height="13" rx="1.2" fill="#eb5757"/><rect x="628.6" y="184.8" width="30" height="13" rx="1.2" fill="#52b86a"/><rect x="628.6" y="170.2" width="30" height="13" rx="1.2" fill="#2dbdb0"/><rect x="628.6" y="155.6" width="30" height="13" rx="1.2" fill="#d9dde5"/><rect x="628.6" y="141.0" width="30" height="13" rx="1.2" fill="#f2994a"/><rect x="628.6" y="126.4" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="662.0" y="199.4" width="30" height="13" rx="1.2" fill="#6fa8ff"/><rect x="662.0" y="184.8" width="30" height="13" rx="1.2" fill="#f2c94c"/><rect x="662.0" y="170.2" width="30" height="13" rx="1.2" fill="#9b7fe8"/><rect x="662.0" y="155.6" width="30" height="13" rx="1.2" fill="#eb5757"/><rect x="662.0" y="141.0" width="30" height="13" rx="1.2" fill="#52b86a"/><rect x="695.4" y="199.4" width="30" height="13" rx="1.2" fill="#d9dde5"/><rect x="695.4" y="184.8" width="30" height="13" rx="1.2" fill="#f2994a"/><rect x="695.4" y="170.2" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="695.4" y="155.6" width="30" height="13" rx="1.2" fill="#6fa8ff"/><rect x="695.4" y="141.0" width="30" height="13" rx="1.2" fill="#f2c94c"/><rect x="695.4" y="126.4" width="30" height="13" rx="1.2" fill="#9b7fe8"/><rect x="728.8" y="199.4" width="30" height="13" rx="1.2" fill="#2dbdb0"/><rect x="728.8" y="184.8" width="30" height="13" rx="1.2" fill="#d9dde5"/><rect x="728.8" y="170.2" width="30" height="13" rx="1.2" fill="#f2994a"/><rect x="728.8" y="155.6" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="728.8" y="141.0" width="30" height="13" rx="1.2" fill="#6fa8ff"/><rect x="728.8" y="126.4" width="30" height="13" rx="1.2" fill="#f2c94c"/><rect x="762.2" y="199.4" width="30" height="13" rx="1.2" fill="#9b7fe8"/><rect x="762.2" y="184.8" width="30" height="13" rx="1.2" fill="#eb5757"/><rect x="762.2" y="170.2" width="30" height="13" rx="1.2" fill="#52b86a"/><rect x="762.2" y="155.6" width="30" height="13" rx="1.2" fill="#2dbdb0"/><rect x="762.2" y="141.0" width="30" height="13" rx="1.2" fill="#d9dde5"/><rect x="805.6" y="199.4" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="805.6" y="184.8" width="30" height="13" rx="1.2" fill="#6fa8ff"/><rect x="805.6" y="170.2" width="30" height="13" rx="1.2" fill="#f2c94c"/><rect x="805.6" y="155.6" width="30" height="13" rx="1.2" fill="#9b7fe8"/><rect x="805.6" y="141.0" width="30" height="13" rx="1.2" fill="#eb5757"/><rect x="839.0" y="199.4" width="30" height="13" rx="1.2" fill="#2dbdb0"/><rect x="839.0" y="184.8" width="30" height="13" rx="1.2" fill="#d9dde5"/><rect x="839.0" y="170.2" width="30" height="13" rx="1.2" fill="#f2994a"/><rect x="839.0" y="155.6" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="872.4" y="199.4" width="30" height="13" rx="1.2" fill="#52b86a"/><rect x="872.4" y="184.8" width="30" height="13" rx="1.2" fill="#2dbdb0"/><rect x="872.4" y="170.2" width="30" height="13" rx="1.2" fill="#d9dde5"/><rect x="872.4" y="155.6" width="30" height="13" rx="1.2" fill="#f2994a"/><rect x="872.4" y="141.0" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="905.8" y="199.4" width="30" height="13" rx="1.2" fill="#f2c94c"/><rect x="905.8" y="184.8" width="30" height="13" rx="1.2" fill="#9b7fe8"/><rect x="905.8" y="170.2" width="30" height="13" rx="1.2" fill="#eb5757"/><rect x="905.8" y="155.6" width="30" height="13" rx="1.2" fill="#52b86a"/><rect x="939.2" y="199.4" width="30" height="13" rx="1.2" fill="#f2994a"/><rect x="939.2" y="184.8" width="30" height="13" rx="1.2" fill="#3b5bd9"/><rect x="939.2" y="170.2" width="30" height="13" rx="1.2" fill="#6fa8ff"/><rect x="972.6" y="199.4" width="30" height="13" rx="1.2" fill="#52b86a"/><rect x="972.6" y="184.8" width="30" height="13" rx="1.2" fill="#2dbdb0"/><rect x="972.6" y="170.2" width="30" height="13" rx="1.2" fill="#d9dde5"/></g><g mask="url(#sgM)"><use href="#sgS" transform="translate(0,568) scale(1,-1)"/></g><rect x="60" y="283" width="1080" height="1.5" fill="#ff4d5a" opacity=".85"/></svg></div><div class="hCap"><h1>PLAN VIEWER</h1><div class="hBtns"><button type="button" class="hb1" data-ha="open">IMPORT PLAN</button><button type="button" class="hb2" data-ha="help">자세히 알아보기</button></div></div></div>
       <div class="hSlide s2"><div class="hArt"><svg viewBox="0 0 738 466" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="134" y="10" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="181" y="10" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="228" y="10" width="44" height="30" rx="2" fill="#eb5757"/><rect x="275" y="10" width="44" height="30" rx="2" fill="#eb5757"/><rect x="322" y="10" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="416" y="10" width="44" height="30" rx="2" fill="#f2994a"/><rect x="463" y="10" width="44" height="30" rx="2" fill="#f2994a"/><rect x="510" y="10" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="557" y="10" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="87" y="43" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="134" y="43" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="181" y="43" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="228" y="43" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="275" y="43" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="369" y="43" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="416" y="43" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="463" y="43" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="510" y="43" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="557" y="43" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="604" y="43" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="40" y="76" width="44" height="30" rx="2" fill="#f2994a"/><rect x="87" y="76" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="134" y="76" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="181" y="76" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="228" y="76" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="322" y="76" width="44" height="30" rx="2" fill="#52b86a"/><rect x="369" y="76" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="416" y="76" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="463" y="76" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="510" y="76" width="44" height="30" rx="2" fill="#eb5757"/><rect x="557" y="76" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="604" y="76" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="651" y="76" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="40" y="109" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="87" y="109" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="134" y="109" width="44" height="30" rx="2" fill="#52b86a"/><rect x="181" y="109" width="44" height="30" rx="2" fill="#52b86a"/><rect x="275" y="109" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="322" y="109" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="369" y="109" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="416" y="109" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="463" y="109" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="510" y="109" width="44" height="30" rx="2" fill="#eb5757"/><rect x="557" y="109" width="44" height="30" rx="2" fill="#eb5757"/><rect x="604" y="109" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="651" y="109" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="40" y="142" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="87" y="142" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="134" y="142" width="44" height="30" rx="2" fill="#eb5757"/><rect x="228" y="142" width="44" height="30" rx="2" fill="#eb5757"/><rect x="275" y="142" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="322" y="142" width="44" height="30" rx="2" fill="#eb5757"/><rect x="369" y="142" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="416" y="142" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="463" y="142" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="510" y="142" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="557" y="142" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="604" y="142" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="651" y="142" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="40" y="175" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="87" y="175" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="134" y="175" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="181" y="175" width="44" height="30" rx="2" fill="#eb5757"/><rect x="228" y="175" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="275" y="175" width="44" height="30" rx="2" fill="#f2994a"/><rect x="322" y="175" width="44" height="30" rx="2" fill="#f2994a"/><rect x="369" y="175" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="416" y="175" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="463" y="175" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="510" y="175" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="557" y="175" width="44" height="30" rx="2" fill="#52b86a"/><rect x="604" y="175" width="44" height="30" rx="2" fill="#52b86a"/><rect x="651" y="175" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="30" y="216" width="678" height="5" rx="2" fill="#8f98ab"/><rect x="40" y="230" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="87" y="230" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="134" y="230" width="44" height="30" rx="2" fill="#eb5757"/><rect x="181" y="230" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="228" y="230" width="44" height="30" rx="2" fill="#f2994a"/><rect x="275" y="230" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="322" y="230" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="369" y="230" width="44" height="30" rx="2" fill="#52b86a"/><rect x="416" y="230" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="463" y="230" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="510" y="230" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="557" y="230" width="44" height="30" rx="2" fill="#eb5757"/><rect x="604" y="230" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="651" y="230" width="44" height="30" rx="2" fill="#f2994a"/><rect x="40" y="263" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="87" y="263" width="44" height="30" rx="2" fill="#f2994a"/><rect x="134" y="263" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="181" y="263" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="228" y="263" width="44" height="30" rx="2" fill="#52b86a"/><rect x="275" y="263" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="322" y="263" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="369" y="263" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="416" y="263" width="44" height="30" rx="2" fill="#eb5757"/><rect x="463" y="263" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="510" y="263" width="44" height="30" rx="2" fill="#f2994a"/><rect x="557" y="263" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="604" y="263" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="651" y="263" width="44" height="30" rx="2" fill="#52b86a"/><rect x="87" y="296" width="44" height="30" rx="2" fill="#52b86a"/><rect x="134" y="296" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="181" y="296" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="228" y="296" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="275" y="296" width="44" height="30" rx="2" fill="#eb5757"/><rect x="322" y="296" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="369" y="296" width="44" height="30" rx="2" fill="#f2994a"/><rect x="416" y="296" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="463" y="296" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="510" y="296" width="44" height="30" rx="2" fill="#52b86a"/><rect x="557" y="296" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="604" y="296" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="134" y="329" width="44" height="30" rx="2" fill="#eb5757"/><rect x="181" y="329" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="228" y="329" width="44" height="30" rx="2" fill="#f2994a"/><rect x="275" y="329" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="322" y="329" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="369" y="329" width="44" height="30" rx="2" fill="#52b86a"/><rect x="416" y="329" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="463" y="329" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="510" y="329" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="557" y="329" width="44" height="30" rx="2" fill="#eb5757"/><rect x="181" y="362" width="44" height="30" rx="2" fill="#9b7fe8"/><rect x="228" y="362" width="44" height="30" rx="2" fill="#52b86a"/><rect x="275" y="362" width="44" height="30" rx="2" fill="#d9dde5"/><rect x="322" y="362" width="44" height="30" rx="2" fill="#3b5bd9"/><rect x="369" y="362" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="416" y="362" width="44" height="30" rx="2" fill="#eb5757"/><rect x="463" y="362" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="510" y="362" width="44" height="30" rx="2" fill="#f2994a"/><rect x="228" y="395" width="44" height="30" rx="2" fill="#f2c94c"/><rect x="275" y="395" width="44" height="30" rx="2" fill="#eb5757"/><rect x="322" y="395" width="44" height="30" rx="2" fill="#2dbdb0"/><rect x="369" y="395" width="44" height="30" rx="2" fill="#f2994a"/><rect x="416" y="395" width="44" height="30" rx="2" fill="#6fa8ff"/><rect x="463" y="395" width="44" height="30" rx="2" fill="#9b7fe8"/></svg></div><div class="hCap"><h1>BAY PLAN</h1><div class="hBtns"><button type="button" class="hb1" data-ha="open">플랜 열기</button><button type="button" class="hb2" data-ha="help">단축키 보기</button></div></div></div>
@@ -1263,7 +1276,7 @@ body.empty #hero{display:block;color:#171a20;padding-bottom:calc(72px + env(safe
   <section class="win" id="v3" hidden aria-label="VESSEL VIEW">
     <div class="tb"><span id="v3T">VESSEL VIEW</span><small id="v3Hint">끌어서 돌리기 · 휠로 확대 · 컨테이너를 누르면 지정 (Ctrl = 여러 개) · 베이 번호를 누르면 Bay Plan</small><span class="sp"></span>
       <span class="seg" id="v3M" role="group" aria-label="보는 방법"><button type="button" data-vm="3d" title="돌려 볼 수 있는 입체 그림">입체</button><button type="button" data-vm="side" title="옆에서 본 그림 (선수가 오른쪽)">옆모습</button><button type="button" data-vm="top" title="위에서 본 그림 (위쪽이 좌현)">윗모습</button><button type="button" data-vm="both" title="옆모습과 윗모습을 위아래로 같이">옆 + 윗</button></span>
-      <span id="v3Bn" hidden><button type="button" id="v3Bp" title="선미 쪽 베이로" aria-label="선미 쪽 베이로">◀</button><b id="v3Bt"></b><button type="button" id="v3Bx" title="선수 쪽 베이로" aria-label="선수 쪽 베이로">▶</button><button type="button" id="v3Bu" title="방금 한 싣기 · 옮기기를 되돌려요 (Alt + 3)">되돌리기</button><button type="button" id="v3B2" title="이 베이의 Bay Plan(2D)을 띄워요">Bay Plan</button></span>
+      <span id="v3Bn" hidden><button type="button" id="v3Bp" title="선미 쪽 베이로" aria-label="선미 쪽 베이로">◀</button><b id="v3Bt"></b><button type="button" id="v3Bx" title="선수 쪽 베이로" aria-label="선수 쪽 베이로">▶</button><button type="button" id="v3Bu" title="방금 한 싣기 · 옮기기를 되돌려요 (Alt + 3)">되돌리기</button><button type="button" id="v3An" aria-pressed="true" title="싣고 내릴 때 컨테이너가 크레인에 매달려 들어오고 나가는 움직임을 보여 줘요. 끄면 바로 바뀌어요">움직임</button><button type="button" id="v3B2" title="이 베이의 Bay Plan(2D)을 띄워요">Bay Plan</button></span>
       <button type="button" id="v3P" aria-pressed="false" title="베이 하나만 크게 입체로 띄워서 싣고 옮겨요. 지금 실을 수 있는 빈 칸이 초록 상자로 보여요">베이 3D 플래닝</button>
       <button type="button" id="v3S" aria-pressed="true" title="햇빛 · 그림자 · 물결이 있는 입체 그림으로 보여 줘요. 끄면 예전의 단순한 그림이에요">입체 음영</button>
       <button type="button" id="v3H" aria-pressed="false" title="선체를 비쳐 보이게 해서 홀드 안 컨테이너를 봐요">홀드 보기</button>
@@ -2753,15 +2766,29 @@ function loadBytes(u,name){   // 바이트를 1:1 글자로 읽어야 저장할 
 var ZW=window.__INBOX__?"\u200B":"";   // PC 설치판 창 표시(제목 끝의 안 보이는 글자): 실행 파일이 이 창을 찾아 다음 파일을 넘겨줌
 var TABS=[],CUR=-1,TKEYS=["plan","name","example","filter","q","sel","open","ship","shipBad","pick","lines","orig","eol","plan0","p0","undo","mod","saved","raw","ll","sft"];
 function tabSave(){if(CUR<0||!st.plan)return;var o={};TKEYS.forEach(function(k){o[k]=st[k]});TABS[CUR]=o}
-function tabDraw(){var t=$("tabs");t.hidden=TABS.length<2;if(t.hidden){t.innerHTML="";return}
+function tabDraw(){homeDraw();var t=$("tabs");t.hidden=TABS.length<2;if(t.hidden){t.innerHTML="";return}
   t.innerHTML=TABS.map(function(T,i){var S=i===CUR?st:T,nm=((S.ship?S.ship+" ":"")+((S.plan&&S.plan.voy)||"")).trim()||S.name||"플랜";
     return '<span class="tab'+(i===CUR?' on':'')+'"><button type="button" class="tn" role="tab" aria-selected="'+(i===CUR)+'" data-tab="'+i+'" title="'+esc(S.name||"")+'">'+esc(nm)+'<small>'+(S.plan?S.plan.boxes.length+"개":"")+'</small></button>'+
       '<button type="button" class="tx" data-tabx="'+i+'" aria-label="'+esc(nm)+' 닫기" title="이 플랜 닫기">×</button></span>'}).join("")}
 function tabShow(){   // st 가 바뀐 뒤 화면 맞추기
   $("q").value=st.q||"";$("sheet").hidden=true;sumReset();document.title=(st.name||"").replace(/\.(asc|edi)$/i,"")+" · PLAN VIEWER"+ZW;
   $("note").hidden=true;LAYSET=false;LAYOUT="wrap";$("lay").value="wrap";render();autoFit();tabDraw()}
-function tabGo(i){if(i===CUR||!TABS[i])return;tabSave();CUR=i;var T=TABS[i];TKEYS.forEach(function(k){st[k]=T[k]});st.sel=-1;tabShow()}
-function tabStep(d){if(TABS.length<2)return;tabGo((CUR+d+TABS.length)%TABS.length)}
+function tabGo(i){if(i===CUR||!TABS[i])return;tabSave();CUR=i;document.body.classList.remove("empty");var T=TABS[i];TKEYS.forEach(function(k){st[k]=T[k]});st.sel=-1;tabShow()}
+function tabStep(d){if(CUR<0)return homeBack();if(TABS.length<2)return;tabGo((CUR+d+TABS.length)%TABS.length)}
+// ---------- 시작 화면으로: 윗줄의 PLAN VIEWER 를 누르면 열어 둔 플랜(탭)은 그대로 두고 시작 화면을 보여 줌 ----------
+// 보이던 플랜을 탭에 떠 두고(tabSave) st 를 비움 = 플랜을 하나도 안 연 처음 상태와 같음(CUR=-1). 다른 점은 TABS 가 남아 있다는 것뿐.
+// 돌아오기: 시작 화면의 «열어 둔 플랜» 줄 · 시작 화면의 PLAN VIEWER 글자(마지막에 보던 플랜) → tabGo. 새 플랜을 열면 탭이 하나 더 생김(load).
+var HOME={last:-1};
+function goHome(){if(window.__STATIC__||CUR<0||!st.plan)return;
+  mnShut();tabSave();HOME.last=CUR;CUR=-1;
+  TKEYS.forEach(function(k){st[k]=null});st.pick=[];st.undo=[];st.sel=-1;st.name="";st.ship="";document.body.classList.add("empty");
+  document.title="PLAN VIEWER MADE BY JUNJAE"+ZW;$("note").hidden=true;$("sheet").hidden=true;$("v3").hidden=true;tabDraw();window.scrollTo(0,0)}
+function homeBack(i){if(CUR>=0||!TABS.length)return;if(i==null||!TABS[i])i=TABS[HOME.last]?HOME.last:TABS.length-1;tabGo(i)}
+function homeDraw(){var b=$("heroOpen"),H=$("hero");if(!b||!H)return;var on=CUR<0&&TABS.length>0;b.hidden=!on;H.classList.toggle("back",on);
+  var L=$("heroLogo");if(L)L.title=on?"보던 플랜으로 돌아가기":"";if(!on){b.innerHTML="";return}
+  var last=TABS[HOME.last]?HOME.last:TABS.length-1;
+  b.innerHTML="<b>열어 둔 플랜</b>"+TABS.map(function(T,i){var nm=((T.ship?T.ship+" ":"")+((T.plan&&T.plan.voy)||"")).trim()||T.name||"플랜";
+    return '<button type="button" data-hb="'+i+'" class="'+(i===last?"last":"")+'" title="'+esc(T.name||"")+' — 이 플랜으로 돌아가기">'+esc(nm)+'<small>'+(T.plan?T.plan.boxes.length+"개":"")+'</small></button>'}).join("")}
 var TABX=-1;
 function tabClose(i){
   var S=i===CUR?st:TABS[i],dirty=0;if(S.lines)for(var k=0;k<S.lines.length;k++)if(S.lines[k]!==S.orig[k])dirty++;
@@ -2840,12 +2867,15 @@ function heroSync(){var H=$("hero");if(!H)return;var nm=$("mailBtn").hidden,ni=$
     if(b.id==="heroMenuB"){menu(true);return}if(b.id==="heroMenuX"){menu(false);return}
     if(b.dataset.hd){heroGo(HERO.i+(+b.dataset.hd));heroAuto();return}
     if(b.dataset.hs){heroGo(+b.dataset.hs);heroAuto();return}
+    if(b.dataset.hb){homeBack(+b.dataset.hb);return}
     var a=b.dataset.ha;if(!a)return;menu(false);
     var t={open:"openBtn",mail:"mailBtn",help:"helpBtn",set:"setBtn",inst:"instBtn"}[a];if(t&&$(t))$(t).click()});
   H.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("heroMenu").hidden){e.stopPropagation();menu(false)}});
   var St=$("heroStage");St.addEventListener("mouseenter",function(){HERO.hold=true});St.addEventListener("mouseleave",function(){HERO.hold=false});
   var x0=null;St.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
   St.addEventListener("touchend",function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>44){heroGo(HERO.i+(dx<0?1:-1));heroAuto()}},{passive:true});
+  $("heroLogo").addEventListener("click",function(){homeBack()});
+  var hb=$("homeBtn");hb.addEventListener("click",goHome);hb.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();goHome()}});
   heroGo(0);heroAuto()})();
 (function(){
   MN.forEach(function(m){var b=m.querySelector(".mnb"),p=m.querySelector(".mnp");
@@ -5136,24 +5166,55 @@ function v3Bay(h){
       if(!dead&&!(ok&&can))return;   // 밑이 빈 칸 등은 그리지 않음 — 지금 실을 수 있는 칸(초록)과 OOG 때문에 못 쓰는 칸(빨강)만
       if(ok)nOk++;
       cells.push({ghost:1,ok:ok,dead:dead,why:dead?(dz?dz.join(" / "):why):"",s40:held.size===40||(held.size!==20&&!!w20&&!w40),x0:xr[0]+0.14,x1:xr[1]-0.14,y:yc,z:z,hh:2.45,bay:y,row:r,tier:t,pid:pp.id,hold:hd})})})});
+  // 움직임용 이름표(k): 자리가 바뀌어도 같은 컨테이너임을 알아보는 값 — ASC 줄에서 자리 칸(앞 6 글자)을 뺀 나머지. 줄 번호는 새 줄이 끼어들면 밀려서 못 씀
+  var KI={},KN={};cells.forEach(function(c){if(c.ghost)return;var b=st.plan.boxes[c.i];if(!b)return;
+    if(KI[c.i]==null){var ks=st.lines&&b.li!=null?"R"+String(st.lines[b.li]||"").slice(6):"C"+(b.cntr||[b.type,b.pol,b.pod,b.kg,b.size].join("/"));KN[ks]=(KN[ks]||0)+1;KI[c.i]=ks+(KN[ks]>1?"#"+KN[ks]:"")}
+    c.k=KI[c.i]});
   var hb=Math.min(M.hb,ymax+CW/2+1.3);
   return {h:h,p:p,name:v3BayName(h),cells:cells,ext:ext,X:X,rs:rs,tH:tH,tD:tD,x0:-0.7,x1:2*CL+GAP+0.7,hb:hb,zC:zC,zD:zD,zT:zD+nD*PT+0.3,nH:nH,CW:CW,zOf:zOf,yOf:yOf,held:held,can:can,nOk:nOk,has:{f:!!Pf,a:!!Pa}}}
+// ---------- 싣고 내리는 움직임 (베이 3D 플래닝) ----------
+// 플랜이 바뀔 때마다(v3Build) 이 베이의 직전 모습(V3.snap)과 견주어: 새로 생긴 컨테이너 = 위에서 내려옴, 없어진 것 = 위로 들려 나감, 자리만 바뀐 것 = 들려서 옮겨 감.
+// 그림만 그렇게 보일 뿐 플랜은 이미 바뀐 뒤라 움직이는 동안에도 바로 다음 것을 누를 수 있음. 2D 에서 싣거나 되돌리기(Alt + 3)를 해도 같음.
+// 한 번에 많이 바뀌면(24 개 넘게) · '움직임 줄이기' 설정인 기기 · [움직임] 버튼을 끄면 움직임 없이 바로 바뀜.
+try{V3.anim=localStorage.getItem("ascV3Anim")!=="0"}catch(_){V3.anim=true}
+function v3Snap(B){var S={k:st.name+"|"+B.h+"|"+(st.ship||""),m:{}},bx=st.plan.boxes;
+  B.cells.forEach(function(c){if(c.ghost||!c.k)return;var e=S.m[c.k];
+    if(!e){var b=bx[c.i]||{},x=B.ext[c.i]||c;e=S.m[c.k]={cells:[],x0:x.x0,x1:x.x1,y:x.y,z:x.z,lb:{pod:b.pod,kg:b.kg,cntr:b.cntr}}}
+    e.cells.push(c)});return S}
+function v3AnimDiff(A,N){
+  if(!A||!N||A.k!==N.k||V3.still||!V3.anim)return null;
+  var outs=[],ins=[],mvs=[],k,far=function(u,v){return Math.abs(u-v)>0.01};
+  for(k in A.m){var a=A.m[k],n=N.m[k];if(!n)outs.push(a);else if(far(a.x0,n.x0)||far(a.x1,n.x1)||far(a.y,n.y)||far(a.z,n.z))mvs.push({k:k,dx:a.x0-n.x0,dy:a.y-n.y,dz:a.z-n.z,z:n.z})}
+  for(k in N.m)if(!A.m[k])ins.push({k:k,z:N.m[k].z});
+  var tot=outs.length+ins.length+mvs.length;if(!tot||tot>24)return null;
+  var ST=tot>8?30:70,AN={k:N.k,t0:performance.now(),ins:{},mvs:{},outs:[],end:0},base=outs.length?240:0;
+  outs.sort(function(u,v){return v.z-u.z}).forEach(function(o,j){   // 위에 있는 것부터 들려 나감
+    AN.outs.push({d:j*ST,dur:460,cells:o.cells.map(function(c){var q={};for(var f in c)q[f]=c[f];q.lb=o.lb;q.i=-1;return q})});AN.end=Math.max(AN.end,j*ST+460)});
+  mvs.sort(function(u,v){return u.z-v.z}).forEach(function(m,j){AN.mvs[m.k]={d:base+j*ST,dur:880,dx:m.dx,dy:m.dy,dz:m.dz};AN.end=Math.max(AN.end,base+j*ST+880)});
+  ins.sort(function(u,v){return u.z-v.z}).forEach(function(m,j){AN.ins[m.k]={d:base+j*ST,dur:540};AN.end=Math.max(AN.end,base+j*ST+540)});   // 아래 단부터 내려앉음
+  return AN}
+function v3AnimRun(){cancelAnimationFrame(V3.raf);
+  (function step(){var A=V3.an;if(!A)return;
+    if($("v3").hidden||!v3BayOn()){V3.an=null;return}
+    if(performance.now()-A.t0>=A.end){V3.an=null;v3Draw();return}
+    v3Draw();V3.raf=requestAnimationFrame(step)})()}
 function v3BayDraw(){
   var B=V3.B,cv=$("v3C");if(!B)return;$("v3G").hidden=true;
   var dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
   var g=cv.getContext("2d"),a=V3.yaw,p=V3.pit,ca=Math.cos(a),sa=Math.sin(a),cp=Math.cos(p),sp=Math.sin(p),dark=document.documentElement.getAttribute("data-theme")==="dark";
   var cx=(B.x0+B.x1)/2,cz=B.zT/2,mn=[1e9,1e9],mx=[-1e9,-1e9];
+  var AN=V3.an&&V3.an.k===st.name+"|"+B.h+"|"+(st.ship||"")?V3.an:null,nowA=AN?performance.now()-AN.t0:0,late=[],zTop=B.zT+2.4,GA=1;   // 움직이는 중인 컨테이너 (v3AnimDiff)
   function p0(x,y,z){x-=cx;z-=cz;return [x*ca-y*sa,-((x*sa+y*ca)*sp+z*cp)]}
   [B.x0,B.x1].forEach(function(x){[-B.hb,B.hb].forEach(function(y){[0,B.zT].forEach(function(z){var q=p0(x,y,z);mn[0]=Math.min(mn[0],q[0]);mn[1]=Math.min(mn[1],q[1]);mx[0]=Math.max(mx[0],q[0]);mx[1]=Math.max(mx[1],q[1])})})});
   var sc=Math.max(1,Math.min((w-Math.min(170,w*0.2))/(mx[0]-mn[0]),(h-96)/(mx[1]-mn[1])))*(V3.bz||1),ox=w/2-(mn[0]+mx[0])/2*sc,oy=h/2+22-(mn[1]+mx[1])/2*sc;
   function pr(x,y,z){var q=p0(x,y,z);return [ox+q[0]*sc,oy+q[1]*sc]}
   function near(x,y,z){x-=cx;return -(x*sa+y*ca)*cp+z*sp}
   function poly(pts,fill,stroke,al){g.beginPath();pts.forEach(function(q,i){if(i)g.lineTo(q[0],q[1]);else g.moveTo(q[0],q[1])});g.closePath();
-    if(al!=null)g.globalAlpha=al;if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.stroke()}g.globalAlpha=1}
+    g.globalAlpha=(al!=null?al:1)*GA;if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.stroke()}g.globalAlpha=1}
   function rgb(c){c=String(c||"#999999");if(c.length===4)c="#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return [parseInt(c.substr(1,2),16)||0,parseInt(c.substr(3,2),16)||0,parseInt(c.substr(5,2),16)||0]}
   function shade(c,f){var q=rgb(c);return "rgb("+Math.round(q[0]*f)+","+Math.round(q[1]*f)+","+Math.round(q[2]*f)+")"}
   function inkOf(c,f){var q=rgb(c);return (q[0]*0.299+q[1]*0.587+q[2]*0.114)*f>140?"#111":"#fff"}
-  function txt(t,q,col,px,bold){g.font=(bold?"bold ":"")+px.toFixed(1)+"px Arial";g.textAlign="center";g.textBaseline="middle";g.fillStyle=col;g.fillText(t,q[0],q[1])}
+  function txt(t,q,col,px,bold){g.font=(bold?"bold ":"")+px.toFixed(1)+"px Arial";g.textAlign="center";g.textBaseline="middle";g.fillStyle=col;g.globalAlpha=GA;g.fillText(t,q[0],q[1]);g.globalAlpha=1}
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);g.lineJoin="round";g.lineWidth=0.6;g.setLineDash([]);V3.faces=[];
   var xs=sa<0?1:0,ys=ca<0?1:0,CWh=B.CW*0.94/2,HUL=(V3.M&&V3.M.lk&&V3.M.lk.hull)||"#a8262b",ink=dark?"#e8edf5":"#10254a";
   var yF=ca>0?B.hb:-B.hb,yN=-yF,xN=xs?B.x1:B.x0,xF=xs?B.x0:B.x1,zK=0.15,zDk=B.zC+0.2;
@@ -5165,19 +5226,30 @@ function v3BayDraw(){
     poly([pr(B.x0,-B.hb,zK),pr(B.x1,-B.hb,zK),pr(B.x1,B.hb,zK),pr(B.x0,B.hb,zK)],dark?"#3a424e":"#c3cbd5","rgba(0,0,0,.35)");
     poly([pr(B.x0,yF,zK),pr(B.x1,yF,zK),pr(B.x1,yF,zDk),pr(B.x0,yF,zDk)],shade(HUL,0.85),"rgba(0,0,0,.4)",0.6);
     poly([pr(xF,-B.hb,zK),pr(xF,B.hb,zK),pr(xF,B.hb,zDk),pr(xF,-B.hb,zDk)],dark?"#4a5361":"#aab3be","rgba(0,0,0,.3)",0.55)}
-  function box(c){var F=faces3(c,CWh),ln="rgba(0,0,0,.6)",b=st.plan.boxes[c.i];
+  function sm(q){q=q<0?0:q>1?1:q;return q*q*(3-2*q)}
+  function anOf(c){if(!AN||!c.k)return null;var m=AN.ins[c.k],q;   // 이 컨테이너가 지금 제자리에서 얼마나 떨어져 있나. null = 제자리, hide = 아직 안 나타남
+    if(m){q=(nowA-m.d)/m.dur;if(q>=1)return null;if(q<=0)return {hide:1};return {dx:0,dy:0,dz:(zTop-c.z)*Math.pow(1-q,3),al:Math.min(1,q*5)}}
+    m=AN.mvs[c.k];if(m){q=(nowA-m.d)/m.dur;if(q>=1)return null;if(q<0)q=0;   // 들어 올리기 30% → 옆으로 40% → 내려놓기 30%
+      var z0=c.z+m.dz,zt=Math.max(zTop,z0+1),s=1-sm((q-0.3)/0.4),zc=q<0.3?z0+(zt-z0)*sm(q/0.3):q<0.7?zt:zt+(c.z-zt)*sm((q-0.7)/0.3);
+      return {dx:m.dx*s,dy:m.dy*s,dz:zc-c.z,al:1}}
+    return null}
+  function sh(c,a){var o={},f;for(f in c)o[f]=c[f];o.x0+=a.dx;o.x1+=a.dx;o.y+=a.dy;o.z+=a.dz;return o}
+  function put(c){var a=anOf(c);if(!a)return box(c);if(a.hide)return;
+    if(!a.dx&&!a.dy&&a.dz<c.hh*0.3){GA=a.al;box(sh(c,a),1);GA=1;return}   // 거의 내려앉았으면 제 차례에 그림(앞 컨테이너에 가려지게)
+    late.push([sh(c,a),a.al,a.dx])}
+  function box(c,nohit){var F=faces3(c,CWh),ln="rgba(0,0,0,.6)",b=c.lb||st.plan.boxes[c.i];
     poly(F[0],shade(c.c,0.74),ln);poly(F[1],shade(c.c,0.88),ln);poly(F[2],c.c,ln);
     if(b){var wx=Math.abs(F[0][1][0]-F[0][0][0]),hx=Math.abs(F[0][3][1]-F[0][0][1]),q=ctr(F[0]);   // 문 쪽 면: 양하항 · 무게, 긴 옆면: 컨테이너 번호 (면이 충분히 클 때만)
       if(wx>30&&hx>22){txt(b.pod,[q[0],q[1]-5.5],inkOf(c.c,0.74),Math.min(12,wx/3.3),1);txt(ton(b.kg),[q[0],q[1]+6.5],inkOf(c.c,0.74),Math.min(11,wx/3.6))}
       var wy=Math.abs(F[1][1][0]-F[1][0][0]);if(c.half!==2&&wy>86&&hx>16&&b.cntr)txt(b.cntr,ctr(F[1]),inkOf(c.c,0.88),10,1)}
-    V3.faces.push([F[0],c.bay,c.i],[F[1],c.bay,c.i],[F[2],c.bay,c.i])}
+    if(!nohit)V3.faces.push([F[0],c.bay,c.i],[F[1],c.bay,c.i],[F[2],c.bay,c.i])}
   function ghost(c){var F=faces3(c,CWh*0.95),G=V3.hovG,hv=!!G&&G.row===c.row&&G.tier===c.tier&&(G.bay===c.bay||(c.s40&&G.s40));
     if(c.ok){g.lineWidth=hv?2:1;F.forEach(function(q){poly(q,hv?"rgba(30,170,80,.55)":"rgba(40,180,90,.15)",hv?"#0a7a36":"rgba(15,120,55,.75)")});g.lineWidth=0.6}
     else{g.setLineDash([4,3]);F.forEach(function(q){poly(q,hv?"rgba(220,40,40,.4)":"rgba(220,40,40,.12)","rgba(190,30,30,.85)")});g.setLineDash([]);
       var t=F[2];g.strokeStyle="rgba(190,30,30,.85)";g.beginPath();g.moveTo(t[0][0],t[0][1]);g.lineTo(t[2][0],t[2][1]);g.moveTo(t[1][0],t[1][1]);g.lineTo(t[3][0],t[3][1]);g.stroke()}
     V3.faces.push([F[0],c.bay,null,c],[F[1],c.bay,null,c],[F[2],c.bay,null,c])}   // [면, 베이, (컨테이너 없음), 빈 칸]
   var cs=B.cells.slice().sort(function(u,v){return near((u.x0+u.x1)/2,u.y,u.z)-near((v.x0+v.x1)/2,v.y,v.z)});
-  cs.forEach(function(c){if(c.hold){if(c.ghost)ghost(c);else box(c)}});
+  cs.forEach(function(c){if(c.hold){if(c.ghost)ghost(c);else put(c)}});
   if(B.nH){poly([pr(B.x0,yN,zK),pr(B.x1,yN,zK),pr(B.x1,yN,zDk),pr(B.x0,yN,zDk)],HUL,"rgba(0,0,0,.5)",0.13);
     poly([pr(xN,-B.hb,zK),pr(xN,B.hb,zK),pr(xN,B.hb,zDk),pr(xN,-B.hb,zDk)],dark?"#8a94a3":"#8a94a3","rgba(0,0,0,.4)",0.08)}
   // 해치 덮개 (홀드가 없는 베이는 갑판)
@@ -5186,7 +5258,18 @@ function v3BayDraw(){
   // 갑판 화물. '갑판 화물 숨기기'(홀드 작업용)를 켜면 윤곽만 흐리게 남기고 눌리지도 않음
   cs.forEach(function(c){if(c.hold)return;
     if(V3.hold){if(!c.ghost)faces3(c,CWh).forEach(function(q){poly(q,c.c,"rgba(0,0,0,.6)",0.1)});return}
-    if(c.ghost)ghost(c);else box(c)});
+    if(c.ghost)ghost(c);else put(c)});
+  // 움직이는 중인 컨테이너: 들려 있는 것은 맨 위에 그림 — 노란 스프레더와 크레인 줄에 매달려서. 들려 나가는 것은 끝에서 흐려짐
+  if(AN){AN.outs.forEach(function(o){var q=(nowA-o.d)/o.dur;if(q>=1)return;if(q<0)q=0;
+      o.cells.forEach(function(c){if(V3.hold&&!c.hold)return;late.push([sh(c,{dx:0,dy:0,dz:(zTop-c.z)*q*q}),1-sm((q-0.55)/0.45),0])})});
+    late.sort(function(u,v){return near((u[0].x0+u[0].x1)/2,u[0].y,u[0].z)-near((v[0].x0+v[0].x1)/2,v[0].y,v[0].z)});
+    late.forEach(function(L){GA=L[1];box(L[0],1);GA=1});
+    late.forEach(function(L){var c=L[0];if(c.half===2)return;   // 40' 는 두 토막으로 그려져 있음 → 스프레더는 한 번만, 전체 길이로
+      var x0=c.x0,x1=c.half===1?B.X[B.p.f][1]-0.1+L[2]:c.x1,z1=c.z+c.hh,C4=[[x0,c.y-CWh],[x1,c.y-CWh],[x1,c.y+CWh],[x0,c.y+CWh]];
+      g.globalAlpha=L[1];g.lineWidth=1;g.strokeStyle=dark?"rgba(225,232,245,.6)":"rgba(25,35,55,.55)";g.beginPath();
+      C4.forEach(function(P){var u=pr(P[0],P[1],z1),v=pr(P[0],P[1],z1+60);g.moveTo(u[0],u[1]);g.lineTo(v[0],v[1])});g.stroke();
+      g.lineWidth=2.6;g.strokeStyle="#f5b800";g.beginPath();C4.forEach(function(P,n){var u=pr(P[0],P[1],z1+0.06);if(n)g.lineTo(u[0],u[1]);else g.moveTo(u[0],u[1])});g.closePath();g.stroke();
+      g.globalAlpha=1;g.lineWidth=0.6})}
   // 지정(빨간 테두리 + 흰 띠) · 마우스가 올라간 컨테이너
   function edge(e,col,lw,fill,dash){var F=faces3(e,CWh);g.lineWidth=lw;g.setLineDash(dash||[]);poly(F[0],null,col);poly(F[1],null,col);poly(F[2],fill,col);g.setLineDash([]);g.lineWidth=0.6}
   for(var k in B.ext){var e=B.ext[k];if(!e.pk)continue;var hid=!e.hold&&V3.hold;edge(e,"#fff",4.6,null);edge(e,"#ff1a1a",2.3,hid?null:"rgba(255,255,255,.32)",hid?[5,4]:null)}
@@ -5211,7 +5294,8 @@ function v3BayDraw(){
   lab(B.name+(PL.mir==="2FA"?"   · 2F/A":""),[14,20],ink,14,"left");
   g.font="bold 12px Arial";var words=s2.split(" "),ln="",ly=41,sc2=B.can&&H.how?(dark?"#7be0a0":"#0a6a30"):sub;   // 좁은 화면에서는 여러 줄로
   words.forEach(function(wd){var t=ln?ln+" "+wd:wd;if(ln&&g.measureText(t).width>w-28){lab(ln,[14,ly],sc2,12,"left");ly+=17;ln=wd;g.font="bold 12px Arial"}else ln=t});
-  if(ln)lab(ln,[14,ly],sc2,12,"left")}
+  if(ln)lab(ln,[14,ly],sc2,12,"left");
+  if(!TOUCH)lab(B.can?"Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정 · 초록 칸 여러 곳에 한꺼번에 놓기":"Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정",[14,ly+17],sub,11,"left")}
 function v3SlotTip(c){var H=V3.B?V3.B.held:{how:""},s="BAY "+pad(c.bay)+"  ·  ROW "+pad(c.row)+"  ·  TIER "+pad(c.tier)+"  ·  ";
   if(!c.ok)return s+"못 쓰는 칸(DEAD) — "+c.why;
   return s+"빈 칸"+(H.how==="mv"?" — 누르면 여기로 옮겨요":H.how==="pal"&&!H.bad?" — 누르면 팔레트로 실어요":H.how==="ll"&&H.n?" — 누르면 로드리스트에서 실어요":"")}
@@ -5246,6 +5330,7 @@ function v3BaySet(h){
   if(h!=null&&!(PANELS["bp"+h+"a"]||PANELS["bp"+h+"f"]))h=null;
   var was=V3.bay!=null;V3.bay=h;V3.hov=null;V3.hovI=null;V3.hovG=null;$("v3Tip").hidden=true;
   V3.B=h!=null?v3Bay(h):null;if(!V3.B)V3.bay=null;V3.sig=v3Sig();V3.seen=st.open;
+  V3.an=null;V3.snap=V3.B?v3Snap(V3.B):null;   // 베이를 바꾸면 그 베이의 지금 모습에서 다시 시작
   v3BayAng(was);v3BayUi();v3Info();v3Draw()}
 function v3BayAuto(){var P,L=v3Hatches(),best=null,n=-1;   // 어느 베이부터: 열어 둔 Bay Plan > 지정한 컨테이너의 베이 > 지난번 베이 > 화물이 가장 많은 베이
   if(st.open&&(P=PANELS[st.open]))return P.p.h;
@@ -5261,9 +5346,11 @@ function v3Tick(){clearTimeout(V3.tm);if($("v3").hidden)return;
 function v3Build(){V3.M=v3Model();$("v3T").textContent="VESSEL VIEW  "+V3.M.name;
   if(V3.hovI!=null&&!V3.M.ext[V3.hovI])V3.hovI=null;
   if(V3.bay!=null){if(st.open&&st.open!==V3.seen&&PANELS[st.open])V3.bay=V3.last=PANELS[st.open].p.h;   // 2D 에서 다른 베이를 열면 3D 도 그 베이로
-    V3.B=v3Bay(V3.bay);V3.hovG=null;V3.sig=v3Sig();if(!V3.B){V3.bay=null;v3BayAng(true)}v3BayUi()}
+    V3.B=v3Bay(V3.bay);V3.hovG=null;V3.sig=v3Sig();if(!V3.B){V3.bay=null;v3BayAng(true)}v3BayUi();
+    var sn=V3.B?v3Snap(V3.B):null,an=V3.mode==="3d"?v3AnimDiff(V3.snap,sn):null;V3.snap=sn;   // 직전 모습과 견주어 움직임을 정함
+    if(an)V3.an=an;else if(V3.an&&(!sn||sn.k!==V3.an.k))V3.an=null}
   V3.seen=st.open;
-  wxLoad(v3Port());v3Info();v3Draw()}
+  wxLoad(v3Port());v3Info();v3Draw();if(V3.an)v3AnimRun()}
 function v3Draw(){
   var M=V3.M,cv=$("v3C");if(!M||$("v3").hidden)return;
   if(V3.mode!=="3d"){$("v3G").hidden=true;return v3Flat()}      // 옆모습 · 윗모습
@@ -5455,6 +5542,40 @@ function v3Info(){var e=$("v3Info"),B=st.plan?st.plan.boxes:[],L=st.pick.map(fun
   var on=V3.bay!=null;
   e.innerHTML=h+(on&&tOn()?'<div class="hn">초록 빈 칸을 누르면 그 자리로 옮겨요</div>':"")+'<div class="bt">'+(L.length===1?'<button type="button" data-vi="bay">Bay Plan 열기</button>':"")+
     (on?"":'<button type="button" data-vi="b3">이 베이 3D 플래닝</button>')+'<button type="button" data-vi="clr">지정 해제</button></div>';e.hidden=false}
+// ---------- 베이 3D 플래닝: 네모로 끌어서 여러 개 ----------
+// General Plan · Bay Plan 의 Ctrl + 끌기와 같은 일을 함 — 여기서는 '네모에 무엇이 걸렸는지'만 정하고 2D 와 같은 함수(plCtrl · plPaint · plLoad · plUnplan · plErase · plUnshift)에 넘김.
+// 네모 안에서 '보이는 것'만 잡음: 네모를 촘촘히 찍어 보며 그 점에서 맨 앞에 보이는 컨테이너 · 초록 칸을 모음(뒤에 가려진 것은 안 잡힘. 가장자리에 살짝 걸친 것은 뺌).
+//  Ctrl + 왼쪽 끌기: 컨테이너가 더 많이 걸리면 그것들을 지정에 더함 / 초록 칸이 더 많이 걸리면 그 칸들에 놓음(지정한 것 옮기기 · 지정이 없으면 팔레트 · 로드리스트로 싣기). 아래 단부터, 무거운 것부터(2D 와 같음)
+//  Ctrl + 오른쪽 끌기: 네모 안 컨테이너의 지정 풀기.   오른쪽 끌기: 팔레트 = 새로 만든 것 지우기 · 로드리스트 = 내리기 · Shift = 쉬프팅 취소 · 보기 = 지정 풀기
+function v3Band(btn,x1,y1,x2,y2,ctrl,shift){
+  if(!st.plan||!v3BayOn())return;
+  var B=st.plan.boxes,w=x2-x1,h=y2-y1,stp=Math.max(3,Math.min(8,Math.sqrt(w*h/2500))),nb={},ng={},gc={},sb=0,sg=0,x,y,f,k;
+  for(y=y1+stp/2;y<y2;y+=stp)for(x=x1+stp/2;x<x2;x+=stp){f=v3Hit(x,y);if(!f)continue;
+    if(f[2]!=null){nb[f[2]]=(nb[f[2]]||0)+1;sb++}
+    else if(f[3]&&f[3].ok){k=f[3].pid+"_"+f[3].row+"_"+f[3].tier;ng[k]=(ng[k]||0)+1;gc[k]=f[3];sg++}}
+  var need=(w/stp)*(h/stp)>=9?2:1,G=[],byP={};
+  var boxes=Object.keys(nb).filter(function(i){return nb[i]>=need}).map(function(i){return B[+i]}).filter(Boolean);
+  Object.keys(ng).forEach(function(q){if(ng[q]<need)return;var c=gc[q],Q=PANELS[c.pid];if(!Q)return;if(!byP[c.pid]){byP[c.pid]={p:Q.p,cells:[]};G.push(byP[c.pid])}byP[c.pid].cells.push({row:c.row,tier:c.tier})});
+  G.forEach(function(g){g.cells.sort(function(a,b){return a.tier-b.tier||a.row-b.row})});
+  if(!boxes.length&&!G.length)return;
+  if(!tOn()){   // 보기 전용 화면: 지정만
+    if(btn===0)boxes.forEach(function(b){if(st.pick.indexOf(b.i)<0)st.pick.push(b.i)});else st.pick=st.pick.filter(function(i){return boxes.indexOf(B[i])<0});
+    st.sel=-1;$("sheet").hidden=true;return render()}
+  if(btn===2){if(!boxes.length)return;
+    if(ctrl||PL.mode==="v"){PL.cp=st.pick.length>0;return plCtrl(2,false,[],boxes,shift,null)}
+    if(PL.mode==="pal")return plErase(plMirBoxes(boxes));
+    if(PL.mode==="ll")return plUnplan(plMirBoxes(boxes));
+    return plUnshift(boxes)}
+  var slots=G.length>0&&sg>sb;
+  if(PL.mode==="sft"&&!st.pick.length){   // Shift 모드: 컨테이너 = 빼내기, 초록 칸 = 다시 싣기
+    if(!slots&&boxes.length)return plUnplan(plMirBoxes(boxes),"쉬프팅으로 빼낸 컨테이너",true);
+    return G.length?plLoad(G):undefined}
+  if(slots){
+    if(st.pick.length){PL.cp=true;return plCtrl(0,false,G,[],shift,null)}
+    if(PL.mode==="pal")return plPaint(G);
+    if(PL.mode==="ll"||PL.mode==="sft")return plLoad(G);
+    return plSay("옮길 컨테이너를 먼저 지정하거나, 위 메뉴에서 로드리스트 · 팔레트를 켜 주세요.",true)}
+  if(boxes.length){PL.cp=st.pick.length>0;plCtrl(0,true,[],boxes,shift,null)}}
 function v3Open(on){if(on==null)on=$("v3").hidden;$("v3").hidden=!on;v3MenuSync();
   if(on){V3.hov=null;$("v3Tip").hidden=true;v3Build();$("v3").scrollIntoView({block:"nearest"});
     V3.still=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);v3Tick()}else clearTimeout(V3.tm)}
@@ -5462,8 +5583,19 @@ function v3Open(on){if(on==null)on=$("v3").hidden;$("v3").hidden=!on;v3MenuSync(
   var cv=$("v3C"),d=null;
   function xy(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
   function tipAt(q){var t=$("v3Tip");t.style.left=Math.max(4,Math.min(q[0]+14,cv.clientWidth-t.offsetWidth-6))+"px";t.style.top=Math.max(4,Math.min(q[1]+14,cv.clientHeight-t.offsetHeight-4))+"px"}   // 그림 밖으로 안 나가게
-  cv.addEventListener("pointerdown",function(e){if(e.button!==0)return;d={x:e.clientX,y:e.clientY,yaw:V3.yaw,pit:V3.pit,mv:false,flat:V3.mode!=="3d"};cv.setPointerCapture(e.pointerId)});
+  // 네모로 끌기(bd): 베이 3D 플래닝에서 Ctrl + 왼쪽 버튼, 또는 오른쪽 버튼. 6px 넘게 끌어야 네모가 생기고, 안 끌고 떼면 평소의 클릭 · 오른쪽 클릭 그대로.
+  var bd=null,band=null,noCtx=0;
+  function bandOff(){if(band){band.remove();band=null}document.body.classList.remove("banding")}
+  cv.addEventListener("pointerdown",function(e){
+    var ct=e.ctrlKey||e.metaKey;bd=null;
+    if(v3BayOn()&&st.plan&&e.pointerType==="mouse"&&((e.button===0&&ct)||e.button===2)){bd={x:e.clientX,y:e.clientY,btn:e.button,ct:ct,sh:e.shiftKey,on:false};if(e.button===2)cv.setPointerCapture(e.pointerId)}
+    if(e.button!==0)return;d={x:e.clientX,y:e.clientY,yaw:V3.yaw,pit:V3.pit,mv:false,flat:V3.mode!=="3d"};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener("pointercancel",function(){bd=null;d=null;bandOff()});
   cv.addEventListener("pointermove",function(e){
+    if(bd){
+      if(!bd.on){if(Math.abs(e.clientX-bd.x)<6&&Math.abs(e.clientY-bd.y)<6)return;bd.on=true;V3.hov=null;V3.hovI=null;V3.hovG=null;$("v3Tip").hidden=true;v3Draw();
+        band=document.createElement("div");band.id="band";band.className=bd.btn===0?"add":(bd.ct||PL.mode==="v"||!tOn()?"off":"del");document.body.appendChild(band);document.body.classList.add("banding")}
+      band.style.left=Math.min(bd.x,e.clientX)+"px";band.style.top=Math.min(bd.y,e.clientY)+"px";band.style.width=Math.abs(e.clientX-bd.x)+"px";band.style.height=Math.abs(e.clientY-bd.y)+"px";e.preventDefault();return}
     if(d&&!d.flat){var dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.mv&&Math.abs(dx)<5&&Math.abs(dy)<5)return;d.mv=true;
       V3.yaw=d.yaw-dx*0.008;V3.pit=Math.max(0.22,Math.min(1.25,d.pit+dy*0.006));V3.hov=null;V3.hovI=null;V3.hovG=null;$("v3Tip").hidden=true;v3Draw();return}
     var q=xy(e),f=v3Hit(q[0],q[1]),bi=f&&f[2]!=null?f[2]:null,b=f&&bi==null?f[1]:null,t=$("v3Tip");   // bi = 컨테이너, b = 베이(해치 덮개 · 베이 번호 · 옆모습/윗모습)
@@ -5474,7 +5606,11 @@ function v3Open(on){if(on==null)on=$("v3").hidden;$("v3").hidden=!on;v3MenuSync(
     cv.classList.toggle("pt",!!f);t.hidden=!f;
     if(f){t.textContent=bi!=null?v3BoxTip(bi):"BAY "+(b<10?"0":"")+b+(V3.mode==="3d"?"  ·  누르면 Bay Plan":"");
       tipAt(q)}});
-  cv.addEventListener("pointerup",function(e){var D=d;d=null;if(!D||D.mv)return;
+  cv.addEventListener("pointerup",function(e){var Bd=bd;bd=null;
+    if(Bd&&Bd.on){d=null;bandOff();if(Bd.btn===2)noCtx=Date.now();
+      var r=cv.getBoundingClientRect(),cl=function(v,m){return Math.max(0,Math.min(m,v))};
+      v3Band(Bd.btn,cl(Math.min(Bd.x,e.clientX)-r.left,r.width),cl(Math.min(Bd.y,e.clientY)-r.top,r.height),cl(Math.max(Bd.x,e.clientX)-r.left,r.width),cl(Math.max(Bd.y,e.clientY)-r.top,r.height),Bd.ct,Bd.sh||e.shiftKey);return}
+    var D=d;d=null;if(!D||D.mv)return;
     var q=xy(e),f=v3Hit(q[0],q[1]);V3.ups=[V3.ups?V3.ups[1]:-1,f&&f[2]!=null?f[2]:-1];if(!f)return;
     if(v3BayOn()){if(f[2]!=null)v3BayBox(f[2],0,e);else if(f[3])v3Put(f[3],e);return}
     if(f[2]!=null)return v3PickBox(f[2],e.ctrlKey||e.metaKey||MULTI);
@@ -5485,6 +5621,7 @@ function v3Open(on){if(on==null)on=$("v3").hidden;$("v3").hidden=!on;v3MenuSync(
     if(!V3.ups||V3.ups[0]!==i)return;   // 두 번 다 같은 컨테이너를 눌렀을 때만 (초록 칸을 두 번 눌러 방금 실린 컨테이너에는 반응하지 않음)
     st.pick=[i];st.open=id;showBox(i);render()});
   cv.addEventListener("contextmenu",function(e){var q=xy(e),f=v3Hit(q[0],q[1]);
+    if(Date.now()-noCtx<500){e.preventDefault();return}   // 오른쪽 버튼으로 네모를 끈 뒤에 따라오는 메뉴는 무시
     if(v3BayOn()){e.preventDefault();if(f&&f[2]!=null)v3BayBox(f[2],2,e);return}
     if(!f||f[2]==null)return;e.preventDefault();
     var k=st.pick.indexOf(f[2]);if(k>=0){st.pick.splice(k,1);unmark(f[2]);render()}});
@@ -5507,6 +5644,12 @@ function v3Open(on){if(on==null)on=$("v3").hidden;$("v3").hidden=!on;v3MenuSync(
   $("v3P").onclick=function(){if(!st.plan)return;if(V3.bay!=null)return v3BaySet(null);var h=v3BayAuto();if(h==null)return;V3.last=h;v3BaySet(h)};
   $("v3Bp").onclick=function(){v3BayStep(1)};$("v3Bx").onclick=function(){v3BayStep(-1)};
   $("v3Bu").onclick=function(){undo()};
+  $("v3An").setAttribute("aria-pressed",!!V3.anim);
+  $("v3An").onclick=function(){V3.anim=!V3.anim;this.setAttribute("aria-pressed",V3.anim);if(!V3.anim&&V3.an){V3.an=null;v3Draw()}try{localStorage.setItem("ascV3Anim",V3.anim?"1":"0")}catch(_){}};
+  // 베이 3D 플래닝을 켜 둔 채 General Plan 의 베이를 누르면 3D 도 그 베이로 넘어감. 누르는 순간(pointerdown)에 먼저 바꿔 둠 → 그 클릭으로 싣거나 내리면 3D 에서 그 움직임이 바로 보임.
+  // 터치는 화면을 미는 동작과 겹쳐서 뺌(터치는 베이를 누르면 Bay Plan 이 열리고, 3D 는 열린 Bay Plan 을 따라감 — v3Build).
+  document.addEventListener("pointerdown",function(e){if(e.pointerType==="touch"||$("v3").hidden||!v3BayOn())return;
+    var mi=e.target.closest&&e.target.closest("#gp .mini"),Pm=mi&&PANELS[mi.dataset.go];if(!Pm||Pm.p.h===V3.bay)return;V3.last=Pm.p.h;v3BaySet(Pm.p.h)},true);
   $("v3B2").onclick=function(){var Pb=PANELS["bp"+V3.bay+"a"]||PANELS["bp"+V3.bay+"f"];if(Pb)openBay(Pb.p.id)};
   // 양옆 화살표: 한 번 누르면 15도, 누르고 있으면 계속 돌아감
   function spin(btn,dir){var t=0;function stop(){clearInterval(t);t=0}
@@ -5559,7 +5702,7 @@ var KEYS=[
   {keys:["더블클릭"],d:"베이를 Bay Plan 창으로 열기"},
   {keys:["VESSEL VIEW"],d:"General Plan 윗줄의 묶음 버튼: General Plan 선체 윤곽 · 선박 그림 창(입체 · 옆모습 · 윗모습) · 베이 3D 플래닝을 켜고 꺼요"},
   {keys:["VESSEL VIEW","클릭"],d:"입체 그림에서 컨테이너 지정 (Ctrl+클릭 = 여러 개, 오른쪽 버튼 = 해제, 더블클릭 = 그 베이의 Bay Plan). 지정은 General Plan · Bay Plan 과 같은 것"},
-  {keys:["베이 3D 플래닝","클릭"],d:"베이 하나를 입체로 띄워 플래닝: 컨테이너를 눌러 지정 → 초록 빈 칸을 누르면 이동 (ROB 는 Shift+클릭). 로드리스트 · 팔레트 모드에서는 초록 칸 = 싣기, 컨테이너에 오른쪽 버튼 = 내리기 · 지우기. 빨간 칸 = OOG 때문에 못 쓰는 칸(DEAD)"},
+  {keys:["베이 3D 플래닝","클릭"],d:"베이 하나를 입체로 띄워 플래닝: 컨테이너를 눌러 지정 → 초록 빈 칸을 누르면 이동 (ROB 는 Shift+클릭). 로드리스트 · 팔레트 모드에서는 초록 칸 = 싣기, 컨테이너에 오른쪽 버튼 = 내리기 · 지우기. 빨간 칸 = OOG 때문에 못 쓰는 칸(DEAD). General Plan 에서 베이를 누르면 3D 도 그 베이로 넘어가요. Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정, 지정한 뒤(또는 로드리스트 · 팔레트에서) 초록 칸 위로 Ctrl + 끌기 = 여러 칸에 한꺼번에 놓기. 오른쪽 버튼 끌기 = 네모 안의 것 내리기 · 지우기"},
   {keys:["←"],or:["→"],d:"Bay Plan 창에서 옆 베이로 넘기기"},
   {keys:["Enter"],d:"찾은 컨테이너의 베이 열기 · 고친 값 반영"},
   {keys:["Esc"],d:"열려 있는 창 닫기"}
