@@ -1153,6 +1153,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
 #hero .hOpen b{font-weight:600;flex:none;margin-right:4px}
 #hero .hOpen button{flex:none;height:32px;padding:0 14px;border:1px solid #d0d1d2;border-radius:4px;background:#f4f4f4;color:#171a20;font-size:13.5px;font-weight:600;transition:background-color .33s ease}
 #hero .hOpen button:hover{background:#e2e3e3}#hero .hOpen button small{font-weight:400;opacity:.75;margin-left:7px}
+#hero .hOpen button.hrx{padding:0 10px;font-weight:400}#hero .hOpen b.hr2{margin-left:10px}
 #hero .hOpen button.last{background:#3e6ae1;border-color:#3e6ae1;color:#fff}#hero .hOpen button.last:hover{background:#3457b1}
 #hero .hNav{position:relative;z-index:6;flex:none;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 48px;background:#fff;animation:tsIn .6s ease backwards}
 #hero .hLogo{font-size:15px;font-weight:800;letter-spacing:.42em;white-space:nowrap}
@@ -1210,7 +1211,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-03 13:50 판</small></div>
+  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-03 13:54 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -1797,6 +1798,7 @@ function render(){
   BAY2P={};ORD.forEach(function(id){var nm=PANELS[id].p.name.match(/\d+/g)||[];nm.forEach(function(n){if(!(+n in BAY2P))BAY2P[+n]=id})});
   var oe=$("ogSum");if(oe){if(OGN.n||OGN.bad)oe.innerHTML='<span>OOG</span><b>'+OGN.n+(OGN.bad?' <small style="color:var(--warn)" title="DEAD 칸에 실렸거나, 폭 · 높이 초과 화물과 겹치는 컨테이너예요. 플랜에서 빨간 테두리로 보여요">✗ 겹침 '+OGN.bad+'</small>':'')+'</b>';else oe.remove()}
   pvSnap(); edDraw(); pickFlag(); if(!$("v3").hidden)v3Build();
+  wsTouch();
 }
 
 function drawWin(){
@@ -2880,7 +2882,7 @@ function loadBytes(u,name){   // 바이트를 1:1 글자로 읽어야 저장할 
 var ZW=window.__INBOX__?"\u200B":"";   // PC 설치판 창 표시(제목 끝의 안 보이는 글자): 실행 파일이 이 창을 찾아 다음 파일을 넘겨줌
 var TABS=[],CUR=-1,TKEYS=["plan","name","example","filter","q","sel","open","ship","shipBad","pick","lines","orig","eol","plan0","p0","undo","mod","saved","raw","ll","sft"];
 function tabSave(){if(CUR<0||!st.plan)return;var o={};TKEYS.forEach(function(k){o[k]=st[k]});TABS[CUR]=o}
-function tabDraw(){homeDraw();var t=$("tabs");t.hidden=TABS.length<2;if(t.hidden){t.innerHTML="";return}
+function tabDraw(){homeDraw();wsTouch();var t=$("tabs");t.hidden=TABS.length<2;if(t.hidden){t.innerHTML="";return}
   t.innerHTML=TABS.map(function(T,i){var S=i===CUR?st:T,nm=((S.ship?S.ship+" ":"")+((S.plan&&S.plan.voy)||"")).trim()||S.name||"플랜";
     if(/ - 이전 \d\d-\d\d \d{4}\.[a-z]+$/i.test(S.name||""))nm+=" · 이전 판";   // 메일함의 «이전 판과 비교»로 연 옛 플랜
     return '<span class="tab'+(i===CUR?' on':'')+'"><button type="button" class="tn" role="tab" aria-selected="'+(i===CUR)+'" data-tab="'+i+'" title="'+esc(S.name||"")+'">'+esc(nm)+'<small>'+(S.plan?S.plan.boxes.length+"개":"")+'</small></button>'+
@@ -2893,17 +2895,81 @@ function tabStep(d){if(CUR<0)return homeBack();if(TABS.length<2)return;tabGo((CU
 // ---------- 시작 화면으로: 윗줄의 PLAN VIEWER 를 누르면 열어 둔 플랜(탭)은 그대로 두고 시작 화면을 보여 줌 ----------
 // 보이던 플랜을 탭에 떠 두고(tabSave) st 를 비움 = 플랜을 하나도 안 연 처음 상태와 같음(CUR=-1). 다른 점은 TABS 가 남아 있다는 것뿐.
 // 돌아오기: 시작 화면의 «열어 둔 플랜» 줄 · 시작 화면의 PLAN VIEWER 글자(마지막에 보던 플랜) → tabGo. 새 플랜을 열면 탭이 하나 더 생김(load).
+// ---------- 작업 저장: 열어 둔 플랜과 고친 내용을 이 기기에 적어 둠 (폰에서 다른 앱에 다녀오면 브라우저가 페이지를 새로 여는 일이 잦음) ----------
+// 적는 것: 탭마다 원본 파일 글 · 고친 줄 · 쉬프팅 표시 · LOAD LIST · 고른 선박 · 붙어 온 메일. 되돌리기(Undo) 단계는 적지 않음. 예시 플랜은 적지 않음.
+// 적는 곳: 이 기기의 브라우저 저장소(IndexedDB "asc-viewer-work"). 서버로 가지 않음. 탭을 닫으면 그 플랜은 지워지고, 로그아웃하면 전부 지워짐.
+// 다시 열 때: 3시간 안쪽이고 폰(터치 기기 · 폰 서버판)이면 바로 그대로 열고, 그 밖에는 시작 화면의 «지난 작업» 줄에서 고르게 함(7일 지나면 버림).
+var WS={ok:!window.__STATIC__&&!!window.indexedDB,db:null,sig:"",tm:0,prev:null,ready:false,busy:false};
+function wsDb(){return new Promise(function(ok,no){if(WS.db)return ok(WS.db);var r=indexedDB.open("asc-viewer-work",1);
+  r.onupgradeneeded=function(){r.result.createObjectStore("kv")};r.onsuccess=function(){WS.db=r.result;ok(WS.db)};r.onerror=function(){no(r.error)}})}
+function wsOp(mode,fn){return wsDb().then(function(db){return new Promise(function(ok,no){var tx=db.transaction("kv",mode),q=fn(tx.objectStore("kv"));
+  tx.oncomplete=function(){ok(q&&q.result)};tx.onerror=tx.onabort=function(){no(tx.error)}})})}
+function wsGet(k){return wsOp("readonly",function(o){return o.get(k)})}
+function wsPut(k,v){return wsOp("readwrite",function(o){return v==null?o.delete(k):o.put(v,k)})}
+function wsWipe(){WS.prev=null;WS.sig="";clearTimeout(WS.tm);WS.ok=false;   // 로그아웃: 전부 지우고 더 적지 않음 (0.8초 안에 안 끝나도 넘어감)
+  return Promise.race([wsOp("readwrite",function(o){return o.clear()}).catch(function(){}),new Promise(function(ok){setTimeout(ok,800)})])}
+function wsHash(a){var h=0,i,j,x;for(i=0;i<a.length;i++){x=a[i];for(j=0;j<x.length;j++)h=(h*31+x.charCodeAt(j))|0}return h}
+function wsSnap(){   // 지금 열려 있는 탭들 → 적어 둘 모양
+  tabSave();var out=[],sig=[CUR];
+  TABS.forEach(function(T,i){if(!T||!T.plan||T.example||!T.raw)return;
+    var o={name:T.name,raw:T.raw,ship:T.ship||"",saved:T.saved||"",mref:MREF[T.name]||null,cur:i===CUR,dirty:0},ch=[],k,ex="";
+    if(T.lines){for(k=0;k<T.lines.length;k++)if(T.lines[k]!==T.orig[k])ch.push(k+":"+T.lines[k]);
+      if(ch.length||T.lines.length!==T.raw.split(/\r?\n/).length){o.lines=T.lines.slice();o.orig=T.orig.slice()}o.dirty=ch.length}
+    else if(T.mod){o.boxes=T.plan.boxes;o.dirty=1}
+    if(T.sft&&Object.keys(T.sft).length)o.sft=T.sft;
+    if(T.ll&&T.ll.length)o.ll=T.ll;
+    try{ex=JSON.stringify([o.sft||0,o.ll||0])}catch(_){delete o.ll}
+    sig.push(T.name,o.ship,o.saved,T.raw.length,ch.length,wsHash(ch),wsHash([ex]),o.boxes?o.boxes.length:0,o.mref?o.mref.id:"");out.push(o)});
+  return {t:Date.now(),tabs:out,sig:sig.join("|")}}
+function wsSave(){if(!WS.ok||!WS.ready||WS.busy)return;var S;try{S=wsSnap()}catch(_){return}
+  if(S.sig===WS.sig)return;WS.sig=S.sig;var v=S.tabs.length?{t:S.t,tabs:S.tabs}:null;
+  wsPut("work",v).catch(function(){if(v)v.tabs.forEach(function(o){delete o.ll});return wsPut("work",v)}).catch(function(){})}
+function wsTouch(){if(!WS||!WS.ok)return;clearTimeout(WS.tm);WS.tm=setTimeout(wsSave,1200)}
+function wsBytes(t){var u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i)&255;return u}
+function wsRestore(W){   // 적어 둔 탭들을 다시 엶. 돌려주는 것 = 연 플랜 수
+  if(!W||!W.tabs||!W.tabs.length)return 0;var n=0,cur="";WS.busy=true;
+  try{W.tabs.forEach(function(o){
+    loadBytes(wsBytes(o.raw),o.name);if(!st.plan||st.name!==o.name)return;n++;
+    if(o.lines&&st.lines){st.lines=o.lines;st.orig=o.orig;reparse();voyFix(st.plan,st.name,st.ship)}
+    else if(o.boxes&&st.plan.edi){st.plan.boxes=o.boxes;st.mod=true}
+    st.sft=o.sft||{};st.ll=o.ll||[];st.saved=o.saved||"";st.pick=[];st.sel=-1;
+    if(o.ship&&o.ship!==st.ship&&SHIPS&&SHIPS[o.ship])pickShip(o.ship);
+    if(o.mref)MREF[st.name]=o.mref;
+    if(o.cur)cur=o.name;tabSave()})}catch(_){}
+  WS.busy=false;if(!n)return 0;
+  var at=-1;TABS.forEach(function(T,k){if((k===CUR?st.name:T.name)===cur)at=k});
+  if(at>=0&&at!==CUR)tabGo(at);else{render();tabDraw()}
+  if(typeof pmSync==="function")pmSync();return n}
+function wsRow(){var P=WS.prev,d=new Date(P.t),z=function(v){return (v<10?"0":"")+v},dn=0,nm=String(P.tabs[0].name||"").replace(/\.(asc|edi)$/i,"");P.tabs.forEach(function(o){dn+=o.dirty||0});
+  return '<b class="hr2">지난 작업</b><button type="button" data-hr="go" title="그때 열어 둔 플랜'+(dn?"과 고친 내용":"")+'을 다시 열어요">'+esc(nm.length>30?nm.slice(0,29)+"…":nm)+(P.tabs.length>1?" 외 "+(P.tabs.length-1)+"개":"")+
+    '<small>'+(d.getMonth()+1)+"/"+d.getDate()+" "+z(d.getHours())+":"+z(d.getMinutes())+(dn?" · 고친 줄 "+dn:"")+' · 이어서 하기</small></button><button type="button" class="hrx" data-hr="x" aria-label="지난 작업 지우기" title="이 기기에 적어 둔 지난 작업을 지워요">×</button>'}
+function wsPrev(go){var P=WS.prev;WS.prev=null;wsPut("prev",null).catch(function(){});
+  if(!go||!P){homeDraw();return}
+  var n=wsRestore(P);if(!n){homeDraw();return say("지난 작업을 다시 열지 못했어요.",true)}
+  say("지난 작업의 플랜 "+n+"개를 다시 열었어요"+(P.tabs.some(function(o){return o.dirty})?" (고친 내용 포함 · 되돌리기 단계는 남아 있지 않아요)":"")+".")}
+function wsStart(){if(!WS.ok)return;
+  wsGet("seen").catch(function(){return 0}).then(function(seen){return wsGet("work").then(function(W){if(W&&seen>W.t)W.t=seen;return W})}).then(function(W){   // seen = 마지막으로 화면을 보던 때
+    if(!W||!W.tabs||!W.tabs.length)return wsGet("prev").then(function(P){WS.prev=P&&P.tabs&&P.tabs.length&&Date.now()-P.t<7*864e5?P:null;if(P&&!WS.prev)return wsPut("prev",null)});
+    var age=Date.now()-W.t,touch=!!window.__PCSRV__||(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
+    if(age<3*36e5&&touch&&!st.plan&&!TABS.length&&!/[?&]shared=1/.test(location.search)){
+      var n=wsRestore(W);if(n){say("보던 플랜 "+n+"개를 그대로 다시 열었어요"+(W.tabs.some(function(o){return o.dirty})?" (고친 내용 포함)":"")+".");return}}
+    WS.prev=age<7*864e5?W:null;
+    return wsPut("prev",WS.prev).then(function(){return wsPut("work",null)})
+  }).catch(function(){}).then(function(){WS.ready=true;homeDraw();if(st.plan||TABS.length)wsTouch()})}
+function wsLeave(){clearTimeout(WS.tm);wsSave();if(WS.ok&&WS.ready&&TABS.length)wsPut("seen",Date.now()).catch(function(){})}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")wsLeave()});
+window.addEventListener("pagehide",wsLeave);
 var HOME={last:-1};
 function goHome(){if(window.__STATIC__||CUR<0||!st.plan)return;
   mnShut();tabSave();HOME.last=CUR;CUR=-1;
   TKEYS.forEach(function(k){st[k]=null});st.pick=[];st.undo=[];st.sel=-1;st.name="";st.ship="";document.body.classList.add("empty");
   document.title="PLAN VIEWER MADE BY JUNJAE"+ZW;$("note").hidden=true;$("sheet").hidden=true;$("v3").hidden=true;tabDraw();window.scrollTo(0,0)}
 function homeBack(i){if(CUR>=0||!TABS.length)return;if(i==null||!TABS[i])i=TABS[HOME.last]?HOME.last:TABS.length-1;tabGo(i)}
-function homeDraw(){var b=$("heroOpen"),H=$("hero");if(!b||!H)return;var on=CUR<0&&TABS.length>0;b.hidden=!on;H.classList.toggle("back",on);
-  var L=$("heroLogo");if(L)L.title=on?"보던 플랜으로 돌아가기":"";if(!on){b.innerHTML="";return}
+function homeDraw(){var b=$("heroOpen"),H=$("hero");if(!b||!H)return;var on=CUR<0&&TABS.length>0,rest=CUR<0&&typeof WS==="object"&&WS&&WS.prev?wsRow():"";b.hidden=!on&&!rest;H.classList.toggle("back",on);
+  var L=$("heroLogo");if(L)L.title=on?"보던 플랜으로 돌아가기":"";if(!on){b.innerHTML=rest;return}
   var last=TABS[HOME.last]?HOME.last:TABS.length-1;
   b.innerHTML="<b>열어 둔 플랜</b>"+TABS.map(function(T,i){var nm=((T.ship?T.ship+" ":"")+((T.plan&&T.plan.voy)||"")).trim()||T.name||"플랜";
-    return '<button type="button" data-hb="'+i+'" class="'+(i===last?"last":"")+'" title="'+esc(T.name||"")+' — 이 플랜으로 돌아가기">'+esc(nm)+'<small>'+(T.plan?T.plan.boxes.length+"개":"")+'</small></button>'}).join("")}
+    return '<button type="button" data-hb="'+i+'" class="'+(i===last?"last":"")+'" title="'+esc(T.name||"")+' — 이 플랜으로 돌아가기">'+esc(nm)+'<small>'+(T.plan?T.plan.boxes.length+"개":"")+'</small></button>'}).join("")+rest}
 var TABX=-1;
 function tabClose(i){
   var S=i===CUR?st:TABS[i],dirty=0;if(S.lines)for(var k=0;k<S.lines.length;k++)if(S.lines[k]!==S.orig[k])dirty++;
@@ -2984,6 +3050,7 @@ function heroSync(){var H=$("hero");if(!H)return;var nm=$("mailBtn").hidden,ni=$
     if(b.dataset.hd){heroGo(HERO.i+(+b.dataset.hd));heroAuto();return}
     if(b.dataset.hs){heroGo(+b.dataset.hs);heroAuto();return}
     if(b.dataset.hb){homeBack(+b.dataset.hb);return}
+    if(b.dataset.hr){wsPrev(b.dataset.hr==="go");return}
     var a=b.dataset.ha;if(!a)return;
     var t={open:"openBtn",mail:"mailBtn",help:"helpBtn",set:"setBtn",inst:"instBtn"}[a];if(t&&$(t))$(t).click()});
   var St=$("heroStage");   // 마우스를 올려도 그림은 계속 넘어감: 무대가 화면을 다 채우고, 버튼은 그림이 넘어가도 그대로라 멈출 까닭이 없음
@@ -4893,6 +4960,7 @@ function setTheme(t,keep){t=t==="dark"?"dark":"light";if(t==="dark")document.doc
   if(window.__PCSRV__){   // 폰 서버판: 연결 코드가 필요 없음 → 그 자리에 로그아웃
     var mr=$("mcIn").parentNode,mh=mr.nextElementSibling;
     mr.innerHTML='<a class="btn" href="logout" style="display:inline-block;text-decoration:none">로그아웃</a>';
+    mr.querySelector("a").addEventListener("click",function(e){e.preventDefault();wsWipe().then(function(){location.href="logout"})});   // 이 기기에 적어 둔 작업(플랜)도 같이 지움
     if(mh)mh.textContent="내 아이디로 로그인해서 쓰는 중이에요. 메일함은 내 회사 PC 의 아웃룩에서 와요 (회사 PC 가 켜져 있어야 해요). 이 기기를 더 안 쓸 때는 로그아웃해 주세요.";
     if(window.__PCSRV__.link){mr.innerHTML="";if(mh)mh.textContent="받은 링크로 보는 중이에요. 메일함에는 "+(window.__PCSRV__.user||"")+" 님 회사 PC 의 플랜 메일이 보여요 (그 PC 가 켜져 있어야 해요). 이 링크는 다른 사람에게 넘기지 마세요."}
     var o30=$("mlD")&&$("mlD").querySelector('option[value="30"]');if(o30)o30.remove()}   // 회사 PC 도우미는 최근 14일까지만 읽음
@@ -5935,6 +6003,7 @@ if(E&&E.b64){var bin=atob(E.b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.
   loadBytes(u,E.name||"plan.asc")}
 if(!st.plan)document.body.classList.add("empty");
 hashPlan();   // 처음 화면은 비워 둠 (예시 플랜을 보여 주지 않음)
+wsStart();    // 이 기기에 적어 둔 작업이 있으면 이어서 (다른 길로 플랜이 열렸으면 «지난 작업» 줄로만)
 // ---------- 새 플랜 알림 (폰 서버판): 이 기기를 알림 받을 곳으로 올려 둠 ----------
 // 서버가 3분마다 내 회사 PC 의 메일 목록을 보고, 처음 보는 플랜 메일이 있으면 이 기기로 알림을 보냄. 회사 PC · 아웃룩이 멈춘 때도.
 // 아이폰은 «홈 화면에 추가»로 설치한 앱에서만 됨(사파리 탭에서는 PushManager 가 없음).
