@@ -11,6 +11,11 @@
 #     받는 사람 · 본문 · 첨부는 전부 그 사람 회사 PC 의 도우미가 자기 설정(mail-rules.json)으로 만든다 → 폰 쪽에서 주소나 글을 넣을 길이 없다.
 #     공유 링크로는 안 됨 — "inboundLink": true 를 따로 켠 때만 됨 (2026-11-30 사용 결정: 로그인 없이도 보내게).
 #     그때는 링크를 가진 사람 누구나, 링크 주인의 회사 PC 아웃룩으로 INBOUND 메일(정해진 받는 사람에게, 팀 네임카드 본문)을 보낼 수 있다.
+#   - 폰에서 쓴 메일 보내기 (2026-12-03 사용자 결정: 퇴근 후 PC 를 켜지 않고 폰에서 끝내기): phone-server.json 에 "phoneSend": true 일 때, 로그인한 사람만.
+#     플랜이 붙어 온 메일에 회신 · 긴급양하 요청 · COD NOTICE 세 가지. 글 · 받는 사람 · 첨부(베이 그림, 고친 플랜)는 폰의 뷰어가 만들어 넘기고,
+#     그 사람 회사 PC 의 도우미가 자기 아웃룩으로 보낸다(또는 임시 보관함에 초안으로). 공유 링크로는 절대 안 됨 — 글과 받는 사람을 폰이 정하는 길이라서.
+#     받는 사람은 도우미가 한 번 더 거른다: 그 PC 가 이미 아는 주소(설정 파일 · 회신하는 그 메일의 사람들 · 플랜을 보내온 사람들)와 사내 주소만.
+#     한 사람이 한 시간에 30통까지. 같은 메일을 두 번 누르면(다시 시도) 한 번만 나간다.
 # 127.0.0.1 에서만 듣는다. 켜고 끄기: phone-setup.ps1 (끄기는 -Off). 죽으면 phone-watch.py 가 2분 안에 다시 켠다.
 #
 # 사람 관리 (서버 PC 에서):
@@ -38,8 +43,9 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CFG_FILE = os.path.join(ROOT, "phone-server.json")
-STATE = os.path.join(os.environ.get("LOCALAPPDATA") or ROOT, "asc-viewer")
+# PV_TEST_DIR: 시험할 때만 — 설정 · 로그인 · 도우미 등록부를 그 폴더의 것으로 씀 (실제 서버의 것은 건드리지 않음)
+CFG_FILE = os.path.join(os.environ.get("PV_TEST_DIR") or ROOT, "phone-server.json")
+STATE = os.environ.get("PV_TEST_DIR") or os.path.join(os.environ.get("LOCALAPPDATA") or ROOT, "asc-viewer")
 LOG_FILE = os.path.join(STATE, "phone-server.log")
 SESS_FILE = os.path.join(STATE, "phone-sessions.json")
 AGENT_FILE = os.path.join(STATE, "phone-agents.json")
@@ -48,6 +54,7 @@ COOKIE = "pvs"
 LINK_TOKEN = re.compile(r"[A-Za-z0-9_-]{20,64}")
 LINK_PATH = re.compile(r"^/t/([A-Za-z0-9_-]{1,80})(/.*)?$")
 MAX_BODY = 1024 * 1024               # 폰 · 로그인 요청
+MAX_MAIL = 8 * 1024 * 1024           # 폰에서 쓴 메일 한 통 (베이 그림 + 고친 플랜 파일이 같이 옴)
 MAX_RESULT = 24 * 1024 * 1024        # 도우미가 올리는 결과 (첨부 파일)
 
 os.makedirs(STATE, exist_ok=True)
@@ -103,7 +110,7 @@ def init_config():
 class Config:
     def __init__(self):
         self.mt = None
-        self.d = {"port": 47800, "sessionDays": 180, "users": {}, "links": {}, "inbound": False, "inboundLink": False}
+        self.d = {"port": 47800, "sessionDays": 180, "users": {}, "links": {}, "inbound": False, "inboundLink": False, "send": False}
         self.lock = threading.Lock()
 
     def _load(self):
@@ -127,7 +134,8 @@ class Config:
                 if LINK_TOKEN.fullmatch(tok) and uid in users:
                     links[tok] = uid
             self.d = {"port": int(j.get("port") or 47800), "sessionDays": int(j.get("sessionDays") or 180), "users": users, "links": links,
-                      "inbound": j.get("inboundSend") is True, "inboundLink": j.get("inboundSend") is True and j.get("inboundLink") is True}
+                      "inbound": j.get("inboundSend") is True, "inboundLink": j.get("inboundSend") is True and j.get("inboundLink") is True,
+                      "send": j.get("phoneSend") is True}
         except Exception as e:                    # 잘못 고친 파일: 직전 값을 그대로 씀
             log("config: " + str(e))
 
@@ -318,15 +326,16 @@ class Hub:
     def online(self, uid):
         return self.busy[uid] > 0 or time.time() - (AGENTS.info(uid).get("seen") or 0) < 75
 
-    def submit(self, uid, name, q, timeout=300, verb="GET"):
-        """(상태 코드, 형식, 내용). 같은 사람이 같은 것을 또 물으면(다시 시도) 먼저 맡긴 일의 결과를 같이 받음."""
+    def submit(self, uid, name, q, timeout=300, verb="GET", body=None):
+        """(상태 코드, 형식, 내용). 같은 사람이 같은 것을 또 물으면(다시 시도) 먼저 맡긴 일의 결과를 같이 받음.
+        body: 그 일에 딸린 큰 내용(폰에서 쓴 메일). 도우미가 일을 가져간 뒤 /agent/payload 로 따로 받아 감."""
         key = (uid, name, tuple(sorted(q.items())))
         with self.cv:
             if not self.online(uid):
                 raise Offline()
             job = next((j for j in self.jobs.values() if j["key"] == key and j["res"] is None), None)
             if not job:
-                job = {"id": secrets.token_urlsafe(12), "key": key, "user": uid, "name": name, "q": q, "verb": verb, "res": None, "taken": False, "t": time.time()}
+                job = {"id": secrets.token_urlsafe(12), "key": key, "user": uid, "name": name, "q": q, "verb": verb, "body": body, "res": None, "taken": False, "t": time.time()}
                 self.jobs[job["id"]] = job
                 self.queue[uid].append(job)
                 self.cv.notify_all()
@@ -367,6 +376,12 @@ class Hub:
                     return None
                 self.cv.wait(min(left, 5))
 
+    def payload(self, uid, jid):
+        """도우미가 가져간 일에 딸린 내용. 남의 일 · 없는 일이면 None."""
+        with self.cv:
+            job = self.jobs.get(jid)
+            return job["body"] if job and job["user"] == uid and job["taken"] else None
+
     def result(self, uid, jid, res):
         with self.cv:
             job = self.jobs.get(jid)
@@ -381,7 +396,42 @@ class Hub:
 
 
 HUB = Hub()
-GET_API = {"ping", "list", "rotation", "cbf", "bk", "cll", "closemail", "mailhint", "file", "inbprep", "codrates"}     # 읽기만. 도우미 쪽에서도 이것만 받음 (inbprep = INBOUND 미리보기)
+GET_API = {"ping", "list", "rotation", "cbf", "bk", "cll", "closemail", "mailhint", "file", "inbprep", "codrates", "mailwho"}     # 읽기만. 도우미 쪽에서도 이것만 받음 (inbprep = INBOUND 미리보기, mailwho = 회신할 메일의 보낸 사람 · 받는 사람)
+
+
+# ---------- 폰에서 쓴 메일 보내기: 같은 메일이 두 번 나가지 않게 · 너무 많이 나가지 않게 ----------
+class Sends:
+    PER_HOUR = 30
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.done = {}                       # (사람, 메일 번호표) -> (끝난 때, 결과)   10분 동안 기억
+        self.when = collections.defaultdict(list)
+
+    def seen(self, uid, n):
+        with self.lock:
+            cut = time.time() - 600
+            self.done = {k: v for k, v in self.done.items() if v[0] > cut}
+            r = self.done.get((uid, n))
+            return r[1] if r else None
+
+    def allow(self, uid):
+        with self.lock:
+            cut = time.time() - 3600
+            self.when[uid] = [t for t in self.when[uid] if t > cut]
+            if len(self.when[uid]) >= self.PER_HOUR:
+                return False
+            self.when[uid].append(time.time())
+            return True
+
+    def keep(self, uid, n, res):
+        with self.lock:
+            self.done[(uid, n)] = (time.time(), res)
+
+
+SENDS = Sends()
+MAIL_KINDS = {"reply", "urgent", "cod"}
+MAIL_ADDR = re.compile(r"^[^\s<>\"',;]{1,64}@[A-Za-z0-9.-]{3,120}$")
 INB_KEYS = {"id": 600, "i": 3, "vsl": 5, "voy": 5, "pol": 3, "tag": 1, "g": 120, "again": 1}       # INBOUND 송부 때 폰이 넘길 수 있는 것 전부 (이름: 최대 글자 수)
 
 # ---------- 내어 주는 파일 (여기 적힌 것만. 토큰 · 규칙 · 스크립트는 절대 나가지 않음) ----------
@@ -566,6 +616,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.out(404, "not found")
         if name == "inbprep" and not CFG.get("inboundLink" if link else "inbound"):
             return self.out(403, "이 길로는 INBOUND 송부를 쓸 수 없어요.")
+        if name == "mailwho" and (link or not CFG.get("send")):
+            return self.out(403, "이 길로는 메일을 보낼 수 없어요.")
         q = {k: v for k, v in urllib.parse.parse_qsl(query, keep_blank_values=True) if k != "t"}
         try:
             code, ctype, data = HUB.submit(uid, name, q)
@@ -631,7 +683,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/", "/index.html"):
             if not uid:
                 return self.login_page()
-            flag = "window.__PCSRV__=%s;" % json.dumps({"send": False, "inb": bool(CFG.get("inbound")), "user": uid})
+            flag = "window.__PCSRV__=%s;" % json.dumps({"send": bool(CFG.get("send")), "inb": bool(CFG.get("inbound")), "user": uid})
             return self.static("index.html", "private, no-cache", flag.encode("ascii"))
         if path in PRIVATE or path.startswith("/api/"):
             if not uid:
@@ -650,7 +702,7 @@ class Handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length") or 0)
         except ValueError:
             n = -1
-        if n < 0 or n > (MAX_RESULT if u.path == "/agent/result" else MAX_BODY):
+        if n < 0 or n > (MAX_RESULT if u.path == "/agent/result" else MAX_MAIL if u.path == "/api/mailsend" else MAX_BODY):
             self.close_connection = True
             return self.out(413, "too large")
         body = self.rfile.read(n) if n else b""
@@ -671,7 +723,10 @@ class Handler(BaseHTTPRequestHandler):
                 job = HUB.poll(uid)
                 if not job:
                     return self.out(204)
-                return self.out(200, json.dumps({"id": job["id"], "verb": job.get("verb") or "GET", "name": job["name"], "q": job["q"]}), JSON_T)
+                return self.out(200, json.dumps({"id": job["id"], "verb": job.get("verb") or "GET", "name": job["name"], "q": job["q"], "body": bool(job.get("body"))}), JSON_T)
+            if u.path == "/agent/payload":
+                data = HUB.payload(uid, dict(urllib.parse.parse_qsl(u.query)).get("id") or "")
+                return self.out(404, "gone") if data is None else self.out(200, data, JSON_T)
             if u.path == "/agent/result":
                 q = dict(urllib.parse.parse_qsl(u.query))
                 try:
@@ -687,6 +742,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.out(401, "login")
             if u.path == "/api/inbsend" and uid and CFG.get("inbound"):
                 return self.inbound_send(uid, body)
+            if u.path == "/api/mailsend" and uid and CFG.get("send"):
+                return self.mail_send(uid, body)
             lm = LINK_PATH.match(u.path)
             if lm and lm.group(2) == "/api/inbsend" and CFG.get("inboundLink"):      # 공유 링크로 INBOUND 송부 (따로 켠 때만)
                 ip = self.ip()
@@ -721,6 +778,49 @@ class Handler(BaseHTTPRequestHandler):
         except TimeoutError:
             return self.out(504, "회사 PC 가 답하는 데 너무 오래 걸려요. 보냈는지는 메일함(부산 운항팀)에서 확인해 주세요.")
         self.out(code, data, ctype)
+
+    def mail_send(self, uid, body):
+        """폰에서 쓴 메일(회신 · 긴급양하 · COD): 모양만 확인하고 그 사람 회사 PC 도우미에게 맡김. 받는 사람은 도우미가 한 번 더 거르고, 보내는 것은 그 PC 의 아웃룩."""
+        try:
+            j = json.loads(body.decode("utf-8"))
+            n, kind, mode = str(j.get("n") or ""), str(j.get("kind") or ""), ("draft" if j.get("mode") == "draft" else "send")
+            to, cc, files = j.get("to") or [], j.get("cc") or [], j.get("files") or []
+            ok = (re.fullmatch(r"[A-Za-z0-9_-]{16,64}", n) and kind in MAIL_KINDS
+                  and isinstance(j.get("html"), str) and 0 < len(j["html"]) <= 600000
+                  and isinstance(j.get("subject", ""), str) and len(j.get("subject", "")) <= 300 and not re.search(r"[\r\n]", j.get("subject", ""))
+                  and isinstance(j.get("id", ""), str) and len(j.get("id", "")) <= 600 and (kind != "reply" or j.get("id"))
+                  and isinstance(to, list) and isinstance(cc, list) and len(to) + len(cc) <= 60
+                  and all(isinstance(a, str) and MAIL_ADDR.fullmatch(a) for a in to + cc)
+                  and isinstance(j.get("png", ""), str)
+                  and isinstance(files, list) and len(files) <= 3
+                  and all(isinstance(f, dict) and isinstance(f.get("name"), str) and isinstance(f.get("b64"), str)
+                          and re.fullmatch(r"[^\\/:*?\"<>|\r\n]{1,120}\.(asc|edi)", f["name"], re.I) for f in files))
+        except Exception:
+            ok = False
+        if not ok:
+            return self.out(400, "메일 내용을 읽지 못했어요. 뷰어를 새로고침한 뒤 다시 해 주세요.")
+        if mode == "send" and not to:
+            return self.out(400, "받는 사람이 없어요.")
+        old = SENDS.seen(uid, n)
+        if old:                                   # 같은 메일을 또 누름(응답을 못 받고 다시 시도): 다시 보내지 않고 앞의 결과를 돌려줌
+            return self.out(old[0], old[2], old[1])
+        if not SENDS.allow(uid):
+            return self.out(429, "한 시간에 보낼 수 있는 메일 수를 넘었어요. 잠시 뒤에 다시 해 주세요.")
+        a = AGENTS.info(uid)
+        log("mail %s %s  %s  to=%d cc=%d files=%d  %s" % (mode, kind, uid, len(to), len(cc), len(files), self.ip()))
+        clean = json.dumps({"kind": kind, "mode": mode, "id": j.get("id") or "", "subject": j.get("subject") or "", "html": j["html"], "to": to, "cc": cc,
+                            "png": j.get("png") or "", "files": [{"name": f["name"], "b64": f["b64"]} for f in files]}, ensure_ascii=False).encode("utf-8")
+        try:
+            res = HUB.submit(uid, "mailsend", {"n": n}, verb="POST", body=clean)
+        except Offline:
+            return self.out(409, "내 회사 PC(%s)가 응답하지 않아요. PC 가 켜져 있고 윈도우에 로그인돼 있는지 확인해 주세요. 메일은 나가지 않았어요." % (a.get("pc") or ""))
+        except TimeoutError:
+            return self.out(504, "회사 PC 가 답하는 데 너무 오래 걸려요. 나갔는지는 회사 메일의 보낸 편지함에서 확인해 주세요.")
+        if res[0] == 403 or res[0] == 404:
+            return self.out(409, "회사 PC 의 뷰어가 예전 버전이라 폰에서 쓴 메일을 못 보내요. 회사 PC 에 새 배포본을 설치해 주세요.")
+        if res[0] == 200:
+            SENDS.keep(uid, n, res)
+        self.out(res[0], res[2], res[1])
 
     def login(self, body):
         ip = self.ip()

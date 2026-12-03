@@ -8,6 +8,9 @@
 #   This PC asks the team server first ("any job for my PC?"), does the job with Outlook on this PC and uploads the answer; the phone of the same person shows it.
 #   Only this person's jobs come here (the server ties this PC's key to the login it was registered with), and only read jobs are accepted
 #   (the one exception is "send this mail's plan on as the INBOUND mail" - see Route; nothing of that mail can be chosen from outside but the plan file).
+#   Second exception (2026-12-03, the owner's decision: finish the evening's work on the phone): a mail written in the viewer on the phone -
+#   a reply to a plan mail, an urgent-discharge request or a COD notice - is sent by Outlook on this PC (Pm-Send). The server lets only a logged-in
+#   person do this (never a share link), and this PC checks every recipient again: only addresses it already knows (see Pm-Known) get mail.
 #   Outlook is used through its COM object model only, on a narrow scope: received mail of the last days (at most 14) in the inbox tree
 #   and in the top-level folders that mail-rules.json names (mail filed there by Outlook rules). Sent / deleted / other stores are never opened.
 param([int]$Days = 7, [switch]$Agent)
@@ -211,6 +214,95 @@ function FileBytes($id, $i) {
     $b = [IO.File]::ReadAllBytes($t); Remove-Item -LiteralPath $t -Force; return $b
 }
 
+# ---- mail written on the phone: reply to a plan mail / urgent discharge request / COD notice. The viewer makes the text and the picture; Outlook on this PC sends.
+$PmCid = 'http://schemas.microsoft.com/mapi/proptag/0x3712001F'      # content id of a picture that sits inside the text
+$PmMailRx = '^[a-z0-9._%+\-]{1,64}@[a-z0-9.\-]{3,120}$'
+function Pm-Smtp($ae) {
+    try { if ($ae.Type -eq 'EX') { $u = $ae.GetExchangeUser(); if ($u -and $u.PrimarySmtpAddress) { return ([string]$u.PrimarySmtpAddress).ToLower() }
+            $d = $ae.GetExchangeDistributionList(); if ($d -and $d.PrimarySmtpAddress) { return ([string]$d.PrimarySmtpAddress).ToLower() }; return '' }
+        return ([string]$ae.Address).ToLower() } catch { return '' }
+}
+function Pm-Addr($s) { $t = [string]$s; if ($t -match '<([^<>]+)>\s*$') { $t = $Matches[1] }; return $t.Trim().ToLower() }
+# who may get such a mail: every address written in this PC's settings (mail-rules.json, mail-config.js), the senders of the plan mails in the scanned list,
+# and any address of the company's own domains ("out.own" of mail-rules.json). For a reply also the people of that mail (added by the caller).
+function Pm-Known {
+    $set = @{}; $own = @{}
+    foreach ($f in 'mail-rules.json', 'mail-config.js') { $p = Join-Path $dir $f
+        if (Test-Path $p) { try { $t = [IO.File]::ReadAllText($p, [Text.Encoding]::UTF8); foreach ($m in [regex]::Matches($t, '[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}')) { $set[$m.Value.ToLower()] = 1 } } catch { } } }
+    try { foreach ($d in @($rj.out.own)) { if ($d) { $own[([string]$d).Trim().ToLower()] = 1 } } } catch { }
+    foreach ($o in $script:cache.Values) { if ($o.ad) { $set[[string]$o.ad] = 1 } }
+    return @{ set = $set; own = $own }
+}
+function Pm-Mail($id) {      # only a mail of the scanned list (a plan mail in the folders this helper reads)
+    $id = [string]$id
+    if (-not $script:cache.ContainsKey($id)) { $d = [Math]::Max(7, $script:scanDays); if ($Agent) { $d = [Math]::Min(14, $d) }; Scan $d }
+    if (-not $script:cache.ContainsKey($id)) { throw 'that mail is not in the mailbox list any more' }
+    return (Outlook).GetNamespace('MAPI').GetItemFromID($id)
+}
+function Pm-Who($id) {
+    $m = Pm-Mail $id; $me = ''; try { $me = Pm-Smtp ((Outlook).GetNamespace('MAPI').CurrentUser.AddressEntry) } catch { }
+    $to = @(); $cc = @()
+    foreach ($r in $m.Recipients) { $a = Pm-Smtp $r.AddressEntry; if ($a -notmatch $PmMailRx) { continue }; $o = @{ a = $a; n = [string]$r.Name }; if ($r.Type -eq 2) { $cc += $o } elseif ($r.Type -eq 1) { $to += $o } }
+    $fa = ''; try { $fa = Pm-Smtp $m.Sender } catch { }; if ($fa -notmatch $PmMailRx) { $fa = ([string]$script:cache[[string]$id].ad) }
+    return @{ ok = $true; sub = [string]$m.Subject; from = @{ a = $fa; n = [string]$m.SenderName }; to = @($to); cc = @($cc); me = $me }
+}
+function Pm-Send($j) {
+    $kind = [string]$j['kind']; if (@('reply', 'urgent', 'cod') -notcontains $kind) { throw 'bad kind' }
+    $mode = [string]$j['mode']
+    if ($Agent) { if ($mode -ne 'draft') { $mode = 'send' } } elseif (@('send', 'draft', 'show') -notcontains $mode) { $mode = 'show' }      # from the phone no window can be shown
+    $html = [string]$j['html']; $subj = [string]$j['subject']
+    if (-not $html -or $html.Length -gt 600000 -or $html -match '(?i)<\s*(script|iframe|object|embed|form|link|base)\b') { throw 'bad text' }
+    if ($subj.Length -gt 300 -or $subj -match '[\r\n]') { throw 'bad subject' }
+    $k = Pm-Known; $t = $null
+    if ($kind -eq 'reply') { $w = Pm-Who $j['id']; $t = Pm-Mail $j['id']; foreach ($x in (@($w.from) + @($w.to) + @($w.cc))) { if ($x.a) { $k.set[[string]$x.a] = 1 } } }
+    $toL = @(); $ccL = @(); $seen = @{}
+    foreach ($pair in @(@('to', 1), @('cc', 2))) {
+        foreach ($x in @($j[$pair[0]])) { $a = Pm-Addr $x; if (-not $a -or $seen.ContainsKey($a)) { continue }
+            if ($a -notmatch $PmMailRx) { throw ('bad address: ' + $a) }
+            if (-not $k.set.ContainsKey($a) -and -not $k.own.ContainsKey($a.Split('@')[-1])) { throw ('recipient not allowed: ' + $a) }
+            $seen[$a] = 1; if ($pair[1] -eq 1) { $toL += $a } else { $ccL += $a } }
+    }
+    if (($toL.Count + $ccL.Count) -gt 60) { throw 'too many recipients' }
+    $files = @($j['files'] | Where-Object { $_ })
+    foreach ($f in $files) { if ([string]$f['name'] -notmatch '^[^\\/:*?"<>|\r\n]{1,120}\.(asc|edi)$') { throw 'bad file name' } }
+    $work = Join-Path $tmp ('pm_' + [Guid]::NewGuid().ToString('N')); New-Item -ItemType Directory -Path $work | Out-Null
+    try {
+        $ol = Outlook
+        if ($t) {
+            $m = $t.ReplyAll()                                   # keeps the quoted mail and its subject (RE: ...)
+            $inner = $html; $bm = [regex]::Match($html, '(?is)<body[^>]*>(.*)</body>'); if ($bm.Success) { $inner = $bm.Groups[1].Value }
+            $q = [string]$m.HTMLBody; $qm = [regex]::Match($q, '(?is)<body[^>]*>')
+            if ($qm.Success) { $m.HTMLBody = $q.Substring(0, $qm.Index + $qm.Length) + $inner + $q.Substring($qm.Index + $qm.Length) } else { $m.HTMLBody = $inner + $q }
+            while ($m.Recipients.Count -gt 0) { $m.Recipients.Remove(1) }
+            if ($subj) { $m.Subject = $subj }
+        } else {
+            if (-not $subj) { throw 'bad subject' }
+            $m = $ol.CreateItem(0); $m.Subject = $subj; $m.BodyFormat = 2; $m.HTMLBody = $html
+        }
+        foreach ($a in $toL) { $r = $m.Recipients.Add($a); $r.Type = 1 }
+        foreach ($a in $ccL) { $r = $m.Recipients.Add($a); $r.Type = 2 }
+        $png = [string]$j['png']
+        if ($png -and $html.Contains('cid:bayplan@ascviewer')) {
+            $pp = Join-Path $work 'bayplan.png'; [IO.File]::WriteAllBytes($pp, [Convert]::FromBase64String($png))
+            $na = $m.Attachments.Add($pp); $na.PropertyAccessor.SetProperty($PmCid, 'bayplan@ascviewer')
+        }
+        foreach ($f in $files) { $pf = Join-Path $work ([string]$f['name']); [IO.File]::WriteAllBytes($pf, [Convert]::FromBase64String([string]$f['b64'])); [void]$m.Attachments.Add($pf) }
+        $okAll = $false; try { $okAll = [bool]$m.Recipients.ResolveAll() } catch { }
+        $nTo = 0; $nCc = 0; foreach ($r in $m.Recipients) { if ($r.Type -eq 1) { $nTo++ } elseif ($r.Type -eq 2) { $nCc++ } }
+        $s2 = [string]$m.Subject
+        if ($mode -eq 'send') { if (-not $okAll -or $nTo -lt 1) { throw 'recipient not resolved' }; $m.Send() }
+        elseif ($mode -eq 'show') { $m.Display($false); try { $m.GetInspector.Activate() } catch { } }
+        else { $m.Save() }
+        Log ('phone mail ' + $mode + ' ' + $kind + ': to ' + $nTo + ', cc ' + $nCc + ', files ' + $files.Count)
+        return @{ ok = $true; subject = $s2; mode = [string]$mode; to = $nTo; cc = $nCc }
+    } finally { try { Remove-Item -LiteralPath $work -Recurse -Force } catch { } }
+}
+function Pm-Json([byte[]]$body) {      # big JSON (a picture and a plan file inside): ConvertFrom-Json of PowerShell 5.1 stops at 2 MB
+    Add-Type -AssemblyName System.Web.Extensions
+    $ser = New-Object Web.Script.Serialization.JavaScriptSerializer; $ser.MaxJsonLength = 64MB
+    return $ser.DeserializeObject([Text.Encoding]::UTF8.GetString($body))
+}
+
 # ---- one request -> one answer (the same for the local listener and for the phone helper)
 $utf8 = New-Object Text.UTF8Encoding($false)
 function Answer($code, $type, $bytes) { return @{ code = $code; type = $type; bytes = [byte[]]$bytes } }
@@ -218,7 +310,10 @@ function Route($verb, $path, $q, [byte[]]$body) {
     $J = 'application/json; charset=utf-8'
     # phone helper: read jobs only, whatever the server asks for - with one exception: sending an INBOUND mail.
     # That job only names a mail of the scanned list and a few fixed choices; the recipients, the text and the files are all made on this PC (mail-in.ps1).
-    if ($Agent -and -not (($verb -eq 'GET' -and @('/ping', '/list', '/file', '/mailhint', '/rotation', '/cbf', '/bk', '/cll', '/closemail', '/inbprep', '/codrates') -contains $path) -or ($verb -eq 'POST' -and $path -eq '/inbsend'))) { return (Answer '403 Forbidden' 'text/plain' @()) }
+    # Second exception: a mail written on the phone (/mailsend, with /mailwho to show whom a reply goes to) - see Pm-Send for what is checked here.
+    if ($Agent -and -not (($verb -eq 'GET' -and @('/ping', '/list', '/file', '/mailhint', '/rotation', '/cbf', '/bk', '/cll', '/closemail', '/inbprep', '/codrates', '/mailwho') -contains $path) -or ($verb -eq 'POST' -and ($path -eq '/inbsend' -or $path -eq '/mailsend')))) { return (Answer '403 Forbidden' 'text/plain' @()) }
+    if ($path -eq '/mailwho') { return (Answer '200 OK' $J ($utf8.GetBytes(((Pm-Who $q['id']) | ConvertTo-Json -Depth 5 -Compress)))) }
+    if ($verb -eq 'POST' -and $path -eq '/mailsend') { return (Answer '200 OK' $J ($utf8.GetBytes(((Pm-Send (Pm-Json $body)) | ConvertTo-Json -Depth 4 -Compress)))) }
     if ($path -eq '/inbprep' -and $inOk) { return (Answer '200 OK' $J ($utf8.GetBytes((In-PrepJson $q)))) }
     if ($verb -eq 'POST' -and $path -eq '/inbsend' -and $inOk) {
         $h = @{}; foreach ($k in $q.Keys) { $h[$k] = $q[$k] }      # phone helper: the choices come with the job. PC viewer: as JSON in the request body
@@ -283,7 +378,11 @@ if ($Agent) {
             $fail = 0
             $job = $utf8.GetString($r.bytes) | ConvertFrom-Json
             $q = @{}; if ($job.q) { foreach ($p in $job.q.PSObject.Properties) { $q[$p.Name] = [string]$p.Value } }
-            try { $res = Route ([string]$job.verb) ('/' + [string]$job.name) $q ([byte[]]@()) }
+            try {
+                $jb = [byte[]]@()      # what comes with the job (a mail written on the phone) is fetched apart, as bytes
+                if ($job.body) { $pr = AgentCall $cfg ('/agent/payload?id=' + [Uri]::EscapeDataString([string]$job.id)) ([byte[]]@()) 120000; if ($pr.code -ne 200) { throw ('payload: HTTP ' + $pr.code) }; $jb = [byte[]]$pr.bytes }
+                $res = Route ([string]$job.verb) ('/' + [string]$job.name) $q $jb
+            }
             catch { Log ('job ' + $job.name + ': ' + $_.Exception.Message); $res = Answer '500 Error' 'text/plain; charset=utf-8' ($utf8.GetBytes($_.Exception.Message)) }
             $code = ([string]$res.code).Split(' ')[0]
             [void](AgentCall $cfg ('/agent/result?id=' + [Uri]::EscapeDataString([string]$job.id) + '&code=' + $code + '&type=' + [Uri]::EscapeDataString([string]$res.type)) ([byte[]]$res.bytes) 120000)

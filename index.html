@@ -746,6 +746,15 @@ header.win .body{background:#fff}
 @media (hover:none){.tpl button{border-radius:2px;border-color:#c6c6c6}.tpl button[aria-pressed="true"],.tpl button.on{background:var(--acc);border-color:var(--acc)}.tpc .go{background:#107c10;border-color:#107c10}}
 /* ===== 설정: 화면 모드 — 어둡게 (설정 ▸ 화면 모드). 밝게는 위의 기본값 그대로 ===== */
 #outV{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.32);padding:16px}#outV[hidden]{display:none}
+/* 폰에서 쓴 메일 보내기 (회신 · 긴급양하 · COD): INBOUND 송부 창과 같은 틀. 본문은 메일처럼 흰 바탕 · 그 자리에서 고침 */
+#pmV{position:fixed;top:0;right:0;bottom:0;left:0;z-index:62;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.32);padding:16px;box-sizing:border-box}#pmV[hidden]{display:none}
+.pmBody{border:1px solid #8a94a6;border-radius:4px;background:#fff;color:#000;padding:10px;min-height:150px;max-height:44vh;overflow:auto;-webkit-user-select:text;user-select:text;font-size:14px;line-height:1.5;outline-offset:1px}
+.pmBody img{max-width:100%;height:auto}.pmBody table{font-size:12px}
+.pmAtt label{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:13px;word-break:break-all}.pmAtt input{width:18px;height:18px;flex:none;margin:0}
+.pmAtt .fx{display:block;padding:3px 0;font-size:13px}
+#pmB .owr>div{min-width:0}.pmBody{overflow-wrap:anywhere}
+#pmB .owr .ro input{width:min(230px,100%);min-height:30px}
+@media (max-width:700px){#pmV{padding:0;align-items:stretch}.pmBody{max-height:none;min-height:200px}#pmB .owr .ro span{white-space:normal;padding:3px 8px;margin-bottom:4px}#pmB .owr .ro span button{padding:4px 2px 4px 10px;font-size:16px}#pmB .owr input{min-height:38px;font-size:16px}}
 #inbV{position:fixed;top:0;right:0;bottom:0;left:0;z-index:61;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.32);padding:16px;box-sizing:border-box}#inbV[hidden]{display:none}
 .iwin{width:min(700px,100%);overflow:hidden}.iwin .tb{flex:none}   /* 창 자체는 안 움직이고, 가운데(.body)만 위아래로 움직임. 버튼 줄(.inbF)은 늘 화면에 보임 */
 .iwin .body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -1190,7 +1199,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-03 13:08 판</small></div>
+  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-03 13:25 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -1202,7 +1211,8 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
       <button class="btn" id="saveBtn" type="button" hidden>ASC 저장</button>
       <span class="mn" data-mn="mail"><button class="btn mnb" type="button" aria-haspopup="true" aria-expanded="false" title="메일함에서 플랜 불러오기 · OUTBOUND 메일 만들기">메일</button><div class="mnp" hidden role="menu">
         <button class="btn" id="mailBtn" type="button" hidden title="팀 메일로 온 플랜(ASC · EDI)을 아웃룩에서 바로 불러와요 (Alt + M)">메일함</button>
-        <button class="btn" id="outBtn" type="button" hidden title="지금 플랜(고친 내용 포함)을 붙인 OUTBOUND 메일을 만들어요 — 받는 사람 · 본문을 그 자리에서 고치고, 아웃룩에서 열거나 확인 후 바로 보낼 수 있어요">OUTBOUND 메일</button></div></span>
+        <button class="btn" id="outBtn" type="button" hidden title="지금 플랜(고친 내용 포함)을 붙인 OUTBOUND 메일을 만들어요 — 받는 사람 · 본문을 그 자리에서 고치고, 아웃룩에서 열거나 확인 후 바로 보낼 수 있어요">OUTBOUND 메일</button>
+        <button class="btn" id="replyBtn" type="button" hidden title="이 플랜이 붙어 온 메일에 회신해요 — 고친 플랜을 붙일 수 있고, 내용을 확인한 뒤 회사 PC 의 아웃룩으로 보내요">회신 · 수정본 보내기</button></div></span>
       <span class="mn" data-mn="tool"><button class="btn mnb" type="button" aria-haspopup="true" aria-expanded="false" title="컨테이너 찾기 · 목록과 집계표">도구</button><div class="mnp" hidden role="menu">
         <button class="btn" id="findBtn" type="button" title="컨테이너 번호 찾기 (Alt + F)">SEARCH CNTR</button>
         <button class="btn" id="edBtn" type="button" aria-pressed="false" title="집계표(Pivot)와 컨테이너 목록(Editor) 창을 켜고 꺼요 (Alt + E)">PIVOT / EDITOR</button>
@@ -1344,6 +1354,10 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
   <div class="tb">COD 리핸들링 계산<span class="sp"></span><button type="button" id="codX" aria-label="닫기">×</button></div>
   <div class="body" id="codB"></div>
   <div class="inbF" id="codFt"></div></div></div>
+<div id="pmV" hidden><div class="win hwin owin iwin" role="dialog" aria-label="메일 보내기">
+  <div class="tb"><span id="pmT">메일 보내기</span><span class="sp"></span><button type="button" id="pmX" aria-label="닫기">×</button></div>
+  <div class="body" id="pmB"></div>
+  <div class="inbF" id="pmFt"></div></div></div>
 <div id="cbfV" hidden><div class="win hwin owin" role="dialog" aria-label="CBF · 마감 점검">
   <div class="tb">CBF · 마감 점검<span class="sp"></span><button type="button" id="cbfX" aria-label="닫기">×</button></div>
   <div class="body" id="cbfB"></div></div></div>
@@ -2346,7 +2360,7 @@ function pickTip(){   // 지정중 버튼에 마우스를 올렸을 때: 고른 
   ks=Object.keys(m).sort();
   return "<table>"+ks.map(function(k){return "<tr><td>"+esc(k)+"</td><td>"+m[k]+"</td></tr>"}).join("")+'<tr class="tt"><td>합계</td><td>'+n+"개 · "+teu+" TEU</td></tr></table>"}
 function pickFlag(){   // render() 가 끝날 때마다: 골라 둔 컨테이너가 있으면 '지정중' 버튼을 보임
-  rcDraw();
+  rcDraw();pmSync();
   if(!st.pick.length&&ES.fade&&!ES.on)ES.fade=false;
   $("pkBtn").hidden=!st.pick.length||!!(RC&&RC.on);$("pkBtn").setAttribute("aria-pressed",!!ES.fade);$("pkBtn").title=ES.fade?"다시 누르면 흐림 풀기":"누르면 지정한 컨테이너만 남기고 나머지를 흐리게"; if(!st.pick.length)$("pkTip").hidden=true; else if(!$("pkTip").hidden)$("pkTip").innerHTML=pickTip()}
 // 긴급양하 · COD 메일에 넣을 컨테이너: 고른(지정한) 것이 있으면 그것, 없으면 컨테이너 찾기로 찾은 것
@@ -2464,6 +2478,9 @@ function codMail(){
   var u8=function(x){return btoa(unescape(encodeURIComponent(x)))}, hw=function(x){return /^[\x20-\x7e]*$/.test(x)?x:"=?UTF-8?B?"+u8(x)+"?="};
   var w76=function(x){return x.replace(/.{76}/g,"$&\r\n")}, t=Date.now(), M="----=_ascviewer_m_"+t, R="----=_ascviewer_r_"+t;
   var an=(st.name||"plan.asc").replace(/[\r\n"]/g,""), asc=btoa(ascOut());   // 반영된 플랜: 원래 파일 이름 그대로 첨부
+  if(pmOn()){var rh0=rehandle(bx);   // 폰: 파일로 받는 대신 내용을 확인하고 회사 PC 의 아웃룩으로 보냄
+    return pmOpen({kind:"cod",title:"COD NOTICE 메일",subject:subj,html:html,png:img,to:pmList((window.ASC_MAIL||{}).cod,"to"),cc:pmList((window.ASC_MAIL||{}).cod,"cc"),att:{name:pmFile(an),b64:asc,on:true,lock:true},
+      note:rh0.length?"참고: 리핸들링이 생길 수 있어요 — COD 컨테이너 위에 더 나중에 내리는 컨테이너가 "+rh0.length+"개 있어요.":""})}
   var eml=mailTo("cod").concat(["Subject: "+hw(subj),"X-Unsent: 1","MIME-Version: 1.0",
     'Content-Type: multipart/mixed; boundary="'+M+'"',"",
     "--"+M,'Content-Type: multipart/related; boundary="'+R+'"; type="text/html"',"",
@@ -2526,6 +2543,8 @@ function urgentMail(){
     '<p style="margin:0;'+F+'">==================================================</p>'+
     '<p style="margin:0;'+F+'">장금상선&amp;흥아라인 부산운항팀<br>Sinokor&amp;Heung-A Line, Busan Operation Team<br>Team(24/7) +82-10-3720-0270 (SKR), +82-10-3596-5258 (HAL)<br>Email : <a href="mailto:bvot@sinokor.co.kr">bvot@sinokor.co.kr</a> (team)</p>'+
     '<p style="margin:0;'+F+'">==================================================</p></body></html>';
+  if(pmOn())return pmOpen({kind:"urgent",title:"긴급양하 요청 메일",subject:subj,html:html,png:img,to:pmList((window.ASC_MAIL||{}).urgent,"to"),cc:pmList((window.ASC_MAIL||{}).urgent,"cc"),
+    note:"본문의 «터미널 :» 자리를 채워 주세요."});   // 폰: 파일로 받는 대신 내용을 확인하고 회사 PC 의 아웃룩으로 보냄
   var u8=function(x){return btoa(unescape(encodeURIComponent(x)))}, hw=function(x){return /^[\x20-\x7e]*$/.test(x)?x:"=?UTF-8?B?"+u8(x)+"?="};
   var w76=function(x){return x.replace(/.{76}/g,"$&\r\n")}, bd="----=_ascviewer_"+Date.now();
   var eml=mailTo("urgent").concat(["Subject: "+hw(subj),"X-Unsent: 1","MIME-Version: 1.0",
@@ -3983,6 +4002,7 @@ function mlPick(id,i,btn){
     var same=m.files.filter(function(x){return /\.[a-z0-9]+$/i.exec(x.n)&&/\.[a-z0-9]+$/i.exec(x.n)[0].toLowerCase()===ext.toLowerCase()}).length>1;   // 한 메일에 같은 종류가 여러 개면 원래 파일 이름을 덧붙여 구분
     mlOpen(false);loadBytes(new Uint8Array(buf),(nm||"plan")+(same?" - "+f.n.replace(/\.[a-z0-9]+$/i,""):"")+ext);
     MREF[st.name]={id:m.id,sub:m.sub,key:m.from+"|"+m.fd};                                                      // 이 플랜이 붙어 온 메일 (포트를 못 읽을 때 단서로 씀)
+    pmSync();
     if(!st.ship){var c=detectShip(f.n);if(c){pickShip(c);render();tabDraw()}}                                 // 제목에서 선박을 못 찾으면 원래 파일 이름으로
   }).catch(function(e){say("메일에서 파일을 가져오지 못했어요 ("+String(e&&e.message||e)+"). 메일함에서 새로고침한 뒤 다시 해 주세요.",true)}).then(function(){btn.textContent=old;btn.disabled=false})}
 // LOAD LIST 창 옮기기: 제목줄(파란 줄)을 끌면 원하는 자리로. 자리는 기억함(ascLlPos). 제목줄을 두 번 누르면 처음 자리(왼쪽 아래)로.
@@ -4582,6 +4602,113 @@ function inbGo(mode,again){
     mlGet("/ping").catch(function(){})}                                          // 그 외 → 미리 터널만 깨워 둠
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")mlWake()});
   window.addEventListener("pageshow",mlWake);window.addEventListener("focus",mlWake);
+})();
+// ---------- 폰에서 쓴 메일 보내기 (폰 서버판 · 로그인한 사람 · 서버에서 켠 때만) ----------
+// 2026-12-03 사용자 결정(퇴근 후 PC 를 켜지 않고 폰에서 끝내기): 플랜이 붙어 온 메일에 회신(고친 플랜 첨부) · 긴급양하 요청 · COD NOTICE 를 폰에서 쓰고,
+// 내용 · 받는 사람을 눈으로 확인한 뒤 보내면 그 사람 회사 PC 의 아웃룩이 보냄(보낸 편지함에 남음). «초안으로 저장»은 아웃룩 임시 보관함에만 넣음.
+// 받는 사람은 회사 PC 가 한 번 더 거름: 그 PC 설정에 있는 주소 · 회신하는 메일의 사람들 · 플랜을 보내온 사람 · 사내 주소만. 공유 링크로는 안 됨(pmOn).
+// PC 설치판은 예전 그대로(.eml 파일을 받아 아웃룩에서 엶).
+var PM={d:null},PM_HOLD="(여기에 내용을 써 주세요)";
+function pmOn(){var P=window.__PCSRV__;return !!(P&&P.send&&!P.link&&!window.__STATIC__)}
+function pmSync(){var b=$("replyBtn");if(b)b.hidden=!(pmOn()&&st.plan&&!st.example&&MREF&&MREF[st.name])}
+function pmOne(x){var m=/^(.*)<([^<>]+)>\s*$/.exec(String(x)),a=(m?m[2]:String(x)).trim().toLowerCase();return {a:a,n:m&&m[1].trim()?m[1].trim():""}}
+function pmList(c,k){return ((c||{})[k]||[]).map(pmOne)}
+function pmFile(n){n=String(n||"plan.asc").replace(/[\\\/:*?"<>|\r\n]+/g," ").trim().slice(0,110);return /\.(asc|edi)$/i.test(n)?n:n+".asc"}
+function pmSig(){var F="font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: rgb(0, 0, 0);";
+  return '<p style="margin:0;'+F+'">감사합니다.</p><p style="margin:0;'+F+'">&nbsp;</p><p style="margin:0;'+F+'">Thanks &amp; B.Regards</p>'+
+    '<p style="margin:0;'+F+'">==================================================</p>'+
+    '<p style="margin:0;'+F+'">장금상선&amp;흥아라인 부산운항팀<br>Sinokor&amp;Heung-A Line, Busan Operation Team<br>Team(24/7) +82-10-3720-0270 (SKR), +82-10-3596-5258 (HAL)<br>Email : <a href="mailto:bvot@sinokor.co.kr">bvot@sinokor.co.kr</a> (team)</p>'+
+    '<p style="margin:0;'+F+'">==================================================</p>'}
+function pmOpen(d){
+  var r=new Uint8Array(18);crypto.getRandomValues(r);var n="";for(var i=0;i<r.length;i++)n+=String.fromCharCode(r[i]);
+  d.n=btoa(n).replace(/\+/g,"-").replace(/\//g,"_");d.to=d.to||[];d.cc=d.cc||[];
+  if(d.png){d.png.url="data:image/png;base64,"+d.png.b64}
+  var m=/<body[^>]*>([\s\S]*)<\/body>/i.exec(d.html);d.body=(m?m[1]:d.html);if(d.png)d.body=d.body.split("cid:bayplan@ascviewer").join(d.png.url);
+  PM={d:d,busy:false,err:"",done:"",sure:false,sent:false};$("pmV").hidden=false;pmDraw();pmFit();
+  if(d.kind==="reply"&&d.id&&!d.who){PM.load=true;pmFoot();
+    mlGet("/mailwho?id="+encodeURIComponent(d.id)).then(function(w){if(PM.d!==d)return;var me=String(w.me||"").toLowerCase(),seen={};
+        function add(L,x){var a=String(x&&x.a||"").toLowerCase();if(!a||a===me||seen[a])return;seen[a]=1;L.push({a:a,n:String(x.n||"")})}
+        d.who=w;add(d.to,w.from);(w.to||[]).forEach(function(x){add(d.to,x)});(w.cc||[]).forEach(function(x){add(d.cc,x)});
+        if(!d.subject){d.subject=(/^\s*RE\s*:/i.test(w.sub||"")?"":"RE: ")+(w.sub||"");var s=$("pmS");if(s&&!s.value)s.value=d.subject}})
+      .catch(function(e){if(PM.d===d)PM.err="회신할 메일의 받는 사람을 불러오지 못했어요 ("+pmWhy(e)+").";})
+      .then(function(){if(PM.d!==d)return;PM.load=false;pmChips();pmFoot()})}}
+function pmClose(){$("pmV").hidden=true;PM={d:null};pmFit()}
+function pmFit(){   /* 터치 화면: 창을 지금 실제로 보이는 화면 크기에 맞춤 — 키보드가 올라와도 아래 버튼 줄이 가리지 않게 (INBOUND 송부 창과 같은 방법) */
+  var v=$("pmV"),vv=window.visualViewport,S=v.style,on=!v.hidden&&vv&&window.matchMedia&&matchMedia("(hover:none),(pointer:coarse)").matches&&Math.abs((vv.scale||1)-1)<0.01&&vv.height>120;
+  if(!on){S.top=S.bottom=S.height="";return}
+  S.top=Math.round(vv.offsetTop)+"px";S.bottom="auto";S.height=Math.round(vv.height)+"px"}
+function pmWhy(e){var t=String(e&&e.message||e),m;
+  if((m=/recipient not allowed: (\S+)/.exec(t)))return "받는 사람 "+m[1]+" 은(는) 회사 PC 가 모르는 주소라 보낼 수 없어요. 그 주소를 빼거나 회사 PC 의 mail-config.js 에 넣어 주세요";
+  if((m=/bad address: (\S+)/.exec(t)))return "주소 모양이 맞지 않아요: "+m[1];
+  if(/recipient not resolved/.test(t))return "아웃룩이 받는 사람 주소를 확인하지 못했어요";
+  if(/not in the mailbox list/.test(t))return "회신할 메일을 회사 PC 에서 찾지 못했어요 — 14일이 지났거나 다른 곳으로 옮겨진 메일이에요";
+  if(/bad text|bad subject|bad kind|bad file/.test(t))return "메일 내용을 회사 PC 가 받아들이지 않았어요 ("+t+")";
+  return t}
+function pmChips(){var d=PM.d;if(!d)return;
+  [["pmTo","to"],["pmCc","cc"]].forEach(function(x){var el=$(x[0]);if(!el)return;
+    el.innerHTML=(PM.load?'<i style="color:var(--fg2);font-style:normal">불러오는 중…</i> ':"")+d[x[1]].map(function(o,i){return '<span title="'+esc(o.a)+'">'+esc(o.n||o.a)+(PM.sent?"":'<button type="button" data-pmx="'+x[1]+":"+i+'" aria-label="'+esc(o.n||o.a)+' 빼기">×</button>')+"</span>"}).join("")+
+      (PM.sent?"":'<input type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" data-pma="'+x[1]+'" placeholder="주소 더하기" aria-label="'+(x[1]==="to"?"받는 사람":"참조")+' 주소 더하기">')})}
+function pmAdd(inp){var d=PM.d,k=inp.dataset.pma,v=inp.value.trim().replace(/[;,]+$/,"");if(!v)return true;var o=pmOne(v);
+  if(!/^[^\s<>"',;]{1,64}@[a-z0-9.-]{3,120}$/.test(o.a)){inp.classList.add("bad");return false}
+  if(!d.to.concat(d.cc).some(function(x){return x.a===o.a}))d[k].push(o);PM.sure=false;pmChips();pmFoot();var n=$("pmV").querySelector('input[data-pma="'+k+'"]');if(n)n.focus();return true}
+function pmDraw(){var d=PM.d;if(!d)return;
+  $("pmT").textContent=d.title||"메일 보내기";
+  var att=(d.png?'<span class="fx">베이 그림 — 본문 안에 들어가요</span>':"")+
+    (d.att?(d.att.lock?'<span class="fx">'+esc(d.att.name)+" — 반영된 플랜</span>":'<label><input type="checkbox" id="pmAtt"'+(d.att.on?" checked":"")+"> "+esc(d.att.name)+" — "+(d.att.dirty?"고친 플랜 ("+d.att.dirty+"곳)":"지금 플랜 (고친 곳 없음)")+"</label>"):"");
+  $("pmB").innerHTML=(d.note?'<div class="inbR warn">'+esc(d.note)+"</div>":"")+
+    '<div class="owr"><b>받는 사람</b><div class="ro" id="pmTo"></div></div>'+
+    '<div class="owr"><b>참조</b><div class="ro" id="pmCc"></div></div>'+
+    '<div class="owr"><b>제목</b><div><input id="pmS" maxlength="280" value="'+esc(d.subject||"")+'" aria-label="제목"></div></div>'+
+    '<div class="owr"><b>본문</b><div><div class="pmBody" id="pmH" contenteditable="true" role="textbox" aria-multiline="true" aria-label="본문">'+d.body+"</div><small>본문을 눌러 그 자리에서 고칠 수 있어요.</small></div></div>"+
+    (att?'<div class="owr"><b>첨부</b><div class="pmAtt">'+att+"</div></div>":"");
+  pmChips();pmFoot()}
+function pmFoot(){var d=PM.d,F=$("pmFt");if(!d||!F)return;
+  var msg=PM.busy?"회사 PC 의 아웃룩으로 넘기는 중…":PM.done?PM.done:PM.err?PM.err:PM.sure?"받는 사람 "+d.to.length+"명 · 참조 "+d.cc.length+"명에게 지금 실제로 보내요. 맞으면 «보내기 확정»을 눌러 주세요.":"보내면 회사 PC 의 아웃룩이 보내고, 보낸 편지함에 남아요.";
+  var col=PM.err&&!PM.busy&&!PM.done?"#c50f1f":PM.done?"#0a7a2f":PM.sure?"#a35a00":"";
+  F.innerHTML='<div class="owf"><span role="status"'+(col?' style="color:'+col+';font-weight:700"':"")+">"+esc(msg)+"</span>"+
+    (PM.sent?'<button type="button" class="go" data-pm="close">닫기</button>':
+     PM.sure?'<button type="button" data-pm="back"'+(PM.busy?" disabled":"")+'>취소</button><button type="button" class="danger" data-pm="send"'+(PM.busy?" disabled":"")+">보내기 확정</button>":
+     '<button type="button" data-pm="close"'+(PM.busy?" disabled":"")+'>닫기</button><button type="button" data-pm="draft"'+(PM.busy||PM.load?" disabled":"")+' title="보내지 않고 회사 PC 아웃룩의 임시 보관함에 넣어 둬요">초안으로 저장</button><button type="button" class="go" data-pm="send"'+(PM.busy||PM.load?" disabled":"")+">보내기</button>")+"</div>"}
+function pmGo(mode){var d=PM.d;if(!d||PM.busy||PM.sent||PM.load)return;
+  var html=$("pmH").innerHTML,subj=$("pmS").value.replace(/[\r\n]+/g," ").trim(),txt=$("pmH").textContent;
+  PM.err="";PM.done="";
+  if(!subj){PM.err="제목이 비어 있어요.";PM.sure=false;return pmFoot()}
+  if(mode==="send"){
+    if(!d.to.length){PM.err="받는 사람이 없어요.";PM.sure=false;return pmFoot()}
+    if(txt.indexOf(PM_HOLD)>=0){PM.err="본문의 «"+PM_HOLD+"» 자리에 내용을 써 주세요.";PM.sure=false;return pmFoot()}
+    if(!PM.sure){PM.sure=true;return pmFoot()}}
+  var png="";if(d.png&&html.indexOf(d.png.url)>=0){html=html.split(d.png.url).join("cid:bayplan@ascviewer");png=d.png.b64}
+  var at=$("pmAtt"),files=d.att&&(d.att.lock||(at&&at.checked))?[{name:d.att.name,b64:d.att.b64}]:[];
+  var o={n:d.n,kind:d.kind,mode:mode,id:d.id||"",subject:subj,html:'<html><head><meta charset="utf-8"></head><body>'+html+"</body></html>",
+    to:d.to.map(function(x){return x.a}),cc:d.cc.map(function(x){return x.a}),png:png,files:files};
+  PM.busy=true;pmFoot();
+  mlPost("/mailsend",o).then(function(r){if(PM.d!==d)return;PM.sent=true;PM.sure=false;
+      PM.done=mode==="draft"?"회사 PC 아웃룩의 임시 보관함에 초안으로 넣었어요 (보내지 않았어요).":"보냈어요 — 받는 사람 "+(r.to||0)+"명 · 참조 "+(r.cc||0)+"명. 회사 메일의 보낸 편지함에서 확인할 수 있어요.";
+      $("pmH").contentEditable="false";$("pmS").readOnly=true;pmChips()})
+    .catch(function(e){if(PM.d!==d)return;PM.sure=false;PM.err=(mode==="draft"?"초안으로 넣지 못했어요":"보내지 못했어요")+" — "+pmWhy(e)+".";d.n=d.n.slice(0,-4)+Math.random().toString(36).slice(2,6)})   // 실패했으면 다음 시도는 새 번호표로 (서버가 같은 번호표의 실패를 기억하지는 않지만, 고친 내용이 앞의 것과 섞이지 않게)
+    .then(function(){if(PM.d!==d)return;PM.busy=false;pmFoot()})}
+// 회신: 이 플랜이 붙어 온 메일에 «전체 회신». 받는 사람은 그 메일에서 회사 PC 가 읽어 옴. 고친 플랜(ASC)을 붙일 수 있고, 지정한 컨테이너가 있으면 그 베이 그림도 본문에 들어감.
+function pmReply(){var R=MREF[st.name];if(!pmOn()||!st.plan||!R)return;
+  var F="font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: rgb(0, 0, 0);",dv=function(t){return '<div style="'+F+'">'+(t===""?"<br>":t)+"</div>"};
+  var img=st.pick.length?bayPng("확인 요청 "+st.pick.length+" VAN","확인 요청 컨테이너"):null,dn=st.lines&&st.plan0?dirtyN():0;
+  var att=st.lines&&st.plan0?{name:pmFile(st.name),b64:btoa(ascOut()),on:dn>0,dirty:dn}:null;
+  var html="<body>"+dv("수신처 제위,")+dv("")+dv("업무에 노고 많으십니다.")+dv("")+dv(PM_HOLD)+dv("")+
+    (img?'<div style="'+F+'"><img src="cid:bayplan@ascviewer" width="'+img.w+'" height="'+img.h+'" alt="Bay Plan"></div>'+dv(""):"")+
+    (dn>0?dv("수정한 플랜 첨부로 송부 드립니다.")+dv(""):"")+pmSig()+"</body>";
+  pmOpen({kind:"reply",title:"회신 · 수정본 보내기",id:R.id,subject:(/^\s*RE\s*:/i.test(R.sub||"")?"":"RE: ")+(R.sub||""),html:html,png:img,att:att,
+    note:st.plan.edi?"EDI 플랜은 보기 전용이라 플랜 파일은 붙지 않아요.":""})}
+(function(){
+  $("replyBtn").onclick=pmReply;$("pmX").onclick=pmClose;
+  var V=$("pmV");
+  V.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Escape"){pmClose();return}
+    var i=e.target;if(i&&i.dataset&&i.dataset.pma&&(e.key==="Enter"||e.key===","||e.key===";")){e.preventDefault();pmAdd(i)}});
+  V.addEventListener("focusout",function(e){var i=e.target;if(i&&i.dataset&&i.dataset.pma&&i.value.trim()&&PM.d)pmAdd(i)});
+  V.addEventListener("input",function(e){var i=e.target;if(i&&i.dataset&&i.dataset.pma)i.classList.remove("bad");if(PM.sure&&!PM.busy){PM.sure=false;pmFoot()}});
+  V.addEventListener("change",function(e){if(e.target.id==="pmAtt"&&PM.d&&PM.d.att)PM.d.att.on=e.target.checked});
+  V.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||!PM.d)return;
+    if(b.dataset.pmx){var x=b.dataset.pmx.split(":");PM.d[x[0]].splice(+x[1],1);PM.sure=false;pmChips();pmFoot();return}
+    var a=b.dataset.pm;if(a==="close")pmClose();else if(a==="back"){PM.sure=false;pmFoot()}else if(a==="send"||a==="draft")pmGo(a)});
+  if(window.visualViewport){visualViewport.addEventListener("resize",pmFit);visualViewport.addEventListener("scroll",pmFit)}
 })();
 // ---------- 설정: 화면 모드(밝게 · 어둡게) ----------
 // 고른 값은 이 기기에만 기억(localStorage "ascTheme"). 색은 스타일의 [data-theme="dark"] 묶음.
@@ -5562,6 +5689,7 @@ function escClose(e){   // Esc 한 번에 떠 있는 창 하나를 닫음 — �
   if(mnShut())return true;                                       // 열린 드롭다운 메뉴
   if(!$("setV").hidden){$("setV").hidden=true;return true}       // 설정
   if(!$("help").hidden){helpBox(false);return true}              // 도움말
+  if(!$("pmV").hidden){pmClose();return true}                    // 폰에서 쓴 메일
   if(!$("inbV").hidden){inbClose();return true}                  // INBOUND 송부
   if(!$("outV").hidden){outOpen(false);return true}              // OUTBOUND 메일
   if(!$("cbfV").hidden){cbfOpen(false);return true}              // CBF 점검
