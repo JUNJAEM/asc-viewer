@@ -1206,6 +1206,26 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
 [data-theme="dark"] #hero .hFoot{color:#a7abb3}
 @media (max-width:700px){[data-theme="dark"] #hero .hNav{background:transparent}}
 @media (prefers-reduced-motion:reduce){#hero *{animation:none!important;transition:none!important}}
+/* ---- 터치 기기(폰 · 태블릿): 누르는 것은 손가락 크기(40px)로, 한 줄에 안 들어가면 다음 줄로. 맨 끝에 둬서 양식(NEW · CASP)보다 뒤에 적용 ---- */
+@media (hover:none),(pointer:coarse){
+  .tools .btn,.tools button,.tools select,#ship,.tb button,.tb select,.etab button,.pvc select,.pvc button,.edw.kk button.ka,#llBox button,#llBox select,
+  #hero .hLinks button,#setV .seg button,.mnb,.mnp .btn,.chipb,#sortCol,#tabs .tn,#tabs .tx,.askb button,.bwf button,.mli .fb{min-height:40px}
+  .tb button,#tabs .tx,.tools button{min-width:40px}
+  .tb{flex-wrap:wrap;row-gap:6px}#bwX,#v3X,.tb>button:last-child{margin-left:auto}   /* 줄이 넘어가도 닫기(×)는 오른쪽 끝에 */
+  #v3Bn{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}#v3Bn[hidden]{display:none}
+  label.fo{min-height:40px;display:inline-flex;align-items:center;gap:6px}label.fo input{width:20px;height:20px}
+  .et .ef{min-height:30px;font-size:13px}
+  #rc .rct button{min-height:38px;min-width:40px}#rc .rct #rcPos{min-height:34px;box-sizing:border-box}#kkBar button{min-height:42px}#llBox button{min-width:40px}
+  body.rcOn #llBox{bottom:calc(246px + env(safe-area-inset-bottom,0px));max-height:min(34vh,calc(100dvh - 330px))}   /* 리모컨이 켜져 있으면 LOAD LIST 는 그 위에 (전에는 리모컨을 덮었음) */
+}
+/* 가로로 눕힌 폰의 Bay Plan: 칸이 낮아(20px) 무게와 POL 글자가 겹쳤음 → 위아래 대신 좌우로 나눠 한 줄에 */
+@media (hover:none) and (orientation:landscape) and (max-height:519px){
+  #bw .c.b.pp{background:linear-gradient(to right,var(--c) 0 60%,var(--c2) 60% 100%)}
+  #bw .c.b.pp.f40{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ck,#000) 38%,transparent) 0 1px,transparent 1px 6px) left/60% 100% no-repeat,linear-gradient(to right,var(--c) 0 60%,var(--c2) 60% 100%)}
+  #bw .c.b.pp .w{inset:0 40% 0 0}#bw .c.b.pp .p{inset:0 0 0 60%}
+  #bw .bwf{padding:3px 12px 4px}#bw .tpr,#bw .tpc,#bw .bwk{padding-top:3px;padding-bottom:3px}#bw .tpl button,#bw .bwk button{min-height:36px}
+}
+@media (hover:none) and (max-height:520px),(pointer:coarse) and (max-height:520px){body.rcOn #llBox{bottom:calc(196px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 210px)}}
 </style>
 
 <div class="wrap">
@@ -2764,7 +2784,7 @@ function editBox(i,k,val){   // 돌려주는 값: 오류 글 (없으면 "")
 // EDI: 컨테이너 목록(st.plan.boxes)을 보관. 바뀐 적이 있으면(st.mod) 내보낼 때 원본 대신 새로 만듦.
 function pushUndo(){if(!st.undo)st.undo=[];var ll=(st.ll||[]).slice();
   st.undo.push(st.lines?{lines:st.lines.slice(),orig:st.orig.slice(),sft:Object.assign({},st.sft||{}),ll:ll}:{boxes:st.plan.boxes.slice(),mod:!!st.mod,ll:ll});if(st.undo.length>60)st.undo.shift()}
-function say(m,err){
+function say(m,err){m=tw(m);
   if(RC&&RC.on){[].forEach.call(document.querySelectorAll("#rc .plMsg"),function(e){e.textContent=m||"";e.className="plMsg"+(err?" err":"")});return}   // 리모컨이 켜져 있으면 안내는 리모컨 안에만 (위쪽 띠가 생기면 그림이 밀려 내려감)
   var nt=$("note");nt.hidden=false;nt.className=err?"note err":"note";nt.textContent=m}
 function undo(){
@@ -3250,6 +3270,9 @@ var sumReset=function(){};
 })();
 var MULTI=false;   // 터치 화면: Ctrl 대신 '여러 개 고르기' 버튼
 var TOUCH=!!(window.matchMedia&&window.matchMedia("(hover: none)").matches);
+// 터치 기기에서는 마우스 · 키보드 말(더블클릭 · 오른쪽 버튼 · Alt + 3)이 맞지 않음 → 손가락 · 리모컨 말로 바꿔 보여 줌
+function tw(m){return TOUCH&&m?String(m).replace(/Alt \+ 3 으로 되돌릴 수 있어요/g,"리모컨의 ↶ 로 되돌릴 수 있어요").replace(/ \(Alt \+ 3\)/g,""):m}
+if(TOUCH&&!window.__STATIC__){var gpS=$("gpWin")&&$("gpWin").querySelector(".tb small");if(gpS)gpS.textContent="선수가 오른쪽 · 베이를 누르면 Bay Plan이 떠요"}
 document.addEventListener("dblclick",function(e){var mi=e.target.closest(".mini");if(mi&&!e.ctrlKey&&!e.metaKey)openBay(mi.dataset.go)});
 $("bwX").onclick=closeBay; $("bwX2").onclick=closeBay;
 $("bwP2").onclick=function(){$("bwP").click()}; $("bwN2").onclick=function(){$("bwN").click()};
@@ -3437,7 +3460,7 @@ function palSet(k,v){PL.brush[k]=v;   // cCASP 처럼: 공컨(E)이면 무게를
 function fromOf(b){return st.lines?(st.sft||{})[b.li]:b.from}
 function p6(bay,row,tier){return pad(bay)+pad(row)+pad(tier)}
 function p6d(x){return x.slice(0,2)+"-"+x.slice(2,4)+"-"+x.slice(4,6)}
-function plSay(m,err){[].forEach.call(document.querySelectorAll(".plMsg"),function(e){e.textContent=m||"";e.className="plMsg"+(err?" err":"")});if(m)say(m,err);
+function plSay(m,err){m=tw(m);[].forEach.call(document.querySelectorAll(".plMsg"),function(e){e.textContent=m||"";e.className="plMsg"+(err?" err":"")});if(m)say(m,err);
   var t=$("tpM");t.textContent=m||"";t.className="tpm"+(err?" err":"");t.hidden=!m;clearTimeout(PL.tm);if(m)PL.tm=setTimeout(function(){t.hidden=true},err?6000:4000)}
 function occMap(skip){var m={};st.plan.boxes.forEach(function(b){if(!skip||skip.indexOf(b)<0)m[b.bay+"_"+b.row+"_"+b.tier]=b});return m}
 function hasSlot(bay,row,tier){var sh=curShip();if(!sh)return null;var S=slotsOf(sh,bay);return S?!!S[row+"_"+tier]:null}
@@ -3492,6 +3515,7 @@ function setPos(b,t){   // 실려 있는 컨테이너를 자리 t 로. 원래 �
   else{var B=st.plan.boxes,nb=Object.assign({},b,{bay:t.bay,row:t.row,tier:t.tier});if(from)nb.from=from;else delete nb.from;B[B.indexOf(b)]=nb;st.mod=true}}
 function dropBoxes(bx){if(st.lines)bx.forEach(function(b){st.lines[b.li]="";if(st.sft)delete st.sft[b.li]});
   else{st.plan.boxes=st.plan.boxes.filter(function(b){return bx.indexOf(b)<0});st.mod=true}}
+function llEmptyTxt(){return TOUCH?"비어 있어요. 리모컨의 «내리기»로 컨테이너를 여기로 내리거나, ＋ 추가로 새로 만들 수 있어요.":"비어 있어요. Bay Plan 에서 컨테이너를 오른쪽 버튼으로 누르거나 끌면 여기로 내려오고, ＋ 추가로 새로 만들 수도 있어요."}
 function plDone(msg,err){if(st.lines)reparse();PL.cp=false;st.pick=[];st.sel=-1;st.saved="";$("sheet").hidden=true;render();plSay(msg,err)}
 function plTargets(G,is40){var T=[],seen={};   // G = [{p: 그 베이 화면, cells: 칸들}] — 베이마다 다 채우고 다음 베이로
   G.forEach(function(g){var p=g.p;g.cells.forEach(function(c){var bay=is40?p.h:(p.kind==="f"?p.f:p.a),k=bay+"_"+c.row+"_"+c.tier;
@@ -3667,11 +3691,11 @@ function llCell(t,ctrl){   // 칸을 누름: 그 묶음만 고름(같은 칸을 
 function llList(L){
   return "<thead><tr><th>Container</th><th>POL</th><th>POD</th><th>SzTp</th><th>t</th><th>원래 자리</th></tr></thead><tbody>"+
     (L.length?L.map(function(e){var b=e.b;return '<tr data-l="'+e.id+'"'+(PL.lsel.indexOf(e.id)>=0?' class="on"':'')+'><td>'+(e.chg?'<span class="lln" title="CBF 가 바뀌어서 새로 생긴 것">N</span>':'')+(e.sft?'<span class="lls" title="쉬프팅으로 빼낸 컨테이너 — 다시 실어도 쉬프팅 표시(S)가 남아요">S</span>':'')+esc(b.cntr||"(번호 없음)")+'</td><td>'+esc(b.pol)+'</td><td>'+esc(b.pod)+'</td><td>'+esc(b.type)+'</td><td class="n">'+ton(b.kg)+'</td><td>'+(e.from?p6d(e.from):"")+'</td></tr>'}).join("")
-      :'<tr><td colspan="6" class="msgbox">비어 있어요. Bay Plan 에서 컨테이너를 오른쪽 버튼으로 누르거나 끌면 여기로 내려오고, ＋ 추가로 새로 만들 수도 있어요.</td></tr>')+"</tbody>"}
+      :'<tr><td colspan="6" class="msgbox">'+llEmptyTxt()+'</td></tr>')+"</tbody>"}
 function llPivot(L){
   // 쉬프팅으로 내린 컨테이너는 칸 · 합계에 넣지 않음 — 합계는 실을 화물만(부킹 · CBF 수량과 바로 견줄 수 있게). 쉬프팅은 합계 뒤의 따로 떨어진 열에만.
   // (cCASP 는 쉬프팅을 피벗 합계의 TEU · 톤에 같이 넣어서 헷갈린다는 사용자 지적)
-  if(!L.length)return '<tbody><tr><td class="msgbox">'+(PL.mode==="sft"?"쉬프팅으로 뺀 컨테이너가 없어요. 옮길 컨테이너를 누르거나 끌면 여기로 빠지고, 빈 칸을 누르면 다시 실려요.":"비어 있어요. Bay Plan 에서 컨테이너를 오른쪽 버튼으로 누르거나 끌면 여기로 내려오고, ＋ 추가로 새로 만들 수도 있어요.")+'</td></tr></tbody>';
+  if(!L.length)return '<tbody><tr><td class="msgbox">'+(PL.mode==="sft"?"쉬프팅으로 뺀 컨테이너가 없어요. 옮길 컨테이너를 누르거나 끌면 여기로 빠지고, 빈 칸을 누르면 다시 실려요.":llEmptyTxt())+'</td></tr></tbody>';
   var NUL="\u0002",SFC="\u0003",fr=LLFM[PL.pr],fc=LLFM[PL.pc],R={},C={},M={},sfm=PL.mode==="sft",N=sfm?L:L.filter(function(e){return !e.sft}),SF=sfm?[]:L.filter(function(e){return e.sft}),anyS=SF.length>0;
   L.forEach(function(e){R[String(fr[2](e.b))]=1});
   N.forEach(function(e){var r=String(fr[2](e.b)),c=String(fc[2](e.b));C[c]=1;(M[r+"\u0001"+c]=M[r+"\u0001"+c]||[]).push(e)});
@@ -3695,6 +3719,8 @@ function llTable(L){   // LOAD LIST 창의 표 (피벗 또는 목록)
   [["llR",PL.pr],["llK",PL.pc],["llV",PL.pvv]].forEach(function(x){var s=$(x[0]);if(s.value!==x[1])s.value=x[1]});
   T.innerHTML=pv?llPivot(L):llList(L);sc.scrollTop=st0;sc.scrollLeft=sl0;
   $("llF").textContent=PL.mode==="sft"?"쉬프팅으로 뺀 컨테이너예요. "+(pv?"칸":"줄")+"을 눌러 고르고 빈 칸을 누르거나 끌면 다시 실려요(S 표시가 남아요). 오른쪽 버튼 = 쉬프팅 취소(원래 자리로)."
+    :TOUCH?(pv?"칸을 누르면 그 묶음이 골라져요 (행 / 열 제목 = 그 줄 전체). 이어서 리모컨의 «싣기»를 누르면 커서의 빈 칸에 무거운 것부터 실려요. 다시 내릴 때는 리모컨의 «내리기»."
+      :"줄을 눌러 고른 뒤 리모컨의 «싣기»를 누르면 커서의 빈 칸에 실려요. 다시 내릴 때는 리모컨의 «내리기».")
     :pv?"칸을 누르면 그 묶음이 골라져요 (Ctrl = 여러 칸 · 행 / 열 제목 = 그 줄 전체). 이어서 Bay Plan 의 빈 칸을 누르거나 끌면 무거운 것부터 실려요. 오른쪽 버튼 = 다시 로드리스트로."
     :"줄을 눌러 고르고(Ctrl·Shift 여러 개, 더블클릭 = 그 줄부터 끝까지) Bay Plan 의 빈 칸을 누르거나 끌면 실려요. 오른쪽 버튼 = 다시 로드리스트로.";
   if(PL.fit)PL.fit()}
