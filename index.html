@@ -1212,7 +1212,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-03 10:25 판</small></div>
+  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-03 10:31 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -5134,30 +5134,37 @@ function v3BayUi(){var on=V3.bay!=null;v3MenuSync();$("v3").classList.toggle("ba
   $("v3Hint").textContent=V3HINT[on?1:0];$("v3Bt").textContent=on&&V3.B?V3.B.name:"";
   $("v3H").textContent=on?"갑판 화물 숨기기":"홀드 보기";$("v3H").title=on?"갑판 화물을 흐리게 해서 홀드 안을 싣고 옮기기 쉽게 해요":"선체를 비쳐 보이게 해서 홀드 안 컨테이너를 봐요"}
 // ---------- 선박 전체 그림 ↔ 베이 3D 플래닝 사이의 전환 움직임 ----------
-// 두 그림은 그리는 방법 · 보는 각도가 서로 달라서 카메라를 이어서 움직일 수는 없음 → 바뀌기 전 그림과 바뀐 뒤 그림을 한 장씩 찍어 두고 0.56 초 동안 겹쳐서 보여 줌:
-//  들어갈 때 = 선박 그림이 그 베이 자리를 향해 커지며 사라지고, 그 자리에서 베이 그림이 커지며 나타남.  나올 때 = 그 반대(베이 그림이 제 자리로 작아지며 들어가고 선박이 물러나며 나타남).
+// 두 그림은 그리는 방법 · 보는 각도가 서로 달라서 카메라를 이어서 움직일 수는 없음 → 바뀌기 전 그림과 바뀐 뒤 그림을 한 장씩 찍어 두고 0.56 초 동안 겹쳐서 보여 줌.
+// 지금 보이는 그림 그대로에서 시작(사용자 지시: 흰 화면을 거치지 않게):
+//  들어갈 때 = 선박 그림이 흐려지지 않고 그대로 그 베이 자리를 향해 커지고, 그 자리에서 베이 그림이 커지며 떠오름. 베이 화면의 밝은 바탕은 끝에 가서야 덮임.  나올 때 = 그 반대.
+//  두 화면은 그림 칸 높이가 달라서(선박 520 · 베이 700) 높이도 그 사이를 이어서 바꿈 → 처음 장면 = 바뀌기 전 화면과 똑같고, 마지막 장면 = 바뀐 뒤 화면과 똑같음.
 // 전환 중에는 v3Draw 를 쉼(V3.tr). 플랜 · 지정은 이미 바뀐 뒤라 누르는 것은 그대로 됨. [움직임] 버튼을 끄면 · '움직임 줄이기' 기기는 바로 바뀜.
 function v3Focus(h){var sx=0,sy=0,n=0;   // 선박 그림에서 그 해치(앞 · 뒤 20' 베이와 40' 베이)가 그려진 자리의 가운데
   V3.faces.forEach(function(f){if(f[1]==null||Math.abs(f[1]-h)>1)return;f[0].forEach(function(q){sx+=q[0];sy+=q[1];n++})});return n?[sx/n,sy/n]:null}
 function v3Shot(){var cv=$("v3C"),o=document.createElement("canvas");o.width=cv.width;o.height=cv.height;if(!o.width||!o.height)return null;o.getContext("2d").drawImage(cv,0,0);return o}
+function v3TransEnd(){var t=V3.tr;if(!t)return;cancelAnimationFrame(t.raf);V3.tr=null;$("v3C").parentNode.style.height=""}
 function v3TransBegin(was,h){
-  if(V3.tr){cancelAnimationFrame(V3.tr.raf);V3.tr=null}
+  v3TransEnd();
   if((h!=null)===was||!V3.anim||V3.still||$("v3").hidden||V3.mode!=="3d"||!V3.M)return null;
-  var a=v3Shot();return a?{a:a,h:was?V3.bay:h,F:was?null:v3Focus(h)}:null}
+  var a=v3Shot();return a?{a:a,h:was?V3.bay:h,F:was?null:v3Focus(h),h0:$("v3C").parentNode.clientHeight}:null}
 function v3TransRun(T,was){
   if((V3.bay!=null)===was)return;   // 바뀌지 않았으면(그 베이가 없음 등) 그만
-  var cv=$("v3C"),b=v3Shot();if(!b)return;
-  var dpr=window.devicePixelRatio||1,ves=was?b:T.a,bay=was?T.a:b,F=T.F||(was?v3Focus(T.h):null)||[ves.width/dpr/2,ves.height/dpr/2];
-  var t0=performance.now(),tr=V3.tr={raf:0};
+  var cv=$("v3C"),box=cv.parentNode,b=v3Shot();if(!b)return;
+  var dpr=window.devicePixelRatio||1,ves=was?b:T.a,bay=was?T.a:b,hV=was?box.clientHeight:T.h0,hB=was?T.h0:box.clientHeight;   // 선박 화면 · 베이 화면일 때의 그림 칸 높이
+  var F=T.F||(was?v3Focus(T.h):null)||[ves.width/dpr/2,ves.height/dpr/2],Fx=F[0]*dpr,Fy=F[1]*dpr;
+  var dark=document.documentElement.getAttribute("data-theme")==="dark",t0=performance.now(),tr=V3.tr={raf:0};
   function sm(q){q=q<0?0:q>1?1:q;return q*q*(3-2*q)}
   (function frame(){if(V3.tr!==tr)return;var t=(performance.now()-t0)/560;
-    if(t>=1||$("v3").hidden||cv.width!==b.width||cv.height!==b.height){V3.tr=null;v3Draw();return}
-    var e=sm(t),q=was?1-e:e,g=cv.getContext("2d"),W=cv.width,H=cv.height,cx=W/2,cy=H/2;   // q: 0 = 선박 그림, 1 = 베이 그림
-    var s0=Math.max(1,H/ves.height),fx=cx+(F[0]*dpr-ves.width/2)*s0,fy=F[1]*dpr*s0;      // 선박 그림 속 그 베이의 자리(두 그림은 칸 높이가 달라 지금 캔버스에 맞춰 놓음)
-    var s=s0*(1+2.4*q),px=fx+(cx-fx)*q,py=fy+(cy-fy)*q,k=Math.min(1,H/bay.height)*(0.28+0.72*q);
-    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
-    g.globalAlpha=1-sm((q-0.2)/0.65);g.setTransform(s,0,0,s,px-F[0]*dpr*s,py-F[1]*dpr*s);g.drawImage(ves,0,0);
-    g.globalAlpha=sm((q-0.3)/0.6);g.setTransform(k,0,0,k,px-bay.width/2*k,py-bay.height/2*k);g.drawImage(bay,0,0);
+    if(t>=1||$("v3").hidden){v3TransEnd();v3Draw();return}
+    var q=was?1-sm(t):sm(t),hc=hV+(hB-hV)*q;                    // q: 0 = 선박 그림, 1 = 베이 그림
+    box.style.height=hc+"px";var W=Math.round(cv.clientWidth*dpr),H=Math.round(hc*dpr);if(cv.width!==W)cv.width=W;cv.height=H;
+    var g=cv.getContext("2d"),s=1+2.4*q,px=Fx+(W/2-Fx)*q,py=Fy+(bay.height/2-Fy)*q,k=0.28+0.72*q;
+    // 선박 그림: 늘 또렷하게, 화면을 다 덮은 채로(가장자리가 비지 않게 붙잡음) 그 베이 자리를 향해 커짐
+    g.setTransform(s,0,0,s,Math.min(0,Math.max(W-ves.width*s,px-Fx*s)),Math.min(0,Math.max(H-ves.height*s,py-Fy*s)));g.drawImage(ves,0,0);
+    // 베이 화면의 바탕: 뒤쪽 절반에서만 서서히
+    var a2=sm((q-0.5)/0.5);if(a2>0){g.setTransform(1,0,0,1,0,0);g.globalAlpha=a2;var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,dark?"#1b222c":"#f1f4f8");gr.addColorStop(1,dark?"#27303c":"#dfe6ee");g.fillStyle=gr;g.fillRect(0,0,W,H)}
+    // 베이 그림: 선박 위의 제 자리에서 커지며 가운데로
+    g.globalAlpha=sm((q-0.1)/0.5);g.setTransform(k,0,0,k,px-bay.width/2*k,py-bay.height/2*k);g.drawImage(bay,0,0);
     g.globalAlpha=1;g.setTransform(dpr,0,0,dpr,0,0);
     tr.raf=requestAnimationFrame(frame)})()}
 function v3BaySet(h){
