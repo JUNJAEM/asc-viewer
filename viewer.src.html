@@ -1274,7 +1274,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
   <section class="win" id="v3" hidden aria-label="VESSEL VIEW">
     <div class="tb"><span id="v3T">VESSEL VIEW</span><small id="v3Hint">끌어서 돌리기 · 휠로 확대 · 컨테이너를 누르면 지정 (Ctrl = 여러 개) · 베이 번호를 누르면 Bay Plan</small><span class="sp"></span>
       <span class="seg" id="v3M" role="group" aria-label="보는 방법"><button type="button" data-vm="3d" title="돌려 볼 수 있는 입체 그림">입체</button><button type="button" data-vm="side" title="옆에서 본 그림 (선수가 오른쪽)">옆모습</button><button type="button" data-vm="top" title="위에서 본 그림 (위쪽이 좌현)">윗모습</button><button type="button" data-vm="both" title="옆모습과 윗모습을 위아래로 같이">옆 + 윗</button></span>
-      <span id="v3Bn" hidden><button type="button" id="v3Bp" title="선미 쪽 베이로" aria-label="선미 쪽 베이로">◀</button><b id="v3Bt"></b><button type="button" id="v3Bx" title="선수 쪽 베이로" aria-label="선수 쪽 베이로">▶</button><button type="button" id="v3Bu" title="방금 한 싣기 · 옮기기를 되돌려요 (Alt + 3)">되돌리기</button><button type="button" id="v3An" aria-pressed="true" title="싣고 내릴 때 컨테이너가 크레인에 매달려 들어오고 나가는 움직임을 보여 줘요. 끄면 바로 바뀌어요">움직임</button><button type="button" id="v3B2" title="이 베이의 Bay Plan(2D)을 띄워요">Bay Plan</button></span>
+      <span id="v3Bn" hidden><button type="button" id="v3Bp" title="선미 쪽 베이로" aria-label="선미 쪽 베이로">◀</button><b id="v3Bt"></b><button type="button" id="v3Bx" title="선수 쪽 베이로" aria-label="선수 쪽 베이로">▶</button><button type="button" id="v3Bu" title="방금 한 싣기 · 옮기기를 되돌려요 (Alt + 3)">되돌리기</button><button type="button" id="v3An" aria-pressed="true" title="싣고 내릴 때 컨테이너가 크레인에 매달려 들어오고 나가는 움직임, 선박 그림과 베이 그림 사이를 오갈 때의 확대 · 축소를 보여 줘요. 끄면 바로 바뀌어요">움직임</button><button type="button" id="v3B2" title="이 베이의 Bay Plan(2D)을 띄워요">Bay Plan</button></span>
       <button type="button" id="v3P" aria-pressed="false" title="베이 하나만 크게 입체로 띄워서 싣고 옮겨요. 지금 실을 수 있는 빈 칸이 초록 상자로 보여요">베이 3D 플래닝</button>
       <button type="button" id="v3H" aria-pressed="false" title="선체를 비쳐 보이게 해서 홀드 안 컨테이너를 봐요">홀드 보기</button>
       <button type="button" id="v3R" title="처음 각도로">처음 각도</button><button type="button" id="v3X" aria-label="닫기">×</button></div>
@@ -5131,12 +5131,39 @@ function v3BayAng(was){var now=V3.bay!=null;if(now===was)return;   // 베이 그
 function v3BayUi(){var on=V3.bay!=null;v3MenuSync();$("v3").classList.toggle("bayp",on);$("v3P").setAttribute("aria-pressed",on);$("v3Bn").hidden=!on;
   $("v3Hint").textContent=V3HINT[on?1:0];$("v3Bt").textContent=on&&V3.B?V3.B.name:"";
   $("v3H").textContent=on?"갑판 화물 숨기기":"홀드 보기";$("v3H").title=on?"갑판 화물을 흐리게 해서 홀드 안을 싣고 옮기기 쉽게 해요":"선체를 비쳐 보이게 해서 홀드 안 컨테이너를 봐요"}
+// ---------- 선박 전체 그림 ↔ 베이 3D 플래닝 사이의 전환 움직임 ----------
+// 두 그림은 그리는 방법 · 보는 각도가 서로 달라서 카메라를 이어서 움직일 수는 없음 → 바뀌기 전 그림과 바뀐 뒤 그림을 한 장씩 찍어 두고 0.56 초 동안 겹쳐서 보여 줌:
+//  들어갈 때 = 선박 그림이 그 베이 자리를 향해 커지며 사라지고, 그 자리에서 베이 그림이 커지며 나타남.  나올 때 = 그 반대(베이 그림이 제 자리로 작아지며 들어가고 선박이 물러나며 나타남).
+// 전환 중에는 v3Draw 를 쉼(V3.tr). 플랜 · 지정은 이미 바뀐 뒤라 누르는 것은 그대로 됨. [움직임] 버튼을 끄면 · '움직임 줄이기' 기기는 바로 바뀜.
+function v3Focus(h){var sx=0,sy=0,n=0;   // 선박 그림에서 그 해치(앞 · 뒤 20' 베이와 40' 베이)가 그려진 자리의 가운데
+  V3.faces.forEach(function(f){if(f[1]==null||Math.abs(f[1]-h)>1)return;f[0].forEach(function(q){sx+=q[0];sy+=q[1];n++})});return n?[sx/n,sy/n]:null}
+function v3Shot(){var cv=$("v3C"),o=document.createElement("canvas");o.width=cv.width;o.height=cv.height;if(!o.width||!o.height)return null;o.getContext("2d").drawImage(cv,0,0);return o}
+function v3TransBegin(was,h){
+  if(V3.tr){cancelAnimationFrame(V3.tr.raf);V3.tr=null}
+  if((h!=null)===was||!V3.anim||V3.still||$("v3").hidden||V3.mode!=="3d"||!V3.M)return null;
+  var a=v3Shot();return a?{a:a,h:was?V3.bay:h,F:was?null:v3Focus(h)}:null}
+function v3TransRun(T,was){
+  if((V3.bay!=null)===was)return;   // 바뀌지 않았으면(그 베이가 없음 등) 그만
+  var cv=$("v3C"),b=v3Shot();if(!b)return;
+  var dpr=window.devicePixelRatio||1,ves=was?b:T.a,bay=was?T.a:b,F=T.F||(was?v3Focus(T.h):null)||[ves.width/dpr/2,ves.height/dpr/2];
+  var t0=performance.now(),tr=V3.tr={raf:0};
+  function sm(q){q=q<0?0:q>1?1:q;return q*q*(3-2*q)}
+  (function frame(){if(V3.tr!==tr)return;var t=(performance.now()-t0)/560;
+    if(t>=1||$("v3").hidden||cv.width!==b.width||cv.height!==b.height){V3.tr=null;v3Draw();return}
+    var e=sm(t),q=was?1-e:e,g=cv.getContext("2d"),W=cv.width,H=cv.height,cx=W/2,cy=H/2;   // q: 0 = 선박 그림, 1 = 베이 그림
+    var s0=Math.max(1,H/ves.height),fx=cx+(F[0]*dpr-ves.width/2)*s0,fy=F[1]*dpr*s0;      // 선박 그림 속 그 베이의 자리(두 그림은 칸 높이가 달라 지금 캔버스에 맞춰 놓음)
+    var s=s0*(1+2.4*q),px=fx+(cx-fx)*q,py=fy+(cy-fy)*q,k=Math.min(1,H/bay.height)*(0.28+0.72*q);
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+    g.globalAlpha=1-sm((q-0.2)/0.65);g.setTransform(s,0,0,s,px-F[0]*dpr*s,py-F[1]*dpr*s);g.drawImage(ves,0,0);
+    g.globalAlpha=sm((q-0.3)/0.6);g.setTransform(k,0,0,k,px-bay.width/2*k,py-bay.height/2*k);g.drawImage(bay,0,0);
+    g.globalAlpha=1;g.setTransform(dpr,0,0,dpr,0,0);
+    tr.raf=requestAnimationFrame(frame)})()}
 function v3BaySet(h){
   if(h!=null&&!(PANELS["bp"+h+"a"]||PANELS["bp"+h+"f"]))h=null;
-  var was=V3.bay!=null;V3.bay=h;V3.hov=null;V3.hovI=null;V3.hovG=null;$("v3Tip").hidden=true;
+  var was=V3.bay!=null,TR=v3TransBegin(was,h);V3.bay=h;V3.hov=null;V3.hovI=null;V3.hovG=null;$("v3Tip").hidden=true;
   V3.B=h!=null?v3Bay(h):null;if(!V3.B)V3.bay=null;V3.sig=v3Sig();V3.seen=st.open;
   V3.an=null;V3.snap=V3.B?v3Snap(V3.B):null;   // 베이를 바꾸면 그 베이의 지금 모습에서 다시 시작
-  v3BayAng(was);v3BayUi();v3Info();v3Draw()}
+  v3BayAng(was);v3BayUi();v3Info();v3Draw();if(TR)v3TransRun(TR,was)}
 function v3BayAuto(){var P,L=v3Hatches(),best=null,n=-1;   // 어느 베이부터: 열어 둔 Bay Plan > 지정한 컨테이너의 베이 > 지난번 베이 > 화물이 가장 많은 베이
   if(st.open&&(P=PANELS[st.open]))return P.p.h;
   if(st.pick.length&&(P=PANELS[BOXP[st.pick[0]]]))return P.p.h;
@@ -5158,6 +5185,7 @@ function v3Build(){V3.M=v3Model();$("v3T").textContent="VESSEL VIEW  "+V3.M.name
   wxLoad(v3Port());v3Info();v3Draw();if(V3.an)v3AnimRun()}
 function v3Draw(){
   var M=V3.M,cv=$("v3C");if(!M||$("v3").hidden)return;
+  if(V3.tr)return;                                              // 선박 ↔ 베이 전환 중(v3TransRun 이 그림)
   if(V3.mode!=="3d")return v3Flat();      // 옆모습 · 윗모습
   if(V3.bay!=null&&V3.B)return v3BayDraw();                     // 베이 3D 플래닝
   var dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
