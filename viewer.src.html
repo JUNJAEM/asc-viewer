@@ -1242,7 +1242,7 @@ body.empty #tabs,body.empty #plStrip{display:none!important}
     <select id="ship"></select>
   </div>
   <section class="win" id="v3" hidden aria-label="VESSEL VIEW">
-    <div class="tb"><span id="v3T">VESSEL VIEW</span><small id="v3Hint">끌어서 돌리기 · 휠로 확대 · 컨테이너를 누르면 지정 (Ctrl = 여러 개) · 베이를 누르면 베이 3D 플래닝</small><span class="sp"></span>
+    <div class="tb"><span id="v3T">VESSEL VIEW</span><small id="v3Hint">끌어서 돌리기 · 휠로 확대 · 컨테이너나 베이를 누르면 그 베이의 3D 플래닝 · Ctrl + 누르기 = 지정 (여러 개)</small><span class="sp"></span>
       <span class="seg" id="v3M" role="group" aria-label="보는 방법"><button type="button" data-vm="3d" title="돌려 볼 수 있는 입체 그림">입체</button><button type="button" data-vm="side" title="옆에서 본 그림 (선수가 오른쪽)">옆모습</button><button type="button" data-vm="top" title="위에서 본 그림 (위쪽이 좌현)">윗모습</button><button type="button" data-vm="both" title="옆모습과 윗모습을 위아래로 같이">옆 + 윗</button></span>
       <span id="v3Bn" hidden><button type="button" id="v3Bp" title="선미 쪽 베이로" aria-label="선미 쪽 베이로">◀</button><b id="v3Bt"></b><button type="button" id="v3Bx" title="선수 쪽 베이로" aria-label="선수 쪽 베이로">▶</button><button type="button" id="v3Bu" title="방금 한 싣기 · 옮기기를 되돌려요 (Alt + 3)">되돌리기</button><button type="button" id="v3An" aria-pressed="true" title="싣고 내릴 때 컨테이너가 크레인에 매달려 들어오고 나가는 움직임, 선박 그림과 베이 그림 사이를 오갈 때의 확대 · 축소를 보여 줘요. 끄면 바로 바뀌어요">움직임</button><button type="button" id="v3B2" title="이 베이의 Bay Plan(2D)을 띄워요">Bay Plan</button></span>
       <button type="button" id="v3P" aria-pressed="false" title="베이 하나만 크게 입체로 띄워서 싣고 옮겨요. 지금 실을 수 있는 빈 칸이 초록 상자로 보여요">베이 3D 플래닝</button>
@@ -4900,7 +4900,7 @@ function v3Flat(){
 // 베이 하나(해치 하나 = 앞 20' 베이 + 뒤 20' 베이, 40' 는 둘에 걸침)만 크게 입체로 띄우고, 지금 실을 수 있는 빈 칸을 초록 반투명 상자로 보여 줌.
 // 싣기 · 옮기기 · 내리기는 2D 와 같은 함수(plMove · plLoad · plPaint · plUnplan · plErase · plUnshift)와 같은 규칙(whyNot — OOG DEAD 포함)을 그대로 씀.
 // 여기서는 '어느 칸 · 어느 컨테이너를 눌렀는지'만 그 함수들에 넘김 → 2D 와 결과가 달라질 수 없음.
-var V3HINT=["끌어서 돌리기 · 휠로 확대 · 컨테이너를 누르면 지정 (Ctrl = 여러 개) · 베이를 누르면 베이 3D 플래닝","컨테이너를 누르면 지정 → 초록 빈 칸을 누르면 그 자리로 이동 · 싣기는 위 메뉴의 로드리스트 · 팔레트를 켜고 초록 칸 누르기"];
+var V3HINT=["끌어서 돌리기 · 휠로 확대 · 컨테이너나 베이를 누르면 그 베이의 3D 플래닝 · Ctrl + 누르기 = 지정 (여러 개)","컨테이너를 누르면 지정 → 초록 빈 칸을 누르면 그 자리로 이동 · 싣기는 위 메뉴의 로드리스트 · 팔레트를 켜고 초록 칸 누르기"];
 var WHY0={"40' 를 실을 수 없는 칸":1,"이미 실려 있는 칸":1,"밑이 비어 있는 칸":1,"실을 수 없는 칸":1,"40' 위에 20' 는 못 실음":1};   // whyNot0 의 까닭. 이 밖의 까닭은 OOG 규칙(DEAD)
 function v3Hatches(){var o=[];ORD.forEach(function(id){var h=PANELS[id].p.h;if(o.indexOf(h)<0)o.push(h)});return o}   // 선수 → 선미
 function v3BayName(h){var f=PANELS["bp"+h+"f"],a=PANELS["bp"+h+"a"];return "BAY "+[f&&f.p.name,a&&a.p.name].filter(Boolean).join(" · ")}
@@ -5430,21 +5430,27 @@ function v3Open(on){if(on==null)on=$("v3").hidden;$("v3").hidden=!on;v3MenuSync(
       cv.classList.toggle("pt",!!f);t.hidden=!f;if(f){t.textContent=bi!=null?v3BoxTip(bi):v3SlotTip(gc);tipAt(q)}return}
     if(b!==V3.hov||bi!==V3.hovI){V3.hov=b;V3.hovI=bi;v3Draw()}
     cv.classList.toggle("pt",!!f);t.hidden=!f;
-    if(f){t.textContent=bi!=null?v3BoxTip(bi):"BAY "+(b<10?"0":"")+b+(V3.mode==="3d"?"  ·  누르면 베이 3D 플래닝":"  ·  누르면 Bay Plan");
+    if(f){t.textContent=bi!=null?v3BoxTip(bi)+(V3.mode==="3d"?"  ·  누르면 베이 3D 플래닝":""):"BAY "+(b<10?"0":"")+b+(V3.mode==="3d"?"  ·  누르면 베이 3D 플래닝":"  ·  누르면 Bay Plan");
       tipAt(q)}});
   cv.addEventListener("pointerup",function(e){var Bd=bd;bd=null;
     if(Bd&&Bd.on){d=null;bandOff();if(Bd.btn===2)noCtx=Date.now();
       var r=cv.getBoundingClientRect(),cl=function(v,m){return Math.max(0,Math.min(m,v))};
       v3Band(Bd.btn,cl(Math.min(Bd.x,e.clientX)-r.left,r.width),cl(Math.min(Bd.y,e.clientY)-r.top,r.height),cl(Math.max(Bd.x,e.clientX)-r.left,r.width),cl(Math.max(Bd.y,e.clientY)-r.top,r.height),Bd.ct,Bd.sh||e.shiftKey);return}
     var D=d;d=null;if(!D||D.mv)return;
+    if(performance.now()-(V3.inAt||-1e9)<450)return;            // 선박 그림에서 눌러 막 베이로 들어온 직후: 따라 누른 것(두 번 누르기의 둘째)은 베이 그림에서 엉뚱한 것을 건드리지 않게 무시
     var q=xy(e),f=v3Hit(q[0],q[1]);V3.ups=[V3.ups?V3.ups[1]:-1,f&&f[2]!=null?f[2]:-1];if(!f)return;
     if(v3BayOn()){if(f[2]!=null)v3BayBox(f[2],0,e);else if(f[3])v3Put(f[3],e);return}
-    if(f[2]!=null)return v3PickBox(f[2],e.ctrlKey||e.metaKey||MULTI);
+    if(f[2]!=null){var bx=f[2],ad=e.ctrlKey||e.metaKey||MULTI,pid=BOXP[bx];
+      if(V3.mode!=="3d"||ad||!pid||!PANELS[pid])return v3PickBox(bx,ad);   // Ctrl(터치: 여러 개 고르기) = 선박 그림에 머문 채 지정만 더하기 · 빼기
+      // 입체 그림에서 컨테이너를 그냥 누르면: 그 컨테이너를 지정한 채로, 그 컨테이너가 있는 베이의 베이 3D 플래닝으로 확대해 들어감 (사용자 지시)
+      if(st.pick.length!==1||st.pick[0]!==bx)v3PickBox(bx,false);
+      V3.last=PANELS[pid].p.h;V3.inAt=performance.now();return v3BaySet(V3.last)}
     var b=f[1],id=BAY2P[b]||BAY2P[b+1]||BAY2P[b-1];if(!id)return;
-    if(V3.mode==="3d"&&PANELS[id]){V3.last=PANELS[id].p.h;return v3BaySet(V3.last)}   // 입체 그림: 그 베이의 베이 3D 플래닝으로 확대해 들어감 (사용자 지시). Bay Plan(2D)은 그 안의 [Bay Plan] 버튼
+    if(V3.mode==="3d"&&PANELS[id]){V3.last=PANELS[id].p.h;V3.inAt=performance.now();return v3BaySet(V3.last)}   // 입체 그림: 그 베이의 베이 3D 플래닝으로 확대해 들어감 (사용자 지시). Bay Plan(2D)은 그 안의 [Bay Plan] 버튼
     openBay(id)});
-  // 컨테이너를 두 번 누르면 그 베이의 Bay Plan 이 그 컨테이너를 고른 채로 뜸. 오른쪽 버튼 = 그 컨테이너의 지정 풀기
-  cv.addEventListener("dblclick",function(e){var q=xy(e),f=v3Hit(q[0],q[1]);if(!f||f[2]==null)return;var i=f[2],id=BOXP[i];if(!id)return;
+  // (베이 3D 플래닝 · 옆모습 · 윗모습) 컨테이너를 두 번 누르면 그 베이의 Bay Plan 이 그 컨테이너를 고른 채로 뜸. 오른쪽 버튼 = 그 컨테이너의 지정 풀기
+  // 선박 입체 그림에서는 한 번 누르면 베이 3D 플래닝으로 들어가므로 두 번 누르기는 없음(막 들어온 직후의 것은 무시)
+  cv.addEventListener("dblclick",function(e){if(performance.now()-(V3.inAt||-1e9)<700)return;var q=xy(e),f=v3Hit(q[0],q[1]);if(!f||f[2]==null)return;var i=f[2],id=BOXP[i];if(!id)return;
     if(!V3.ups||V3.ups[0]!==i)return;   // 두 번 다 같은 컨테이너를 눌렀을 때만 (초록 칸을 두 번 눌러 방금 실린 컨테이너에는 반응하지 않음)
     st.pick=[i];st.open=id;showBox(i);render()});
   cv.addEventListener("contextmenu",function(e){var q=xy(e),f=v3Hit(q[0],q[1]);
@@ -5526,7 +5532,7 @@ var KEYS=[
   {keys:["Alt","휠"],d:"General Plan 확대 · 축소"},
   {keys:["더블클릭"],d:"베이를 Bay Plan 창으로 열기"},
   {keys:["VESSEL VIEW"],d:"General Plan 윗줄의 묶음 버튼: General Plan 선체 윤곽 · 선박 그림 창(입체 · 옆모습 · 윗모습) · 베이 3D 플래닝을 켜고 꺼요"},
-  {keys:["VESSEL VIEW","클릭"],d:"입체 그림에서 컨테이너 지정 (Ctrl+클릭 = 여러 개, 오른쪽 버튼 = 해제, 더블클릭 = 그 베이의 Bay Plan). 지정은 General Plan · Bay Plan 과 같은 것"},
+  {keys:["VESSEL VIEW","클릭"],d:"선박 입체 그림에서 컨테이너나 베이를 누르면 그 베이의 3D 플래닝으로 (Ctrl+클릭 = 머문 채 지정 · 여러 개, 오른쪽 버튼 = 해제). 베이 3D 플래닝에서는 클릭 = 지정, 더블클릭 = 그 베이의 Bay Plan. 지정은 General Plan · Bay Plan 과 같은 것"},
   {keys:["베이 3D 플래닝","클릭"],d:"베이 하나를 입체로 띄워 플래닝: 컨테이너를 눌러 지정 → 초록 빈 칸을 누르면 이동 (ROB 는 Shift+클릭). 로드리스트 · 팔레트 모드에서는 초록 칸 = 싣기, 컨테이너에 오른쪽 버튼 = 내리기 · 지우기. 빨간 칸 = OOG 때문에 못 쓰는 칸(DEAD). General Plan 에서 베이를 누르면 3D 도 그 베이로 넘어가요. Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정, 지정한 뒤(또는 로드리스트 · 팔레트에서) 초록 칸 위로 Ctrl + 끌기 = 여러 칸에 한꺼번에 놓기. 오른쪽 버튼 끌기 = 네모 안의 것 내리기 · 지우기"},
   {keys:["←"],or:["→"],d:"Bay Plan 창에서 옆 베이로 넘기기"},
   {keys:["Enter"],d:"찾은 컨테이너의 베이 열기 · 고친 값 반영"},
