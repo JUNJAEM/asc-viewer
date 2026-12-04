@@ -1286,7 +1286,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-04 10:28 판</small></div>
+  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-04 10:52 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -1360,7 +1360,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
     <button type="button" id="v3PBtn" aria-pressed="false" title="베이 하나만 크게 입체로 띄워서 싣고 옮겨요. 지금 실을 수 있는 빈 칸이 초록 상자로 보여요. 베이 그림 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아가요. 다시 누르면 꺼져요">베이 3D 플래닝</button>
     <button type="button" id="v3Btn" aria-pressed="false" title="General Plan 위에 선박 그림 창을 켜고 꺼요 (입체 · 옆모습 · 윗모습). 입체 그림에서 컨테이너를 눌러 지정할 수 있어요">선박 그림 창</button>
     <button type="button" id="rcBtn" aria-pressed="false" title="플랜 리모컨 — General Plan 을 보면서 아래 조작판으로 컨테이너를 집고 · 놓고 · 바꿔요 (폰에서 고치기 좋게)">모바일 리모컨</button>
-    <button type="button" id="imgBtn" title="지금 보이는 General Plan을 포트 표·BSA와 함께 그림(PNG)으로 저장해요. 컨테이너 찾기(Alt + F)로 찾아 둔 컨테이너가 있으면 그 컨테이너가 계속 반짝이는 GIF 로 저장돼요 (메일에 넣는 용도)">이미지로 저장</button>
+    <button type="button" id="imgBtn" title="지금 보이는 General Plan을 포트 표·BSA와 함께 그림(PNG)으로 저장해요. 컨테이너 찾기(Alt + F)로 찾아 둔 컨테이너가 있으면 그 컨테이너가 계속 반짝이는 GIF 두 개(General Plan · 베이 3D 플래닝)로 저장돼요 (메일에 넣는 용도)">이미지로 저장</button>
     <select id="lay" aria-label="베이 배열" title="베이 배열">
       <option value="row">한 줄로</option><option value="wrap">여러 줄로</option></select>
     <span class="zoom"><button type="button" id="zO" aria-label="축소" title="축소 (Alt + 휠)">−</button>
@@ -1377,7 +1377,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
 </div>
 <div id="bw" hidden><div class="bwin win" role="dialog" aria-label="Bay Plan">
   <div class="tb"><span id="bwT"></span><small id="bwS"></small><span class="sp"></span>
-    <button type="button" id="bwM" title="고른 컨테이너로 BPT 긴급양하 요청 메일을 만들어요. 고른 것이 없으면 컨테이너 찾기로 찾은 컨테이너로 만들어요" disabled>긴급양하 메일 생성</button>
+    <button type="button" id="bwM" title="고른 컨테이너로 BPT 긴급양하 요청 메일을 만들어요. 고른 것이 없으면 컨테이너 찾기로 찾은 컨테이너로 만들어요. 본문에 베이 그림 · 베이 3D 그림이 그 컨테이너가 반짝이는 GIF 로 들어가요" disabled>긴급양하 메일 생성</button>
     <button type="button" id="bwC" title="POD를 바꾼(COD) 컨테이너를 골라 COD NOTICE 메일을 만들어요. 고른 것이 없으면 컨테이너 찾기로 찾은 컨테이너로 만들어요" disabled>COD 메일 생성</button>
     <button type="button" id="bwFl" hidden title="이 베이를 다른 플랜에서 봐요 (직전에 보던 플랜으로 넘어가요 — 북항 ↔ 신항 견주기)"></button>
     <button type="button" id="bwP" aria-label="왼쪽 베이" title="왼쪽 베이 (←)">◀</button><button type="button" id="bwN" aria-label="오른쪽 베이" title="오른쪽 베이 (→)">▶</button>
@@ -2611,7 +2611,7 @@ function port5(c){   // ASC 3글자 -> 5글자 (그 플랜의 DEST 칸이 먼저
   var B=st.plan.boxes;for(var i=0;i<B.length;i++){var d=B[i].dest;if(d&&d.length===5&&d.slice(2)===c)return d}
   return (window.ASC_PORTS||{})[c]||c;
 }
-function bayPng(tt,lg){   // 고른 컨테이너가 있는 베이들을 그림으로 (고른 칸 = 빨강). tt = 제목 꼬리, lg = 범례 글
+function bayPng(tt,lg,alt){   // alt = 반짝이는 GIF 의 다른 박자: 고른 칸을 옅은 노랑으로 (빨간 테두리는 그대로)   // 고른 컨테이너가 있는 베이들을 그림으로 (고른 칸 = 빨강). tt = 제목 꼬리, lg = 범례 글
   var ids=[];ORD.forEach(function(id){st.pick.forEach(function(i){if(BOXP[i]===id&&ids.indexOf(id)<0)ids.push(id)})});
   var S=2,CW=24,CH=19,LB=26,TOP=40,GAP=34,HB=8,PER=4;
   var dims=ids.map(function(id){var Q=PANELS[id];return {w:LB*2+Q.rs.length*CW,h:TOP+16+(Q.T.D.length+Q.T.H.length)*CH+(Q.T.D.length&&Q.T.H.length?HB+10:0)+18}});
@@ -2619,6 +2619,10 @@ function bayPng(tt,lg){   // 고른 컨테이너가 있는 베이들을 그림�
   var W=Math.max.apply(null,lines.map(function(L){return L.reduce(function(a,k){return a+dims[k].w+GAP},-GAP)}))+20;
   var lineH=lines.map(function(L){return Math.max.apply(null,L.map(function(k){return dims[k].h}))});
   var H=30+lineH.reduce(function(a,b){return a+b+14},0)+26;
+  // 베이가 하나뿐이라 그림이 좁을 때 제목 · 범례가 오른쪽에서 잘리지 않게: 그 글 너비만큼은 넓힘
+  var vn0=(st.ship&&SHIPS&&SHIPS[st.ship]&&SHIPS[st.ship].n)||st.plan.vsl||st.ship||"",mc=document.createElement("canvas").getContext("2d");
+  mc.font="bold 14px Arial";W=Math.max(W,Math.ceil(mc.measureText((vn0?"M/V "+vn0+"  ":"")+(st.plan.voy||"")+"  -  "+(tt||"긴급양하 요청 "+st.pick.length+" VAN")).width)+22);
+  mc.font="12px Arial";W=Math.max(W,Math.ceil([lg||"긴급양하 요청 컨테이너","적재 컨테이너"].reduce(function(a,t){return a+38+mc.measureText(t).width},10)+mc.measureText("빗금 = 40'").width)+12);
   var cv=document.createElement("canvas");cv.width=W*S;cv.height=H*S;var g=cv.getContext("2d");g.scale(S,S);
   g.fillStyle="#fff";g.fillRect(0,0,W,H);g.textBaseline="middle";
   var vn=(st.ship&&SHIPS&&SHIPS[st.ship]&&SHIPS[st.ship].n)||st.plan.vsl||st.ship||"";
@@ -2632,8 +2636,8 @@ function bayPng(tt,lg){   // 고른 컨테이너가 있는 베이들을 그림�
       function tiers(ts){ts.forEach(function(t){
         g.fillStyle="#1a3fbf";g.font="11px Arial";g.fillText(pad(t),x0+LB/2,y+CH/2);g.fillText(pad(t),x+rs.length*CW+LB/2,y+CH/2);
         rs.forEach(function(r,j){var c=p.cell(r,t),cx=x+j*CW,pk=c.b&&st.pick.indexOf(c.b.i)>=0;
-          if(c.b){g.fillStyle=pk?"#ff1a1a":"#c9c9c9";g.fillRect(cx,y,CW,CH);
-            if(c.f40){g.save();g.beginPath();g.rect(cx,y,CW,CH);g.clip();g.strokeStyle=pk?"rgba(255,255,255,.8)":"rgba(0,0,0,.45)";g.lineWidth=1;
+          if(c.b){g.fillStyle=pk?(alt?"#fff3a0":"#ff1a1a"):"#c9c9c9";g.fillRect(cx,y,CW,CH);
+            if(c.f40){g.save();g.beginPath();g.rect(cx,y,CW,CH);g.clip();g.strokeStyle=pk&&!alt?"rgba(255,255,255,.8)":"rgba(0,0,0,.45)";g.lineWidth=1;
               for(var d=-CH;d<CW;d+=5){g.beginPath();g.moveTo(cx+d,y+CH);g.lineTo(cx+d+CH,y);g.stroke()}g.restore()}
             g.strokeStyle="#333";g.lineWidth=1;g.strokeRect(cx+.5,y+.5,CW-1,CH-1);
             if(pk){g.strokeStyle="#7a0000";g.lineWidth=2;g.strokeRect(cx+1,y+1,CW-2,CH-2)}}
@@ -2651,8 +2655,12 @@ function bayPng(tt,lg){   // 고른 컨테이너가 있는 베이들을 그림�
   [["#ff1a1a",lg||"긴급양하 요청 컨테이너"],["#c9c9c9","적재 컨테이너"]].forEach(function(L){g.fillStyle=L[0];g.fillRect(lx,ly-6,14,12);g.strokeStyle="#333";g.strokeRect(lx+.5,ly-5.5,13,11);
     g.fillStyle="#000";g.fillText(L[1],lx+20,ly);lx+=20+g.measureText(L[1]).width+18});
   g.fillText("빗금 = 40'",lx,ly);
-  return {b64:cv.toDataURL("image/png").split(",")[1],w:W,h:H};
+  return {b64:alt?"":cv.toDataURL("image/png").split(",")[1],w:W,h:H,cv:cv};
 }
+// 긴급양하 메일용: 고른 칸이 빨강 ↔ 옅은 노랑으로 반짝이는 베이 그림 GIF (첫 장 · 멈춘 모습 = 예전 그림과 같은 빨강). 못 만들면 예전처럼 PNG
+function bayGif(tt,lg){var A=bayPng(tt,lg);
+  try{var G=gifBlink(A.cv,bayPng(tt,lg,1).cv,300000);return {b64:outB64(gifBytes(G)),w:A.w,h:A.h,gif:1}}catch(e){return A}}
+function bay3dMail(){var T=bay3dGif(st.pick,500000,"노란 테두리 = 긴급양하 요청 컨테이너  (" +st.pick.length+" VAN)");return T?{b64:outB64(gifBytes(T.G)),w:T.w,h:T.h}:null}
 // 받는 사람·참조 줄: mail-config.js (window.ASC_MAIL) 의 고정값. 그 파일이 없으면(깃허브 페이지 등) 비워 둠 — 메일 주소를 공개 코드에 넣지 않으려고.
 function mailTo(kind){
   var c=(window.ASC_MAIL||{})[kind]||{},out=[];
@@ -2748,11 +2756,12 @@ function urgentMail(){
   var hd=["Cntr No","POSITION","POL","POD","OPR","DEST","SzTp","WGT","FE"];
   var rows=bx.map(function(b){return '<tr>'+[b.cntr,pad(b.bay)+"-"+pad(b.row)+"-"+pad(b.tier),port5(b.pol),port5(b.pod),b.line||"",b.dest||port5(b.pod),b.type||"",b.kg.toLocaleString("en-US"),b.fe].map(function(v){return td(v)}).join("")+'</tr>'}).join("");
   var tot={},to=[];bx.forEach(function(b){var k=b.type||"-";if(!tot[k]){tot[k]=0;to.push(k)}tot[k]++});
-  var img=bayPng();
+  var img=bayGif(),img3=bay3dMail();   // 본문 그림 두 장: 베이 그림 · 베이 3D 그림 (둘 다 요청 컨테이너가 반짝이는 GIF)
   var html='<html><head><meta charset="utf-8"></head><body>'+
     dv(F,"TO : BPT 플래너실")+dv(F,"CC : 참조처 제위")+dv(F,"FM : 장금상선 / 흥아라인 부산운항팀")+dv(F,"")+
     dv(F,"격무에 노고 많으십니다.")+dv(F,"")+dv(F,"표제의 건과 관련하여, 당사 수입 화주로 부터 하기와 같이 긴급 양하 요청을 받아 이에 전달 드립니다")+dv(F,"")+
-    '<div style="'+F+'"><img src="cid:bayplan@ascviewer" width="'+img.w+'" height="'+img.h+'" alt="Bay Plan"></div>'+dv(C,"")+
+    '<div style="'+F+'"><img src="cid:bayplan@ascviewer" width="'+img.w+'" height="'+img.h+'" alt="Bay Plan"></div>'+
+    (img3?dv(C,"")+'<div style="'+F+'"><img src="cid:bay3d@ascviewer" width="'+img3.w+'" height="'+img3.h+'" alt="Bay 3D"></div>':"")+dv(C,"")+
     dv(C,"선명/항차 : M/V "+esc(vn)+(voy?" / "+esc(voy):"")+"&nbsp;")+dv(C,"터미널 :&nbsp;")+dv(C,"CNTR INFO :&nbsp;")+dv(C,"")+
     '<table cellspacing="0" cellpadding="0" border="0" style="border-collapse: collapse; border-spacing: 0px;"><tbody><tr>'+hd.map(function(h){return td(h,1)}).join("")+'</tr>'+rows+'</tbody></table>'+
     dv(C,"TOTAL : "+to.map(function(k){return esc(k)+" X "+tot[k]+" VAN"}).join(" / ")+"&nbsp;")+dv(C,"")+dv(F,"")+
@@ -2760,20 +2769,22 @@ function urgentMail(){
     '<p style="margin:0;'+F+'">==================================================</p>'+
     '<p style="margin:0;'+F+'">장금상선&amp;흥아라인 부산운항팀<br>Sinokor&amp;Heung-A Line, Busan Operation Team<br>Team(24/7) +82-10-3720-0270 (SKR), +82-10-3596-5258 (HAL)<br>Email : <a href="mailto:bvot@sinokor.co.kr">bvot@sinokor.co.kr</a> (team)</p>'+
     '<p style="margin:0;'+F+'">==================================================</p></body></html>';
-  if(pmOn())return pmOpen({kind:"urgent",title:"긴급양하 요청 메일",subject:subj,html:html,png:img,to:pmList((window.ASC_MAIL||{}).urgent,"to"),cc:pmList((window.ASC_MAIL||{}).urgent,"cc"),
+  if(pmOn())return pmOpen({kind:"urgent",title:"긴급양하 요청 메일",subject:subj,html:html,png:img,pics:img3?[{cid:"bay3d@ascviewer",name:"bay3d.gif",b64:img3.b64}]:[],to:pmList((window.ASC_MAIL||{}).urgent,"to"),cc:pmList((window.ASC_MAIL||{}).urgent,"cc"),
     note:"본문의 «터미널 :» 자리를 채워 주세요."});   // 폰: 파일로 받는 대신 내용을 확인하고 회사 PC 의 아웃룩으로 보냄
   var u8=function(x){return btoa(unescape(encodeURIComponent(x)))}, hw=function(x){return /^[\x20-\x7e]*$/.test(x)?x:"=?UTF-8?B?"+u8(x)+"?="};
   var w76=function(x){return x.replace(/.{76}/g,"$&\r\n")}, bd="----=_ascviewer_"+Date.now();
   var eml=mailTo("urgent").concat(["Subject: "+hw(subj),"X-Unsent: 1","MIME-Version: 1.0",
     'Content-Type: multipart/related; boundary="'+bd+'"; type="text/html"',"",
     "--"+bd,'Content-Type: text/html; charset="utf-8"',"Content-Transfer-Encoding: base64","",w76(u8(html)),"",
-    "--"+bd,'Content-Type: image/png; name="bayplan.png"',"Content-Transfer-Encoding: base64","Content-ID: <bayplan@ascviewer>",
-    'Content-Disposition: inline; filename="bayplan.png"',"",w76(img.b64),"","--"+bd+"--",""]).join("\r\n");
+    "--"+bd,'Content-Type: image/'+(img.gif?"gif":"png")+'; name="bayplan.'+(img.gif?"gif":"png")+'"',"Content-Transfer-Encoding: base64","Content-ID: <bayplan@ascviewer>",
+    'Content-Disposition: inline; filename="bayplan.'+(img.gif?"gif":"png")+'"',"",w76(img.b64),""],
+    img3?["--"+bd,'Content-Type: image/gif; name="bay3d.gif"',"Content-Transfer-Encoding: base64","Content-ID: <bay3d@ascviewer>",'Content-Disposition: inline; filename="bay3d.gif"',"",w76(img3.b64),""]:[],
+    ["--"+bd+"--",""]).join("\r\n");
   var a=document.createElement("a"), url=URL.createObjectURL(new Blob([eml],{type:"message/rfc822"}));
   a.href=url;a.download="긴급양하_"+(st.ship||"")+"_"+voy+".eml";document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(url);a.remove()},4000);
   var f=mailF(),o=f.querySelector(".ok");if(!o){o=document.createElement("div");o.className="ok";f.appendChild(o)}
-  o.textContent="메일 파일을 받았어요. 브라우저의 다운로드 목록에서 열면 아웃룩 새 메일 창이 떠요. 터미널 칸만 채우고 보내기를 누르세요.";
+  o.textContent="메일 파일을 받았어요. 브라우저의 다운로드 목록에서 열면 아웃룩 새 메일 창이 떠요. 터미널 칸만 채우고 보내기를 누르세요."+(img.gif?" 본문의 베이 그림"+(img3?" · 베이 3D 그림":"")+"은 받는 사람 메일에서 반짝여요 (쓰는 창에서는 멈춰 보여요).":"");
 }
 function openBay(id){st.open=id;st.sel=-1;$("sheet").hidden=true;render()}
 function unmark(i){if(st.sel===i){st.sel=-1;$("sheet").hidden=true}}   // 표식을 지운 컨테이너가 상세에 떠 있었으면 닫음
@@ -3623,15 +3634,18 @@ function saveImg(){
   function draw(cls,K,then){var im=new Image();
     im.onload=function(){try{var c=document.createElement("canvas");c.width=Math.round(W*K);c.height=Math.round(H*K);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);then(c)}catch(e){fail()}};
     im.onerror=fail;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgOf(cls))}
-  function down(bl,ext){var a=document.createElement("a"),u=URL.createObjectURL(bl);
-    a.href=u;a.download=((st.ship||"PLAN")+"_"+(st.plan.voy||"")).replace(/[^\w.-]+/g,"_")+"_GENERAL_PLAN."+ext;document.body.appendChild(a);a.click();
+  function down(bl,ext,tag){var a=document.createElement("a"),u=URL.createObjectURL(bl);
+    a.href=u;a.download=((st.ship||"PLAN")+"_"+(st.plan.voy||"")).replace(/[^\w.-]+/g,"_")+"_"+(tag||"GENERAL_PLAN")+"."+ext;document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000)}
   if(!blink)return draw("",2,function(c){c.toBlob(function(bl){if(!bl)return fail();down(bl,"png")},"image/png")});
   // 컨테이너 찾기로 찾은 것이 있으면: 그 컨테이너가 계속 반짝이는 GIF (메일에 넣는 용도). 그림이 아주 크면 조금 줄여서 파일이 무거워지지 않게
   var K=W*H*4<=4.2e6?2:W*H*2.25<=4.2e6?1.5:1;
   draw(" qa",K,function(ca){draw("",K,function(cb){
     try{var G=gifBlink(ca,cb);down(new Blob(G.parts,{type:"image/gif"}),"gif");
-      say("반짝이는 GIF 로 저장했어요 ("+Math.round(G.bytes/1024)+" KB). 아웃룩에서는 삽입 › 그림으로 메일 본문에 넣어 주세요 (복사 · 붙여넣기 하면 멈춘 그림이 돼요).")}
+      // 베이 3D 플래닝 그림도 같이 (찾은 컨테이너가 있는 베이들). 파일 두 개를 잇달아 받으므로 조금 띄움 — 브라우저가 «여러 파일 받기»를 물으면 허용
+      var T=bay3dGif(foundIds());
+      if(T)setTimeout(function(){try{down(new Blob(T.G.parts,{type:"image/gif"}),"gif","BAY_3D")}catch(e){}},700);
+      say("반짝이는 GIF "+(T?"2개(General Plan "+Math.round(G.bytes/1024)+" KB · 베이 3D "+Math.round(T.G.bytes/1024)+" KB)를":"로 ("+Math.round(G.bytes/1024)+" KB)")+" 저장했어요."+(T&&T.more?" 베이 3D 그림은 앞의 6개 베이만 담았어요.":"")+" 아웃룩에서는 삽입 › 그림으로 메일 본문에 넣어 주세요 (복사 · 붙여넣기 하면 멈춘 그림이 돼요).")}
     catch(e){fail()}})});
 }
 // ---------- 반짝이는 GIF 만들기 (찾은 컨테이너 강조용) ----------
@@ -3652,7 +3666,8 @@ function gifLzw(px){   // 색 번호(0~255) 줄 → GIF 의 LZW 데이터 (최�
   var o=new Uint8Array(1+nb+Math.ceil(nb/255)+1),q=0,j=0,m;o[q++]=8;
   while(j<nb){m=Math.min(255,nb-j);o[q++]=m;o.set(by.subarray(j,j+m),q);q+=m;j+=m}
   o[q++]=0;return o}
-function gifBlink(ca,cb){
+function gifBytes(G){var u=new Uint8Array(G.bytes),o=0;G.parts.forEach(function(p){u.set(p,o);o+=p.length});return u}
+function gifBlink(ca,cb,budget){
   var W=ca.width,H=ca.height,N=W*H,A=ca.getContext("2d").getImageData(0,0,W,H).data,B=cb.getContext("2d").getImageData(0,0,W,H).data;
   var i,p,x,y,df=new Uint8Array(N),TS=32,tw=Math.ceil(W/TS),th=Math.ceil(H/TS),tile=new Uint8Array(tw*th),lab=new Int32Array(tw*th).fill(-1),R=[];
   for(i=0,p=0;i<N;i++,p+=4)if(A[p]!==B[p]||A[p+1]!==B[p+1]||A[p+2]!==B[p+2]){df[i]=1;tile[(((i/W)|0)/TS|0)*tw+((i%W)/TS|0)]=1}
@@ -3686,7 +3701,7 @@ function gifBlink(ca,cb){
       for(yy=r.y0;yy<=r.y1;yy++)for(xx=r.x0;xx<=r.x1;xx++,q++){ii=yy*W+xx;px[q]=df[ii]?(on?fa[ii]:ix(B,ii*4)):255}
       var F=frame(px,r.x0,r.y0,pw,ph,j<R.length-1?2:D-2*(R.length-1),true);cyc.push(F[0],F[1]);per+=F[0].length+F[1].length})});
     cyc=cyc.slice(R.length*2).concat(cyc.slice(0,R.length*2));                // 차례: 평소 모습 조각들 → 강조된 모습 조각들
-    n=Math.max(30,Math.min(700,Math.floor(600000/per)));                      // 한 바퀴 = 평소 · 강조를 n 번 (0.86초씩, 최대 10분). 조각이 크면 파일이 0.6 MB 넘게 늘지 않도록 줄임
+    n=Math.max(30,Math.min(700,Math.floor((budget||600000)/per)));                      // 한 바퀴 = 평소 · 강조를 n 번 (0.86초씩, 최대 10분). 조각이 크면 파일이 0.6 MB 넘게 늘지 않도록 줄임
     for(i=0;i<n;i++)parts=parts.concat(cyc)}
   parts.push(new Uint8Array([0x3B]));
   var bytes=0;parts.forEach(function(u){bytes+=u.length});
@@ -5364,8 +5379,9 @@ function pmSig(){var F="font-family: Arial, Helvetica, sans-serif; font-size: 11
 function pmOpen(d){
   var r=new Uint8Array(18);crypto.getRandomValues(r);var n="";for(var i=0;i<r.length;i++)n+=String.fromCharCode(r[i]);
   d.n=btoa(n).replace(/\+/g,"-").replace(/\//g,"_");d.to=d.to||[];d.cc=d.cc||[];
-  if(d.png){d.png.url="data:image/png;base64,"+d.png.b64}
+  if(d.png){d.png.url="data:image/"+(d.png.gif?"gif":"png")+";base64,"+d.png.b64}
   var m=/<body[^>]*>([\s\S]*)<\/body>/i.exec(d.html);d.body=(m?m[1]:d.html);if(d.png)d.body=d.body.split("cid:bayplan@ascviewer").join(d.png.url);
+  (d.pics||[]).forEach(function(p){p.url="data:image/"+(/\.png$/.test(p.name)?"png":"gif")+";base64,"+p.b64;d.body=d.body.split("cid:"+p.cid).join(p.url)});   // 본문 안의 다른 그림 (베이 3D 그림)
   PM={d:d,busy:false,err:"",done:"",sure:false,sent:false};$("pmV").hidden=false;pmDraw();pmFit();
   if(d.kind==="reply"&&d.id&&!d.who){PM.load=true;pmFoot();
     mlGet("/mailwho?id="+encodeURIComponent(d.id)).then(function(w){if(PM.d!==d)return;var me=String(w.me||"").toLowerCase(),seen={};
@@ -5395,7 +5411,7 @@ function pmAdd(inp){var d=PM.d,k=inp.dataset.pma,v=inp.value.trim().replace(/[;,
   if(!d.to.concat(d.cc).some(function(x){return x.a===o.a}))d[k].push(o);PM.sure=false;pmChips();pmFoot();var n=$("pmV").querySelector('input[data-pma="'+k+'"]');if(n)n.focus();return true}
 function pmDraw(){var d=PM.d;if(!d)return;
   $("pmT").textContent=d.title||"메일 보내기";
-  var att=(d.png?'<span class="fx">베이 그림 — 본문 안에 들어가요</span>':"")+
+  var att=(d.png?'<span class="fx">베이 그림'+(d.pics&&d.pics.length?" · 베이 3D 그림":"")+' — 본문 안에 들어가요'+(d.png.gif?" (받는 사람 메일에서 반짝여요)":"")+'</span>':"")+
     (d.att?(d.att.lock?'<span class="fx">'+esc(d.att.name)+" — 반영된 플랜</span>":'<label><input type="checkbox" id="pmAtt"'+(d.att.on?" checked":"")+"> "+esc(d.att.name)+" — "+(d.att.dirty?"고친 플랜 ("+d.att.dirty+"곳)":"지금 플랜 (고친 곳 없음)")+"</label>"):"");
   $("pmB").innerHTML=(d.note?'<div class="inbR warn">'+esc(d.note)+"</div>":"")+
     '<div class="owr"><b>받는 사람</b><div class="ro" id="pmTo"></div></div>'+
@@ -5419,10 +5435,11 @@ function pmGo(mode){var d=PM.d;if(!d||PM.busy||PM.sent||PM.load)return;
     if(!d.to.length){PM.err="받는 사람이 없어요.";PM.sure=false;return pmFoot()}
     if(txt.indexOf(PM_HOLD)>=0){PM.err="본문의 «"+PM_HOLD+"» 자리에 내용을 써 주세요.";PM.sure=false;return pmFoot()}
     if(!PM.sure){PM.sure=true;return pmFoot()}}
-  var png="";if(d.png&&html.indexOf(d.png.url)>=0){html=html.split(d.png.url).join("cid:bayplan@ascviewer");png=d.png.b64}
+  var png="",pics=[];if(d.png&&html.indexOf(d.png.url)>=0){html=html.split(d.png.url).join("cid:bayplan@ascviewer");png=d.png.b64}
+  (d.pics||[]).forEach(function(p){if(html.indexOf(p.url)>=0){html=html.split(p.url).join("cid:"+p.cid);pics.push({cid:p.cid,name:p.name,b64:p.b64})}});
   var at=$("pmAtt"),files=d.att&&(d.att.lock||(at&&at.checked))?[{name:d.att.name,b64:d.att.b64}]:[];
   var o={n:d.n,kind:d.kind,mode:mode,id:d.id||"",subject:subj,html:'<html><head><meta charset="utf-8"></head><body>'+html+"</body></html>",
-    to:d.to.map(function(x){return x.a}),cc:d.cc.map(function(x){return x.a}),png:png,files:files};
+    to:d.to.map(function(x){return x.a}),cc:d.cc.map(function(x){return x.a}),png:png,pics:pics,files:files};
   PM.busy=true;pmFoot();
   mlPost("/mailsend",o).then(function(r){if(PM.d!==d)return;PM.sent=true;PM.sure=false;
       PM.done=mode==="draft"?"회사 PC 아웃룩의 임시 보관함에 초안으로 넣었어요 (보내지 않았어요).":"보냈어요 — 받는 사람 "+(r.to||0)+"명 · 참조 "+(r.cc||0)+"명. 회사 메일의 보낸 편지함에서 확인할 수 있어요.";
@@ -5846,15 +5863,15 @@ function v3AnimRun(){cancelAnimationFrame(V3.raf);
     if($("v3").hidden||!v3BayOn()){V3.an=null;return}
     if(performance.now()-A.t0>=A.end){V3.an=null;v3Draw();return}
     v3Draw();V3.raf=requestAnimationFrame(step)})()}
-function v3BayDraw(){
-  var B=V3.B,cv=$("v3C");if(!B)return;
-  var dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
-  var g=cv.getContext("2d"),a=V3.yaw,p=V3.pit,ca=Math.cos(a),sa=Math.sin(a),cp=Math.cos(p),sp=Math.sin(p),dark=document.documentElement.getAttribute("data-theme")==="dark";
+function v3BayDraw(O){   // O = 화면 밖에 그릴 때 (v3BayPic): {cv,w,h,k,B,hi,ph}
+  var B=O?O.B:V3.B,cv=O?O.cv:$("v3C");if(!B)return;
+  var dpr=O?O.k:(window.devicePixelRatio||1),w=O?O.w:cv.clientWidth,h=O?O.h:cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  var g=cv.getContext("2d"),a=V3.yaw,p=V3.pit,ca=Math.cos(a),sa=Math.sin(a),cp=Math.cos(p),sp=Math.sin(p),dark=!O&&document.documentElement.getAttribute("data-theme")==="dark";
   var cx=(B.x0+B.x1)/2,cz=B.zT/2,mn=[1e9,1e9],mx=[-1e9,-1e9];
   var AN=V3.an&&V3.an.k===st.name+"|"+B.h+"|"+(st.ship||"")?V3.an:null,nowA=AN?performance.now()-AN.t0:0,late=[],zTop=B.zT+2.4,GA=1;   // 움직이는 중인 컨테이너 (v3AnimDiff)
   function p0(x,y,z){x-=cx;z-=cz;return [x*ca-y*sa,-((x*sa+y*ca)*sp+z*cp)]}
   [B.x0,B.x1].forEach(function(x){[-B.hb,B.hb].forEach(function(y){[0,B.zT].forEach(function(z){var q=p0(x,y,z);mn[0]=Math.min(mn[0],q[0]);mn[1]=Math.min(mn[1],q[1]);mx[0]=Math.max(mx[0],q[0]);mx[1]=Math.max(mx[1],q[1])})})});
-  var sc=Math.max(1,Math.min((w-Math.min(170,w*0.2))/(mx[0]-mn[0]),(h-96)/(mx[1]-mn[1])))*(V3.bz||1),ox=w/2-(mn[0]+mx[0])/2*sc,oy=h/2+22-(mn[1]+mx[1])/2*sc;
+  var sc=Math.max(1,Math.min((w-(O?120:Math.min(170,w*0.2)))/(mx[0]-mn[0]),(h-(O?88:96))/(mx[1]-mn[1])))*(V3.bz||1),ox=w/2-(mn[0]+mx[0])/2*sc,oy=h/2+(O?16:22)-(mn[1]+mx[1])/2*sc;
   function pr(x,y,z){var q=p0(x,y,z);return [ox+q[0]*sc,oy+q[1]*sc]}
   function near(x,y,z){x-=cx;return -(x*sa+y*ca)*cp+z*sp}
   V3.bsc=sc;
@@ -5865,7 +5882,7 @@ function v3BayDraw(){
   function shade(c,f){var q=rgb(c);return "rgb("+Math.round(q[0]*f)+","+Math.round(q[1]*f)+","+Math.round(q[2]*f)+")"}
   function inkOf(c,f){var q=rgb(c);return (q[0]*0.299+q[1]*0.587+q[2]*0.114)*f>140?"#111":"#fff"}
   function txt(t,q,col,px,bold){g.font=(bold?"bold ":"")+px.toFixed(1)+"px Arial";g.textAlign="center";g.textBaseline="middle";g.fillStyle=col;g.globalAlpha=GA;g.fillText(t,q[0],q[1]);g.globalAlpha=1}
-  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);g.lineJoin="round";g.lineWidth=0.6;g.setLineDash([]);V3.faces=[];
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);if(O){g.fillStyle="#fff";g.fillRect(0,0,w,h)}g.lineJoin="round";g.lineWidth=0.6;g.setLineDash([]);V3.faces=[];
   var BB=V3.bb=[1e9,1e9,-1e9,-1e9];   // 베이 그림이 차지한 자리 [왼쪽, 위, 오른쪽, 아래] — 그 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아감
   var xs=sa<0?1:0,ys=ca<0?1:0,CWh=B.CW*0.94/2,HUL=(V3.M&&V3.M.lk&&V3.M.lk.hull)||"#a8262b",ink=dark?"#e8edf5":"#10254a";
   var yF=ca>0?B.hb:-B.hb,yN=-yF,xN=xs?B.x1:B.x0,xF=xs?B.x0:B.x1,zK=0.15,zDk=B.zC+0.2;
@@ -5933,9 +5950,10 @@ function v3BayDraw(){
   for(var k in B.ext){var e=B.ext[k];if(!e.pk)continue;var hid=!e.hold&&V3.hold;edge(e,"#fff",4.6,null);edge(e,"#ff1a1a",2.3,hid?null:"rgba(255,255,255,.32)",hid?[5,4]:null)}
   var he=V3.hovI!=null?B.ext[V3.hovI]:null;if(he&&!(V3.hold&&!he.hold)){edge(he,"rgba(0,0,0,.75)",3.6,null);edge(he,"#fff",1.8,"rgba(255,244,168,.45)")}
   // 컨테이너 찾기(Alt+F)로 찾은 것: 옅은 노랑이 비치게 덮였다가 ↔ 제 모습에 노란 테두리로 번갈아 반짝임(진하지 않게 — 사용자 지시). 맨 위에 덧그려서 다른 컨테이너에 가려 있어도 자리가 보임 (숨긴 갑판 화물은 테두리만)
-  if(QHIT)for(var qk in B.ext){if(QHIT[qk]!==1)continue;var qe=B.ext[qk],qF=faces3(qe,CWh),qhid=!qe.hold&&V3.hold;
+  var QH=O?O.hi:QHIT,QP=O?O.ph:QB.ph;
+  if(QH)for(var qk in B.ext){if(QH[qk]!==1)continue;var qe=B.ext[qk],qF=faces3(qe,CWh),qhid=!qe.hold&&V3.hold;
     g.lineWidth=4;qF.forEach(function(f){poly(f,null,"rgba(0,0,0,.38)")});
-    g.lineWidth=2;qF.forEach(function(f,n){poly(f,QB.ph||qhid?null:(n===2?"rgba(255,240,110,.6)":n?"rgba(255,232,90,.55)":"rgba(248,222,80,.55)"),QB.ph?"rgba(255,226,40,.75)":"#ffe22a")});g.lineWidth=0.6}
+    g.lineWidth=2;qF.forEach(function(f,n){poly(f,QP||qhid?null:(n===2?"rgba(255,240,110,.6)":n?"rgba(255,232,90,.55)":"rgba(248,222,80,.55)"),QP?"rgba(255,226,40,.75)":"#ffe22a")});g.lineWidth=0.6}
   // 글씨: 로우 · 단 번호, 베이 이름, 방향
   function lab(t,q,c,px,al){g.font="bold "+(px||12)+"px Arial";g.textAlign=al||"center";g.textBaseline="middle";g.lineWidth=3;g.strokeStyle=dark?"rgba(0,0,0,.8)":"rgba(255,255,255,.94)";g.strokeText(t,q[0],q[1]);g.fillStyle=c;g.fillText(t,q[0],q[1]);g.lineWidth=0.6}
   var xe=xs?B.x1+0.9:B.x0-0.9,ye=yN+(yN>0?0.9:-0.9),sub=dark?"#9fb0c8":"#51647f";
@@ -5946,6 +5964,7 @@ function v3BayDraw(){
   lab("선수 쪽",pr(B.x1+2.6,yN*1.12,0),sub,11);lab("선미 쪽",pr(B.x0-2.6,yN*1.12,0),sub,11);
   lab("◀ PORT",pr(xe,-(B.hb+2.4),B.zD-0.25),sub,11);lab("STBD ▶",pr(xe,B.hb+2.4,B.zD-0.25),sub,11);
   // 맨 위 두 줄: 어느 베이인지, 지금 누르면 무슨 일이 일어나는지
+  if(O){lab(B.name,[14,20],ink,14,"left");return}   // 화면 밖 그림에는 조작 안내 글을 넣지 않음
   var H=B.held,s2;
   if(!B.can)s2="보기 전용 화면이라 싣거나 옮길 수 없어요 (컨테이너 지정 · 정보 보기는 돼요)";
   else if(H.how==="mv")s2="지정 "+H.n+" VAN"+(H.size?" ("+H.size+"')":"")+"  →  초록 칸을 누르면 그 자리로 옮겨요"+(H.n>1?" (누른 칸부터 위로 쌓음)":"");
@@ -5959,6 +5978,36 @@ function v3BayDraw(){
   if(ln)lab(ln,[14,ly],sc2,12,"left");
   if(!TOUCH)lab(B.can?"Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정 · 초록 칸 여러 곳에 한꺼번에 놓기":"Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정",[14,ly+17],sub,11,"left");
   if(!TOUCH)lab("베이 바깥을 오른쪽 버튼으로 누르기 = 선박 그림으로 돌아가기",[14,ly+34],sub,11,"left")}
+// ---------- 베이 3D 그림을 화면 밖에서 그리기 (반짝이는 GIF 용: 이미지로 저장 · 긴급양하 메일) ----------
+// hs = 해치들(v3Hatches 의 값), hi = {컨테이너 번호표: 1} 강조할 것(화면의 컨테이너 찾기와 같은 옅은 노랑 — 빨강은 빨간 컨테이너 위에서 안 보여서 쓰지 않음), cap = 그림 아래에 넣을 범례 글(메일용).
+// 강조된 모습(a) · 평소 모습(b) 두 장을 같은 크기로 돌려줌. 베이가 여럿이면 두 칸씩 나란히(6개까지).
+// 보는 각도 = 베이 3D 플래닝을 보고 있으면 그 각도, 아니면 기본 각도. 화면의 3D 창 상태(V3)는 건드리지 않음(끝나면 되돌림). 초록 빈 칸 · 조작 안내 글은 넣지 않음.
+function v3BayPic(hs,hi,cap){
+  if(!st.plan||!hs.length)return null;
+  var KS=["M","yaw","pit","bz","an","hold","hovI","hovG","faces","bb","bsc"],keep={},on=v3BayOn(),out=null;
+  KS.forEach(function(k){keep[k]=V3[k]});
+  try{
+    V3.M=v3Model();if(!on){V3.yaw=V3.bv?V3.bv[0]:-1.22;V3.pit=V3.bv?V3.bv[1]:0.4}
+    V3.bz=1;V3.an=null;V3.hold=false;V3.hovI=null;V3.hovG=null;
+    var Bs=hs.slice(0,6).map(function(h){var B=v3Bay(h);if(!B)return null;var o={},k;for(k in B)o[k]=B[k];
+      o.cells=B.cells.filter(function(c){return !c.ghost});o.ext={};
+      for(k in B.ext){var e=B.ext[k];if(hi[k]===1&&e.pk){var e2={},f;for(f in e)e2[f]=e[f];e2.pk=false;e=e2}o.ext[k]=e}   // 강조할 것은 지정 테두리를 따로 그리지 않음
+      return o}).filter(Boolean);
+    if(Bs.length){var one=Bs.length===1,tw=one?720:540,th=one?500:390,K=1.5,cols=one?1:2,rows=Math.ceil(Bs.length/cols),ch=cap?26:0;
+      var shot=function(ph){var c=document.createElement("canvas");c.width=Math.round(cols*tw*K);c.height=Math.round((rows*th+ch)*K);var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);
+        Bs.forEach(function(B,j){var t=document.createElement("canvas");v3BayDraw({cv:t,w:tw,h:th,k:K,B:B,hi:hi,ph:ph});g.drawImage(t,Math.round((j%cols)*tw*K),Math.round(Math.floor(j/cols)*th*K))});
+        if(cap){g.setTransform(K,0,0,K,0,0);var y=rows*th+11;g.fillStyle="#fff3a0";g.fillRect(12,y-6,16,12);g.lineWidth=2;g.strokeStyle="#ffdf2e";g.strokeRect(12,y-6,16,12);g.lineWidth=1;g.strokeStyle="rgba(0,0,0,.45)";g.strokeRect(10.5,y-7.5,19,15);
+          g.fillStyle="#000";g.font="12px Arial";g.textAlign="left";g.textBaseline="middle";g.fillText(cap,36,y)}
+        return c};
+      out={a:shot(0),b:shot(1),w:cols*tw,h:rows*th+ch,n:Bs.length,more:Math.max(0,hs.length-6)}}
+  }finally{KS.forEach(function(k){V3[k]=keep[k]})}
+  return out}
+// 컨테이너들(ids)이 있는 베이의 3D 그림을 반짝이는 GIF 로. 못 만들면 null (선박 모양을 못 그리는 플랜 등)
+function bay3dGif(ids,budget,cap){
+  try{var hi={},hs=[],L=v3Hatches();ids.forEach(function(i){hi[i]=1;var Q=PANELS[BOXP[i]];if(Q&&hs.indexOf(Q.p.h)<0)hs.push(Q.p.h)});
+    hs.sort(function(a,b){return L.indexOf(a)-L.indexOf(b)});
+    var pic=v3BayPic(hs,hi,cap);if(!pic)return null;
+    return {G:gifBlink(pic.a,pic.b,budget),w:pic.w,h:pic.h,n:pic.n,more:pic.more}}catch(e){return null}}
 function v3SlotTip(c){var H=V3.B?V3.B.held:{how:""},s="BAY "+pad(c.bay)+"  ·  ROW "+pad(c.row)+"  ·  TIER "+pad(c.tier)+"  ·  ";
   if(!c.ok)return s+"못 쓰는 칸(DEAD) — "+c.why;
   return s+"빈 칸"+(H.how==="mv"?" — 누르면 여기로 옮겨요":H.how==="pal"&&!H.bad?" — 누르면 팔레트로 실어요":H.how==="ll"&&H.n?" — 누르면 로드리스트에서 실어요":"")}
@@ -6425,7 +6474,7 @@ var KEYS=[
   {keys:["화면 나누기"],d:"플랜 두 개를 한 창에 나란히: 도구 › 화면 나누기, 또는 탭 줄의 «◫ 나란히 보기». 지금 보던 플랜이 왼쪽, 나머지가 오른쪽에 뜨고 양쪽 다 그대로 고치고 저장 · 회신할 수 있어요. «같은 베이 따라가기»를 켜 두면 한쪽에서 연 베이가 반대쪽에도 열려요. «같이 고치기»: 두 플랜이 이어지는 두 포트(북항 → 신항, 신항 → 북항)의 것이면, 먼저 가는 포트에서 싣는 짐은 어느 쪽에서 옮기거나 고쳐도 반대쪽 플랜에 그대로 반영돼요(나중 포트의 짐 · ROB · 쉬프팅은 빼고). 반영하지 못한 것은 알려 주고, 띠에 서로 다른 자리 수가 보여요. «한 화면으로»를 누르면 고친 내용 그대로 탭으로 돌아와요. 탭 줄의 «⇄ 같은 베이» = 나누지 않고, 같은 베이를 다른 플랜에서 바로 보기 (폰에서 쓰기 좋아요)"},
   {keys:["←"],or:["→"],d:"Bay Plan 창에서 옆 베이로 넘기기"},
   {keys:["컨테이너 찾기"],d:"찾은 컨테이너는 General Plan · Bay Plan · 베이 3D 플래닝 · 선박 그림에서 옅은 노랑으로 반짝여요. 찾은 칸이 General Plan 화면 밖이면 그 자리로 옮겨 주고, 베이 3D 플래닝은 찾은 컨테이너가 있는 베이로 넘어가요"},
-  {keys:["이미지로 저장"],d:"General Plan 을 그림(PNG)으로 저장. 컨테이너 찾기로 찾아 둔 컨테이너가 있으면 그 컨테이너가 계속 반짝이는 GIF 로 저장돼요 — 아웃룩에서는 삽입 › 그림으로 본문에 넣어야 움직여요 (클래식 아웃룩은 세 바퀴 — 보통 30분쯤, 찾은 컨테이너가 아주 많으면 더 짧게 — 반짝인 뒤 강조된 모습으로 멈춤)"},
+  {keys:["이미지로 저장"],d:"General Plan 을 그림(PNG)으로 저장. 컨테이너 찾기로 찾아 둔 컨테이너가 있으면 그 컨테이너가 계속 반짝이는 GIF 두 개(General Plan · 베이 3D 플래닝)로 저장돼요 — 아웃룩에서는 삽입 › 그림으로 본문에 넣어야 움직여요 (클래식 아웃룩은 세 바퀴 — 보통 30분쯤, 찾은 컨테이너가 아주 많으면 더 짧게 — 반짝인 뒤 강조된 모습으로 멈춤)"},
   {keys:["Enter"],d:"찾은 컨테이너의 베이 열기 · 고친 값 반영"},
   {keys:["Esc"],d:"열려 있는 창 닫기"}
 ];

@@ -1056,7 +1056,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             j = json.loads(body.decode("utf-8"))
             n, kind, mode = str(j.get("n") or ""), str(j.get("kind") or ""), ("draft" if j.get("mode") == "draft" else "send")
-            to, cc, files = j.get("to") or [], j.get("cc") or [], j.get("files") or []
+            to, cc, files, pics = j.get("to") or [], j.get("cc") or [], j.get("files") or [], j.get("pics") or []
             ok = (re.fullmatch(r"[A-Za-z0-9_-]{16,64}", n) and kind in MAIL_KINDS
                   and isinstance(j.get("html"), str) and 0 < len(j["html"]) <= 600000
                   and isinstance(j.get("subject", ""), str) and len(j.get("subject", "")) <= 300 and not re.search(r"[\r\n]", j.get("subject", ""))
@@ -1064,6 +1064,10 @@ class Handler(BaseHTTPRequestHandler):
                   and isinstance(to, list) and isinstance(cc, list) and len(to) + len(cc) <= 60
                   and all(isinstance(a, str) and MAIL_ADDR.fullmatch(a) for a in to + cc)
                   and isinstance(j.get("png", ""), str)
+                  and isinstance(pics, list) and len(pics) <= 3          # 본문 안의 다른 그림 (반짝이는 베이 3D 그림): 우리 번호표 · 단순한 파일 이름만
+                  and all(isinstance(p, dict) and isinstance(p.get("b64"), str) and isinstance(p.get("cid"), str) and isinstance(p.get("name"), str)
+                          and re.fullmatch(r"[a-z0-9]{1,24}@ascviewer", p["cid"]) and p["cid"] != "bayplan@ascviewer"
+                          and re.fullmatch(r"[a-z0-9]{1,24}\.(gif|png)", p["name"]) for p in pics)
                   and isinstance(files, list) and len(files) <= 3
                   and all(isinstance(f, dict) and isinstance(f.get("name"), str) and isinstance(f.get("b64"), str)
                           and re.fullmatch(r"[^\\/:*?\"<>|\r\n]{1,120}\.(asc|edi)", f["name"], re.I) for f in files))
@@ -1081,7 +1085,8 @@ class Handler(BaseHTTPRequestHandler):
         a = AGENTS.info(uid)
         log("mail %s %s  %s  to=%d cc=%d files=%d  %s" % (mode, kind, uid, len(to), len(cc), len(files), self.ip()))
         clean = json.dumps({"kind": kind, "mode": mode, "id": j.get("id") or "", "subject": j.get("subject") or "", "html": j["html"], "to": to, "cc": cc,
-                            "png": j.get("png") or "", "files": [{"name": f["name"], "b64": f["b64"]} for f in files]}, ensure_ascii=False).encode("utf-8")
+                            "png": j.get("png") or "", "pics": [{"cid": p["cid"], "name": p["name"], "b64": p["b64"]} for p in pics],
+                            "files": [{"name": f["name"], "b64": f["b64"]} for f in files]}, ensure_ascii=False).encode("utf-8")
         try:
             res = HUB.submit(uid, "mailsend", {"n": n}, verb="POST", body=clean)
         except Offline:

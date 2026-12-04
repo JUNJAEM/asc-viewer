@@ -283,8 +283,19 @@ function Pm-Send($j) {
         foreach ($a in $ccL) { $r = $m.Recipients.Add($a); $r.Type = 2 }
         $png = [string]$j['png']
         if ($png -and $html.Contains('cid:bayplan@ascviewer')) {
-            $pp = Join-Path $work 'bayplan.png'; [IO.File]::WriteAllBytes($pp, [Convert]::FromBase64String($png))
+            $pb = [Convert]::FromBase64String($png); $pn = 'bayplan.png'      # a blinking picture (GIF) keeps its own file type
+            if ($pb.Length -gt 6 -and $pb[0] -eq 0x47 -and $pb[1] -eq 0x49 -and $pb[2] -eq 0x46) { $pn = 'bayplan.gif' }
+            $pp = Join-Path $work $pn; [IO.File]::WriteAllBytes($pp, $pb)
             $na = $m.Attachments.Add($pp); $na.PropertyAccessor.SetProperty($PmCid, 'bayplan@ascviewer')
+        }
+        # more pictures inside the text (the blinking bay 3D picture): only our own ids and plain file names, only if the text shows them
+        $pics = @($j['pics'] | Where-Object { $_ }); if ($pics.Count -gt 3) { throw 'bad file name' }
+        foreach ($pc in $pics) {
+            $ci = [string]$pc['cid']; $cn = [string]$pc['name']
+            if ($ci -cnotmatch '^[a-z0-9]{1,24}@ascviewer$' -or $ci -eq 'bayplan@ascviewer' -or $cn -cnotmatch '^[a-z0-9]{1,24}\.(gif|png)$') { throw 'bad file name' }
+            if (-not $html.Contains('cid:' + $ci)) { continue }
+            $pq = Join-Path $work $cn; [IO.File]::WriteAllBytes($pq, [Convert]::FromBase64String([string]$pc['b64']))
+            $nb = $m.Attachments.Add($pq); $nb.PropertyAccessor.SetProperty($PmCid, $ci)
         }
         foreach ($f in $files) { $pf = Join-Path $work ([string]$f['name']); [IO.File]::WriteAllBytes($pf, [Convert]::FromBase64String([string]$f['b64'])); [void]$m.Attachments.Add($pf) }
         $okAll = $false; try { $okAll = [bool]$m.Recipients.ResolveAll() } catch { }
