@@ -102,7 +102,10 @@ body.rzing{user-select:none;-webkit-user-select:none}
 .mr{height:calc(var(--ms,15px) * .8)}
 .mt{padding-left:3px}
 
-.m.hit{outline:2px solid var(--num);outline-offset:0;position:relative;z-index:1}
+/* 컨테이너 찾기(Alt+F)로 찾은 칸: 노랑 ↔ 검정으로 번갈아 반짝임 (어떤 양하항 색 · 밝은/어두운 화면에서도 보이는 짝). 박자는 qbTick 이 body.qb 를 켰다 껐다 하며 맞춤 — 3D 그림과 같은 박자 */
+.m.hit{outline:2px solid #000;outline-offset:0;position:relative;z-index:5;background:#ffe600!important;box-shadow:0 0 0 2px #ffe600,0 0 0 4px #000,0 0 9px 6px rgba(255,230,0,.8)}
+.m.hit>i{visibility:hidden}
+body.qb .m.hit{outline-color:#ffe600;background:#000!important;box-shadow:0 0 0 2px #000,0 0 0 4px #ffe600,0 0 9px 6px rgba(255,230,0,.8)}
 .mini.cur span{background:var(--title);color:var(--title-fg);padding:0 4px}
 .mini:hover span{text-decoration:underline}
 .mini span{font-size:max(9px,calc(var(--ms,15px) * .73))}
@@ -169,7 +172,7 @@ body.rzing{user-select:none;-webkit-user-select:none}
 .c.out{outline:2px dashed var(--warn);outline-offset:-3px}
 .c.rp::after{content:"R";font-size:7.5px;color:var(--shade);position:absolute;bottom:1px;right:1px}
 .c.dim{opacity:.18}
-.c.hit{outline:3px solid var(--num);outline-offset:1px;z-index:1}
+.c.hit{outline:4px solid #ffe600;outline-offset:1px;z-index:1;box-shadow:0 0 0 8px #000}body.qb .c.hit{outline-color:#000;box-shadow:0 0 0 8px #ffe600}   /* Bay Plan: 칸 안 글씨는 그대로 두고 테두리만 반짝임 */
 .c.sel{outline:3px solid #000;outline-offset:1px;z-index:2}
 /* 긴급양하: 고른 컨테이너 (Ctrl+클릭으로 여러 개) */
 .c.pk{outline:3px solid #e00000;outline-offset:-3px;z-index:3}
@@ -1283,7 +1286,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-03 18:23 판</small></div>
+  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-04 10:03 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -1517,7 +1520,7 @@ var SHIPS=window.ASC_SHIPS||null;
 var LAYOUT="wrap";   // 플랜을 열면 항상 여러 줄 배열 (2026-11 사용자 요청). 한 줄로 바꾼 것은 그 플랜을 보는 동안만
 var BP={},ORD=[],HITB=[],PANELS={},BOXP={},OGN={n:0,bad:0};
 // 찾기 결과: QHIT = 찾은 컨테이너(없으면 null), QN = 개수, QED = 찾기가 띄운 PIVOT / EDITOR 창(닫을 때 돌려놓을 탭)
-var QHIT=null,QN=0,QED=null;   // PANELS·BOXP: 긴급양하 메일 그림용 (베이 그림 재료, 컨테이너가 있는 베이)   // Bay Plan 창에 넣을 그림(베이별), 베이 순서, 검색에 걸린 베이들
+var QHIT=null,QN=0,QED=null,QB={tm:0,ph:0,sig:"",mv:0};   // PANELS·BOXP: 긴급양하 메일 그림용 (베이 그림 재료, 컨테이너가 있는 베이)   // Bay Plan 창에 넣을 그림(베이별), 베이 순서, 검색에 걸린 베이들
 // 양하항 색 (색정렬): 양하항이 N개면 이 목록의 앞 N색을 기항 순서대로. 앞 N색이 곧 'N개일 때 가장 잘 구분되는 묶음'
 // (tools/pick_colors.py: CIEDE2000 + 적록 색약 시뮬레이션 + 선적항 흑백 띠와의 거리로 계산, 2·3개는 가장 익숙한 노랑·파랑·빨강)
 // 노랑 파랑 빨강 청록 분홍 주황 초록 보라 연두 하늘 갈색 살구
@@ -1860,6 +1863,7 @@ function render(){
   $("gp").innerHTML=LAYOUT==="wrap"?GH.join(""):GH.slice().reverse().join(""); gsDraw(); drawWin();
   // 찾은 컨테이너가 있는 베이 (Enter 로 차례로 열어 봄)
   if(q){var hp={};B.forEach(function(b){if(qHit(b)&&BOXP[b.i])hp[BOXP[b.i]]=1});HITB=ORD.filter(function(id){return hp[id]})}
+  qbSync();
   (function(){var qn=$("qn"),t="",tip="";
     // Enter 가 할 일: 한 개든 여러 개든 먼저 목록(Editor) 띄우기, 목록이 떠 있으면 찾은 베이를 차례로 (사용자 결정 2026-11-27: 단수 · 복수 구분 없이 전부 Editor 로)
     var ent=!q||!QF.n?"":!ES.on?" · Enter = 목록 보기":HITB.length>1?" · Enter = 다음 베이":" · Enter = 그 베이 열기";
@@ -3744,6 +3748,26 @@ $("q").addEventListener("paste",function(e){var cd=e.clipboardData||window.clipb
   var el=e.target,a=el.selectionStart,b=el.selectionEnd;if(a==null)a=b=el.value.length;
   el.value=el.value.slice(0,a)+s+el.value.slice(b);el.selectionStart=el.selectionEnd=a+s.length;
   st.q=el.value.trim().toUpperCase();render()});
+// ---------- 찾은 컨테이너 반짝임 ----------
+// 찾기에 걸린 컨테이너가 있는 동안만 0.43초마다 박자(QB.ph)를 바꿈: General Plan · Bay Plan 은 body.qb 로(CSS), 3D 그림은 다시 그려서(v3BayDraw · v3Draw 가 QB.ph 를 봄).
+// 찾기 글이 바뀌고 0.65초 뒤(타자 중에는 안 움직이게) 찾은 자리를 보여 줌(qbShow): General Plan 은 그 칸이 보이게 General Plan 안에서만 옮기고,
+// 베이 3D 플래닝은 보고 있는 베이에 찾은 것이 없으면 찾은 것이 있는 첫 베이로 넘어감.
+function qb3d(){return typeof V3==="object"&&!!V3&&!!V3.M&&!$("v3").hidden&&V3.mode==="3d"}
+function qbTick(){QB.ph^=1;document.body.classList.toggle("qb",!!QB.ph);
+  if(!qb3d()||V3.tr||V3.an||!QHIT)return;
+  if(V3.bay!=null){if(V3.B&&Object.keys(V3.B.ext).some(function(k){return QHIT[k]===1}))v3Draw()}   // 베이 그림은 멈춰 있는 그림이라 박자마다 다시 그림
+  else if(V3.still)v3Draw()}                                                                        // 선박 그림은 평소에 계속 다시 그려지므로(v3Tick) 멈춰 둔 때만
+function qbShow(){if(!QHIT||!st.plan)return;
+  var el=document.querySelector("#gp .m.hit"),w=el&&el.closest(".gpw");
+  if(w&&w.scrollWidth+w.scrollHeight>w.clientWidth+w.clientHeight){var a=el.getBoundingClientRect(),b=w.getBoundingClientRect();
+    if(a.left<b.left+10||a.right>b.right-10)w.scrollLeft+=a.left+a.width/2-(b.left+b.width/2);
+    if(a.top<b.top+10||a.bottom>b.bottom-10)w.scrollTop+=a.top+a.height/2-(b.top+b.height/2)}
+  if(qb3d()&&V3.bay!=null&&!V3.tr&&HITB.length){var hs=HITB.map(function(id){return PANELS[id]?PANELS[id].p.h:null}).filter(function(h){return h!=null});
+    if(hs.length&&hs.indexOf(V3.bay)<0){V3.last=hs[0];v3BaySet(hs[0])}}}
+function qbSync(){var on=!!(QHIT&&QN&&st.plan),sig=on?CUR+"|"+st.name+"|"+st.q:"";
+  if(on&&!QB.tm)QB.tm=setInterval(qbTick,430);
+  if(!on&&QB.tm){clearInterval(QB.tm);QB.tm=0;QB.ph=0;document.body.classList.remove("qb")}
+  if(sig!==QB.sig){QB.sig=sig;clearTimeout(QB.mv);if(on)QB.mv=setTimeout(qbShow,650)}}
 // 찾기 창: Alt+F 로 열고 닫음(닫으면 검색도 지움), Alt+E = EDITOR / PIVOT 켜고 끄기
 function findBox(on){var f=$("fbox");if(on==null)on=f.hidden;f.hidden=!on;
   if(on){var fr=f.getBoundingClientRect();if(fr.left<0||fr.top<0||fr.right>window.innerWidth||fr.bottom>window.innerHeight){f.style.left=f.style.top=f.style.right=""}   // 옮겨 둔 자리가 화면 밖이면 원래 자리로
@@ -5845,6 +5869,10 @@ function v3BayDraw(){
   function edge(e,col,lw,fill,dash){var F=faces3(e,CWh);g.lineWidth=lw;g.setLineDash(dash||[]);poly(F[0],null,col);poly(F[1],null,col);poly(F[2],fill,col);g.setLineDash([]);g.lineWidth=0.6}
   for(var k in B.ext){var e=B.ext[k];if(!e.pk)continue;var hid=!e.hold&&V3.hold;edge(e,"#fff",4.6,null);edge(e,"#ff1a1a",2.3,hid?null:"rgba(255,255,255,.32)",hid?[5,4]:null)}
   var he=V3.hovI!=null?B.ext[V3.hovI]:null;if(he&&!(V3.hold&&!he.hold)){edge(he,"rgba(0,0,0,.75)",3.6,null);edge(he,"#fff",1.8,"rgba(255,244,168,.45)")}
+  // 컨테이너 찾기(Alt+F)로 찾은 것: 노란 덩어리 ↔ 제 모습에 노란 테두리로 번갈아 반짝임. 맨 위에 덧그려서 다른 컨테이너에 가려 있어도 자리가 보임 (숨긴 갑판 화물은 테두리만)
+  if(QHIT)for(var qk in B.ext){if(QHIT[qk]!==1)continue;var qe=B.ext[qk],qF=faces3(qe,CWh),qhid=!qe.hold&&V3.hold;
+    g.lineWidth=7.5;qF.forEach(function(f){poly(f,null,QB.ph?"#000":"#ffe600")});
+    g.lineWidth=3.4;qF.forEach(function(f,n){poly(f,QB.ph||qhid?null:(n===2?"rgba(255,236,0,.93)":n?"rgba(255,222,0,.9)":"rgba(240,205,0,.9)"),QB.ph?"#ffe600":"#000")});g.lineWidth=0.6}
   // 글씨: 로우 · 단 번호, 베이 이름, 방향
   function lab(t,q,c,px,al){g.font="bold "+(px||12)+"px Arial";g.textAlign=al||"center";g.textBaseline="middle";g.lineWidth=3;g.strokeStyle=dark?"rgba(0,0,0,.8)":"rgba(255,255,255,.94)";g.strokeText(t,q[0],q[1]);g.fillStyle=c;g.fillText(t,q[0],q[1]);g.lineWidth=0.6}
   var xe=xs?B.x1+0.9:B.x0-0.9,ye=yN+(yN>0?0.9:-0.9),sub=dark?"#9fb0c8":"#51647f";
@@ -5959,6 +5987,7 @@ function v3BaySet(h){
   v3BayAng(was);v3BayUi();v3Info();v3Draw();if(TR){if(TR.slide)v3SlideRun(TR);else v3TransRun(TR,was)}
   if(PANE)paneBay()}
 function v3BayAuto(){var P,L=v3Hatches(),best=null,n=-1;   // 어느 베이부터: 열어 둔 Bay Plan > 지정한 컨테이너의 베이 > 지난번 베이 > 화물이 가장 많은 베이
+  if(QHIT&&HITB.length){var hh=HITB.map(function(id){return PANELS[id].p.h});P=PANELS[st.open];return P&&hh.indexOf(P.p.h)>=0?P.p.h:hh[0]}   // 컨테이너 찾기 중이면 찾은 컨테이너가 있는 베이부터
   if(st.open&&(P=PANELS[st.open]))return P.p.h;
   if(st.pick.length&&(P=PANELS[BOXP[st.pick[0]]]))return P.p.h;
   if(V3.last!=null&&L.indexOf(V3.last)>=0)return V3.last;
@@ -6110,6 +6139,7 @@ function v3Draw(){
     poly([pr(x0,y0,z1),pr(x1,y0,z1),pr(x1,y1,z1),pr(x0,y1,z1)],fill,col);g.setLineDash([]);g.lineWidth=0.6}
   for(var ek in M.ext){var ee=M.ext[ek];if(!ee.pk)continue;var hid=ee.hold&&!V3.hold;if(!hid)edge(ee,"#fff",4.6,null);edge(ee,"#ff1a1a",hid?1.5:2.4,hid?null:"rgba(255,255,255,.32)",hid?[5,4]:null)}
   var he=V3.hovI!=null?M.ext[V3.hovI]:null;if(he){edge(he,"rgba(0,0,0,.75)",3.6,null);edge(he,"#fff",1.8,"rgba(255,244,168,.5)")}
+  if(QHIT)for(var qk in M.ext){if(QHIT[qk]!==1)continue;edge(M.ext[qk],QB.ph?"#000":"#ffe600",6,null);edge(M.ext[qk],QB.ph?"#ffe600":"#000",2.6,QB.ph?null:"rgba(255,232,0,.93)")}   // 찾은 컨테이너: 노랑 ↔ 검정으로 반짝임 (베이 3D 플래닝과 같은 박자)
   function tag(q,hw){return [[q[0]-hw,q[1]-9],[q[0]+hw,q[1]-9],[q[0]+hw,q[1]+9],[q[0]-hw,q[1]+9]]}   // 베이 번호 글씨도 누를 수 있게
   // 베이 번호 (가까운 쪽 뱃전에)
   g.font="bold "+Math.max(9,Math.min(13,sc*2.2))+"px Arial";g.textAlign="center";g.textBaseline="middle";
@@ -6331,6 +6361,7 @@ var KEYS=[
   {keys:["북신 · 신북"],d:"두 번째 포트 플랜(북신이면 PNC)에서 첫 포트(PUS) 짐도 같이 짜기: 도구 › «PUS 짐도 플래닝» 이 기본으로 켜져 있어서 PUS 에서 싣는 짐이 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요 (PUS 출항 뒤의 실제 쉬프팅을 적을 때는 꺼 주세요). 다 짜면 도구 › «PUS 플랜만 내보내기» — 탭으로 같이 열어 둔 PUS 플랜을 바탕으로(ROB · PNC 에서 내리는 짐 · 머리말 그대로) PUS 짐만 지금 배치대로 바꾼 ASC 가 저장돼요. PUS 출항 때 아직 다른 컨테이너가 있는 자리에 놓은 것이 있으면 그 자리를 알려 주고 내보내지 않아요. 신북이면 PUS · PNC 가 반대"},
   {keys:["화면 나누기"],d:"플랜 두 개를 한 창에 나란히: 도구 › 화면 나누기, 또는 탭 줄의 «◫ 나란히 보기». 지금 보던 플랜이 왼쪽, 나머지가 오른쪽에 뜨고 양쪽 다 그대로 고치고 저장 · 회신할 수 있어요. «같은 베이 따라가기»를 켜 두면 한쪽에서 연 베이가 반대쪽에도 열려요. «같이 고치기»: 두 플랜이 이어지는 두 포트(북항 → 신항, 신항 → 북항)의 것이면, 먼저 가는 포트에서 싣는 짐은 어느 쪽에서 옮기거나 고쳐도 반대쪽 플랜에 그대로 반영돼요(나중 포트의 짐 · ROB · 쉬프팅은 빼고). 반영하지 못한 것은 알려 주고, 띠에 서로 다른 자리 수가 보여요. «한 화면으로»를 누르면 고친 내용 그대로 탭으로 돌아와요. 탭 줄의 «⇄ 같은 베이» = 나누지 않고, 같은 베이를 다른 플랜에서 바로 보기 (폰에서 쓰기 좋아요)"},
   {keys:["←"],or:["→"],d:"Bay Plan 창에서 옆 베이로 넘기기"},
+  {keys:["컨테이너 찾기"],d:"찾은 컨테이너는 General Plan · Bay Plan · 베이 3D 플래닝 · 선박 그림에서 노랑 ↔ 검정으로 반짝여요. 찾은 칸이 General Plan 화면 밖이면 그 자리로 옮겨 주고, 베이 3D 플래닝은 찾은 컨테이너가 있는 베이로 넘어가요"},
   {keys:["Enter"],d:"찾은 컨테이너의 베이 열기 · 고친 값 반영"},
   {keys:["Esc"],d:"열려 있는 창 닫기"}
 ];
