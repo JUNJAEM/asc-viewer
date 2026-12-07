@@ -462,6 +462,8 @@ body.planning #gp .m[data-s]{cursor:crosshair}body.planning #gp .m[data-s]:hover
 .c.ogx,.lg.ogx{outline:3px dashed #e00000;outline-offset:-3px;z-index:3}.m.ogx{outline:2px dashed #e00000;outline-offset:-1px;z-index:2}
 .lg.ogl{box-shadow:inset 3px 0 0 #e3008c,inset 0 3px 0 #e3008c;background:var(--p0,#ddd)}
 [data-theme="dark"] .c .ddx{color:#ff8ad0}
+/* 폭 초과 화물 둘이 같이 쓰는 칸: 남는 틈(초록) · 겹침(빨강) */
+.c .ddx.ok{color:#fff;background:#0a7a36}.c .ddx.no{color:#fff;background:#e00000}
 /* Compare 탭: 달라진 칸은 검은 테두리 + 작은 표시, 나머지는 흐리게 */
 .m.ckA,.m.ckM,.m.ckC,.m.ckG{box-shadow:inset 0 0 0 1.5px #000,inset 0 0 0 2.5px #fff;z-index:1}
 .m i.mk{left:50%;top:50%;transform:translate(-50%,-50%);background:#000;color:#fff;padding:0 1.5px;border-radius:2px;font-size:calc(var(--ms,15px) * .52)}
@@ -1408,7 +1410,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
   <div class="body"><h4 class="hh">플랜 칸의 표시</h4>
   <div class="hlg"><span><b>H</b> 하이큐빅</span><span><b>R</b> 냉동</span><span><b>E</b> 공컨</span><span><b>T</b> 탱크</span>
     <span><b style="color:var(--warn)">3</b> 위험물 등급</span><span><b style="color:#7a00c8">S</b> 쉬프팅한 컨테이너</span><span><i class="lg out"></i>선박 구조에 없는 칸</span>
-    <span><i class="lg ogl"></i>OOG — 분홍 막대 = 넘치는 쪽 (위 · 좌현 · 우현). General Plan 에서는 넘치는 치수만큼 칸 밖으로 그려지고, 앞 · 뒤로 넘치는 것(길이 초과)은 진한 자주색으로 비스듬히 (앞 = 오른쪽 위, 뒤 = 왼쪽 아래)</span><span><i class="lg dd"></i>DEAD — OOG 때문에 못 쓰는 칸</span><span><i class="lg ogx"></i>OOG 와 겹치게 실린 컨테이너</span></div>
+    <span><i class="lg ogl"></i>OOG — 분홍 막대 = 넘치는 쪽 (위 · 좌현 · 우현). General Plan 에서는 넘치는 치수만큼 칸 밖으로 그려지고, 앞 · 뒤로 넘치는 것(길이 초과)은 진한 자주색으로 비스듬히 (앞 = 오른쪽 위, 뒤 = 왼쪽 아래)</span><span><i class="lg dd"></i>DEAD — OOG 때문에 못 쓰는 칸 (폭 초과 화물 둘이 같이 쓰는 칸에는 <b style="color:#0a7a36">틈</b> = 남는 폭 · <b style="color:#e00000">겹침</b> = 넘치는 폭, cm)</span><span><i class="lg ogx"></i>OOG 와 겹치게 실린 컨테이너</span></div>
   <h4 class="hh">아이폰: 메일 첨부를 바로 열기 (한 번만 설정)</h4>
   <div class="hsc">단축어 앱 ▸ ＋ ▸ 아래 검색창에서 동작을 이름으로 찾아 차례로 넣어요.
     <ol><li><b>아카이브 만들기</b> — 입력: 단축어 입력, 형식 zip</li>
@@ -1824,7 +1826,7 @@ function render(){
   var GSH=[];
   hatches(B,sh).forEach(function(H){GSH.push(H.h);
     var X=panels(H,sh), rs=X.rs, T=X.T, hk=0,teu=0, OG=oogHatch(H,rs);
-    function dead(p2,r,t){var y=p2.kind==="f"?p2.f:p2.a,a2=OG.dead[y+"_"+r+"_"+t],a4=OG.dead[p2.h+"_"+r+"_"+t];return a2?{c:" dd",t:a2}:(a4&&p2.kind!=="f"?{c:" dd4",t:a4}:null)}
+    function dead(p2,r,t){var y=p2.kind==="f"?p2.f:p2.a,a2=OG.dead[y+"_"+r+"_"+t],a4=OG.dead[p2.h+"_"+r+"_"+t],s2=OG.sh[y+"_"+r+"_"+t]||(p2.kind!=="f"&&OG.sh[p2.h+"_"+r+"_"+t])||null;return a2?{c:" dd",t:a2,s:s2}:(a4&&p2.kind!=="f"?{c:" dd4",t:a4,s:s2}:null)}
     H.boxes.forEach(function(b){if(isOog(b))OGN.n++;if(OG.bad[b.i])OGN.bad++});
     H.boxes.forEach(function(b){hk+=b.kg;teu+=b.size===20?1:2});
     // General Plan (축소)
@@ -1845,7 +1847,7 @@ function render(){
       function tierRows(ts){return ts.map(function(t){return rs.map(function(r){
         var c=p.cell(r,t),b=c.b;
         var dz=!b&&c.slot&&!c.x?dead(p,r,t):null;
-        if(!b)return c.x?'<div class="c xx">×</div>':'<div class="c'+(!c.slot?' no':c.slot===3?' rp':'')+(dz?dz.c:'')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+(dz?' title="'+esc((dz.c===" dd4"?"40' 는 못 싣는 칸 — ":"못 쓰는 칸(DEAD) — ")+dz.t.join(" / "))+'"':'')+'>'+(dz?'<span class="ddx">'+(dz.c===" dd4"?"40' ✕":"DEAD")+'</span>':'')+'</div>';
+        if(!b)return c.x?'<div class="c xx">×</div>':'<div class="c'+(!c.slot?' no':c.slot===3?' rp':'')+(dz?dz.c:'')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+(dz?' title="'+esc((dz.c===" dd4"?"40' 는 못 싣는 칸 — ":"못 쓰는 칸(DEAD) — ")+dz.t.join(" / ")+(dz.s?"\n"+ogShTxt(dz.s):""))+'"':'')+'>'+(dz?'<span class="ddx'+(dz.s?(dz.s.room<0?' no':' ok'):'')+'">'+(dz.s?(dz.s.room<0?"겹침 "+(-dz.s.room):"틈 "+dz.s.room):dz.c===" dd4"?"40' ✕":"DEAD")+'</span>':'')+'</div>';
         var fr=fromOf(b);
         var cls="c b"+(PP?" pp":"")+(c.f40?" f40":"")+(c.out?" out":"")+kc(b), hit=q&&qHit(b);
         if(hit){cls+=" hit";hits++} if(dimmed(b))cls+=" dim"; if(b.i===st.sel)cls+=" sel"; if(st.pick.indexOf(b.i)>=0)cls+=" pk"; if(st.lines&&st.lines[b.li]!==st.orig[b.li])cls+=" ed"; if(fr)cls+=" sf"; cls+=ckCls(b); var og=isOog(b),ob=OG.bad[b.i]; if(og)cls+=" og"; if(ob)cls+=" ogx";
@@ -2282,18 +2284,23 @@ function ogTxt(b){var v=ogv(b),o=[];if(v[0]>0)o.push("높이 +"+v[0]);if(v[1]>0)
 function ogShort(b){var v=ogv(b),o=[];if(v[0]>0)o.push("H"+v[0]);if(v[1]>0)o.push("P"+v[1]);if(v[2]>0)o.push("S"+v[2]);if(v[3]>0)o.push("F"+v[3]);if(v[4]>0)o.push("A"+v[4]);return o.join(" ")||(isOog(b)?(b.lab||"OOG"):"")}
 // 해치 하나(H.boxes, 로우 순서 rs = 좌현 … 우현)의 DEAD 칸과 잘못 실린 컨테이너
 function oogHatch(H,rs){
-  var G={dead:{},bad:{}},h=H.h,f=h-1,a=h+1,ix={},L=H.boxes.filter(function(b){var v=ogv(b);return v[0]>0||v[1]>0||v[2]>0});
+  var G={dead:{},bad:{},share:[],sh:{}},h=H.h,f=h-1,a=h+1,ix={},L=H.boxes.filter(function(b){var v=ogv(b);return v[0]>0||v[1]>0||v[2]>0});
   if(!L.length)return G;
   rs.forEach(function(r,i){ix[r]=i});
   var at={};H.boxes.forEach(function(b){var k=b.row+"_"+b.tier;(at[k]=at[k]||[]).push(b)});
   function lap(x,y){return x.bay===y.bay||x.bay===h||y.bay===h}
   function kill(b,row,tier,txt){(b.bay===h?[h,f,a]:[b.bay,h]).forEach(function(y){var k=y+"_"+row+"_"+tier;(G.dead[k]=G.dead[k]||[]).push(txt)})}
   function bad(b,t){G.bad[b.i]=(G.bad[b.i]?G.bad[b.i]+" / ":"")+t}
+  // 폭 초과 화물 둘(b = 좌현 쪽 것, u = 우현 쪽 것)이 가운데 빈 칸(gap 칸)을 같이 씀: 합 sum cm, 남는 틈 room cm (음수 = 그만큼 겹침). 사이에 다른 컨테이너가 있으면 같이 쓰는 것이 아님
+  function share(b,u,i,j,gap,sum){var rows=rs.slice(i+1,j),tier=b.tier,k;if(gap*OGW-sum>=OGW)return;   // 한 칸이 통째로 남으면 같이 쓰는 것이 아님
+    for(k=0;k<rows.length;k++)if((at[rows[k]+"_"+tier]||[]).some(function(x){return lap(x,b)||lap(x,u)}))return;
+    var S={a:b.i,b:u.i,gap:gap,sum:sum,room:gap*OGW-sum,rows:rows,tier:tier};G.share.push(S);
+    (b.bay===h?(u.bay===h?[h,f,a]:[u.bay,h]):[b.bay,h]).forEach(function(y){rows.forEach(function(r){var q=y+"_"+r+"_"+tier;if(!G.sh[q]||G.sh[q].room>S.room)G.sh[q]=S})})}
   L.forEach(function(b){var v=ogv(b),i=ix[b.row];if(i===undefined)return;
     [[-1,v[1],"좌현"],[1,v[2],"우현"]].forEach(function(d){var w=d[1];if(!(w>0))return;
       var r=rs[i+d[0]],we=ogE(w);if(r!==undefined){kill(b,r,b.tier,ogPos(b)+" 의 "+d[2]+" 폭 초과 "+w+"cm");if(v[0]>0)kill(b,r,b.tier+2,ogPos(b)+" 의 폭 · 높이 초과")}
       for(var j=i+d[0],gap=0;j>=0&&j<rs.length&&gap<=3;j+=d[0],gap++)(at[rs[j]+"_"+b.tier]||[]).forEach(function(u){if(!lap(u,b))return;
-        var uo=ogE(d[0]<0?ogv(u)[2]:ogv(u)[1]);if(we+uo<=gap*OGW)return;
+        var uo=ogE(d[0]<0?ogv(u)[2]:ogv(u)[1]);if(d[0]>0&&gap>0&&uo>0)share(b,u,i,j,gap,we+uo);if(we+uo<=gap*OGW)return;
         if(gap===0){bad(u,uo>0?"폭 초과 화물끼리 바로 옆 칸에 실림 ("+ogPos(b)+")":ogPos(b)+" 의 폭 초과 때문에 못 쓰는 칸(DEAD)에 실림");bad(b,"폭 초과 쪽 옆 칸에 컨테이너가 있음 ("+ogPos(u)+")")}
         else{var t="가운데 "+gap+"칸을 같이 쓰기에는 두 폭 초과의 합 "+(we+uo)+"cm 가 큼 (한 칸 "+OGW+"cm)";bad(u,t+" — "+ogPos(b));bad(b,t+" — "+ogPos(u))}})});
     if(v[0]>0){kill(b,b.row,b.tier+2,ogPos(b)+" 의 높이 초과 "+v[0]+"cm");
@@ -2308,6 +2315,15 @@ function ogVars(b){var v=ogv(b);if(!(v[0]>0||v[1]>0||v[2]>0||v[3]>0||v[4]>0))ret
 function ogMarks(b,mini){if(!isOog(b))return "";var v=ogv(b),t=mini?"i":"span";
   return (mini&&v[3]>0?'<i class="ogF"></i>':'')+(mini&&v[4]>0?'<i class="ogA"></i>':'')+(v[0]>0?'<'+t+' class="ogH"></'+t+'>':'')+(v[1]>0?'<'+t+' class="ogP"></'+t+'>':'')+(v[2]>0?'<'+t+' class="ogS"></'+t+'>':'')+
     (mini?'':'<span class="ogn">'+esc(b.lab==="BB"?"BB":b.lab==="OG"?"OG":b.lab==="AK"?"AK":"OOG")+'</span>')}
+function ogShTxt(S){return "폭 초과끼리 가운데 "+(S.gap>1?S.gap+"칸":"칸")+"을 같이 씀 : 합 "+S.sum+"cm / "+S.gap*OGW+"cm → "+(S.room>=0?"겹쳐 실을 수 있음 (남는 틈 "+S.room+"cm)":"겹쳐 실을 수 없음 ("+(-S.room)+"cm 겹침)")}
+// 그 자리에 놓으면 옆의 폭 초과 화물과 가운데 빈 칸을 같이 쓰게 되나: {sum, gap, room} (가장 빠듯한 쪽) 또는 null. it = 놓으려는 컨테이너
+function ogRoom(is40,H,bay,row,tier,O,it){
+  var P=H&&PANELS[H.id],rs=P&&P.rs,tv=ogv(it),best=null;if(!rs||!(tv[1]>0||tv[2]>0))return null;var i=rs.indexOf(row);if(i<0)return null;
+  var B=is40?[H.h,H.f,H.a]:[bay,H.h];
+  for(var q=0;q<2;q++){var d=q?1:-1,w=ogE(q?tv[2]:tv[1]);if(!(w>0))continue;
+    for(var j=i+d,gap=0;j>=0&&j<rs.length&&gap<=3;j+=d,gap++){var U=[];B.forEach(function(y){var u=O[y+"_"+rs[j]+"_"+tier];if(u)U.push(u)});if(!U.length)continue;
+      U.forEach(function(u){var uo=ogE(d<0?ogv(u)[2]:ogv(u)[1]);if(gap>0&&uo>0&&gap*OGW-(w+uo)<OGW&&(!best||gap*OGW-(w+uo)<best.room))best={sum:w+uo,gap:gap,room:gap*OGW-(w+uo)}});break}}
+  return best}
 // 그 자리에 싣는 것을 OOG 때문에 못 하는 까닭 ("" = 됨). it = 놓으려는 컨테이너(폭 · 높이 초과가 있을 수 있음), O = 지금 실려 있는 것들
 function oogWhy(is40,H,bay,row,tier,O,it){
   var P=H&&PANELS[H.id],rs=P&&P.rs;if(!rs)return "";var i=rs.indexOf(row);if(i<0)return "";
@@ -5848,8 +5864,20 @@ function v3Bay(h){
   var KI={},KN={};cells.forEach(function(c){if(c.ghost)return;var b=st.plan.boxes[c.i];if(!b)return;
     if(KI[c.i]==null){var ks=st.lines&&b.li!=null?"R"+String(st.lines[b.li]||"").slice(6):"C"+(b.cntr||[b.type,b.pol,b.pod,b.kg,b.size].join("/"));KN[ks]=(KN[ks]||0)+1;KI[c.i]=ks+(KN[ks]>1?"#"+KN[ks]:"")}
     c.k=KI[c.i]});
+  // OOG: 넘치는 부분을 실제 치수(m)로 — 앞 · 뒤 · 좌현 · 우현 · 위 조각. 로우 번호가 홀수 = 우현(+y), 선수 = +x. bad = 규칙(oogHatch)이 겹친다고 본 것
+  var og=[],shl=[],cwh=Math.min(1.219,CW/2-0.02);
+  for(var oi in ext){var ob=st.plan.boxes[oi],v=ogv(ob),e=ext[oi];if(!(v[0]>0||v[1]>0||v[2]>0||v[3]>0||v[4]>0))continue;
+    var oH=Math.min(v[0],OGHI)/100,oP=ogE(v[1])/100,oS=ogE(v[2])/100,oF=Math.min(v[3],OGLEN)/100,oA=Math.min(v[4],OGLEN)/100,yy=e.y+(oS-oP)/2,ww=cwh+(oS+oP)/2,zz=e.hh+(oH>0?oH:0);
+    var mkp=function(o){o.og=1;o.i=+oi;o.bay=ob.bay;o.hold=e.hold;o.bad=!!OG.bad[oi];o.k=KI[oi];og.push(o)};
+    if(oF>0)mkp({x0:e.x1,x1:e.x1+oF,y:yy,cw:ww,z:e.z,hh:zz});
+    if(oA>0)mkp({x0:e.x0-oA,x1:e.x0,y:yy,cw:ww,z:e.z,hh:zz});
+    if(oP>0)mkp({x0:e.x0,x1:e.x1,y:e.y-cwh-oP/2,cw:oP/2,z:e.z,hh:zz});
+    if(oS>0)mkp({x0:e.x0,x1:e.x1,y:e.y+cwh+oS/2,cw:oS/2,z:e.z,hh:zz});
+    if(oH>0)mkp({x0:e.x0,x1:e.x1,y:e.y,cw:cwh,z:e.z+e.hh,hh:oH})}
+  OG.share.forEach(function(S){var ea=ext[S.a],eb=ext[S.b];if(!ea||!eb)return;
+    shl.push({x0:Math.max(ea.x0,eb.x0),x1:Math.min(ea.x1,eb.x1),y:(ea.y+eb.y)/2,z:ea.z+ea.hh/2,hold:ea.hold,room:S.room,t:S.room>=0?"틈 "+S.room+"cm":"겹침 "+(-S.room)+"cm"})});
   var hb=Math.min(M.hb,ymax+CW/2+1.3);
-  return {h:h,p:p,name:v3BayName(h),cells:cells,ext:ext,X:X,rs:rs,tH:tH,tD:tD,x0:-0.7,x1:2*CL+GAP+0.7,hb:hb,zC:zC,zD:zD,zT:zD+nD*PT+0.3,nH:nH,CW:CW,zOf:zOf,yOf:yOf,held:held,can:can,nOk:nOk,has:{f:!!Pf,a:!!Pa}}}
+  return {h:h,p:p,name:v3BayName(h),cells:cells,ext:ext,X:X,rs:rs,tH:tH,tD:tD,x0:-0.7,x1:2*CL+GAP+0.7,hb:hb,zC:zC,zD:zD,zT:zD+nD*PT+0.3,nH:nH,CW:CW,zOf:zOf,yOf:yOf,held:held,can:can,nOk:nOk,has:{f:!!Pf,a:!!Pa},og:og,shl:shl,cwh:cwh,bad:OG.bad,O:O}}
 // ---------- 싣고 내리는 움직임 (베이 3D 플래닝) ----------
 // 플랜이 바뀔 때마다(v3Build) 이 베이의 직전 모습(V3.snap)과 견주어: 새로 생긴 컨테이너 = 위에서 내려옴, 없어진 것 = 위로 들려 나감, 자리만 바뀐 것 = 들려서 옮겨 감.
 // 그림만 그렇게 보일 뿐 플랜은 이미 바뀐 뒤라 움직이는 동안에도 바로 다음 것을 누를 수 있음. 2D 에서 싣거나 되돌리기(Alt + 3)를 해도 같음.
@@ -5897,7 +5925,7 @@ function v3BayDraw(O){   // O = 화면 밖에 그릴 때 (v3BayPic): {cv,w,h,k,B
   function txt(t,q,col,px,bold){g.font=(bold?"bold ":"")+px.toFixed(1)+"px Arial";g.textAlign="center";g.textBaseline="middle";g.fillStyle=col;g.globalAlpha=GA;g.fillText(t,q[0],q[1]);g.globalAlpha=1}
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);if(O){g.fillStyle="#fff";g.fillRect(0,0,w,h)}g.lineJoin="round";g.lineWidth=0.6;g.setLineDash([]);V3.faces=[];
   var BB=V3.bb=[1e9,1e9,-1e9,-1e9];   // 베이 그림이 차지한 자리 [왼쪽, 위, 오른쪽, 아래] — 그 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아감
-  var xs=sa<0?1:0,ys=ca<0?1:0,CWh=B.CW*0.94/2,HUL=(V3.M&&V3.M.lk&&V3.M.lk.hull)||"#a8262b",ink=dark?"#e8edf5":"#10254a";
+  var xs=sa<0?1:0,ys=ca<0?1:0,CWh=B.cwh||B.CW*0.94/2,HUL=(V3.M&&V3.M.lk&&V3.M.lk.hull)||"#a8262b",ink=dark?"#e8edf5":"#10254a";
   var yF=ca>0?B.hb:-B.hb,yN=-yF,xN=xs?B.x1:B.x0,xF=xs?B.x0:B.x1,zK=0.15,zDk=B.zC+0.2;
   function faces3(c,cw){var x0=c.x0,x1=c.x1,y0=c.y-cw,y1=c.y+cw,z0=c.z,z1=c.z+c.hh,xf=xs?x1:x0,yf=ys?y1:y0;
     return [[pr(xf,y0,z0),pr(xf,y1,z0),pr(xf,y1,z1),pr(xf,y0,z1)],[pr(x0,yf,z0),pr(x1,yf,z0),pr(x1,yf,z1),pr(x0,yf,z1)],[pr(x0,y0,z1),pr(x1,y0,z1),pr(x1,y1,z1),pr(x0,y1,z1)]]}
@@ -5936,15 +5964,19 @@ function v3BayDraw(O){   // O = 화면 밖에 그릴 때 (v3BayPic): {cv,w,h,k,B
     else{g.setLineDash([4,3]);F.forEach(function(q){poly(q,hv?"rgba(220,40,40,.4)":"rgba(220,40,40,.12)","rgba(190,30,30,.85)")});g.setLineDash([]);
       var t=F[2];g.strokeStyle="rgba(190,30,30,.85)";g.beginPath();g.moveTo(t[0][0],t[0][1]);g.lineTo(t[2][0],t[2][1]);g.moveTo(t[1][0],t[1][1]);g.lineTo(t[3][0],t[3][1]);g.stroke()}
     V3.faces.push([F[0],c.bay,null,c],[F[1],c.bay,null,c],[F[2],c.bay,null,c])}   // [면, 베이, (컨테이너 없음), 빈 칸]
-  var cs=B.cells.slice().sort(function(u,v){return near((u.x0+u.x1)/2,u.y,u.z)-near((v.x0+v.x1)/2,v.y,v.z)});
-  cs.forEach(function(c){if(c.hold){if(c.ghost)ghost(c);else put(c)}});
+  // OOG 가 넘치는 조각: 분홍(겹친다고 본 것은 빨강) 반투명 상자 — 컨테이너와 같은 차례(먼 것부터)로 그려 앞뒤가 맞게. 움직이는 중인 컨테이너의 것은 내려앉은 뒤에
+  function ogSlab(c){if(anOf(c))return;var F=faces3(c,c.cw),q=c.bad?"224,0,0":"227,0,140";g.lineWidth=1;
+    F.forEach(function(f,n){poly(f,"rgba("+q+","+(n===2?".5":n?".62":".74")+")","rgb("+q+")")});g.lineWidth=0.6;
+    V3.faces.push([F[0],c.bay,c.i],[F[1],c.bay,c.i],[F[2],c.bay,c.i])}
+  var cs=B.cells.concat(B.og||[]).sort(function(u,v){return near((u.x0+u.x1)/2,u.y,u.z)-near((v.x0+v.x1)/2,v.y,v.z)});
+  cs.forEach(function(c){if(c.hold){if(c.og)ogSlab(c);else if(c.ghost)ghost(c);else put(c)}});
   if(B.nH){poly([pr(B.x0,yN,zK),pr(B.x1,yN,zK),pr(B.x1,yN,zDk),pr(B.x0,yN,zDk)],HUL,"rgba(0,0,0,.5)",0.13);
     poly([pr(xN,-B.hb,zK),pr(xN,B.hb,zK),pr(xN,B.hb,zDk),pr(xN,-B.hb,zDk)],dark?"#8a94a3":"#8a94a3","rgba(0,0,0,.4)",0.08)}
   // 해치 덮개 (홀드가 없는 베이는 갑판)
   Object.keys(B.X).forEach(function(k){var r=B.X[k],yw=B.hb-0.7,zz=B.zC+0.3;
     poly([pr(r[0]+0.15,-yw,zz),pr(r[1]-0.15,-yw,zz),pr(r[1]-0.15,yw,zz),pr(r[0]+0.15,yw,zz)],"#587a67","#25402f",B.nH?(V3.hold?0.12:0.3):0.9)});
   // 갑판 화물. '갑판 화물 숨기기'(홀드 작업용)를 켜면 윤곽만 흐리게 남기고 눌리지도 않음
-  cs.forEach(function(c){if(c.hold)return;
+  cs.forEach(function(c){if(c.hold)return;if(c.og){if(!V3.hold)ogSlab(c);return}
     if(V3.hold){if(!c.ghost)faces3(c,CWh).forEach(function(q,n){if(!n&&c.half&&(c.half===1)===!!xs)return;face(q,c.c,"rgba(0,0,0,.6)",0.1,n&&c.half?(c.half===1?1:3):null)});return}
     if(c.ghost)ghost(c);else put(c)});
   // 움직이는 중인 컨테이너: 들려 있는 것은 맨 위에 그림 — 노란 스프레더와 크레인 줄에 매달려서. 들려 나가는 것은 끝에서 흐려짐
@@ -5979,6 +6011,8 @@ function v3BayDraw(O){   // O = 화면 밖에 그릴 때 (v3BayPic): {cv,w,h,k,B
   var xe=xs?B.x1+0.9:B.x0-0.9,ye=yN+(yN>0?0.9:-0.9),sub=dark?"#9fb0c8":"#51647f";
   B.rs.forEach(function(r){lab(pad(r),pr(xe,B.yOf(r,82),B.zD-0.25),ink,11)});
   B.tD.concat(B.tH).forEach(function(t){lab(pad(t),pr(xe,ye,B.zOf(t)+1.25),ink,11)});
+  // 폭 초과 화물 둘이 같이 쓰는 칸: 남는 틈(초록) · 겹침(빨강)을 그 사이에 적음
+  (B.shl||[]).forEach(function(S){if(V3.hold&&!S.hold)return;lab(S.t,pr(xs?S.x1:S.x0,S.y,S.z),S.room>=0?(dark?"#7be0a0":"#0a6a30"):"#e00000",11)});
   if(B.has.f)lab("BAY "+pad(B.p.f),pr((B.X[B.p.f][0]+B.X[B.p.f][1])/2,0,B.zT+0.9),ink,13);
   if(B.has.a)lab("BAY "+pad(B.p.a),pr((B.X[B.p.a][0]+B.X[B.p.a][1])/2,0,B.zT+0.9),ink,13);
   lab("선수 쪽",pr(B.x1+2.6,yN*1.12,0),sub,11);lab("선미 쪽",pr(B.x0-2.6,yN*1.12,0),sub,11);
@@ -6032,7 +6066,8 @@ function bay3dGif(ids,budget,cap){
     return {G:gifBlink(pic.a,pic.b,budget,fl),w:pic.w,h:pic.h,n:pic.n,more:pic.more}}catch(e){return null}}
 function v3SlotTip(c){var H=V3.B?V3.B.held:{how:""},s="BAY "+pad(c.bay)+"  ·  ROW "+pad(c.row)+"  ·  TIER "+pad(c.tier)+"  ·  ";
   if(!c.ok)return s+"못 쓰는 칸(DEAD) — "+c.why;
-  return s+"빈 칸"+(H.how==="mv"?" — 누르면 여기로 옮겨요":H.how==="pal"&&!H.bad?" — 누르면 팔레트로 실어요":H.how==="ll"&&H.n?" — 누르면 로드리스트에서 실어요":"")}
+  var R=H.it&&V3.B&&V3.B.O&&PANELS[c.pid]?ogRoom(!!c.s40,PANELS[c.pid].p,c.s40?V3.B.h:c.bay,c.row,c.tier,V3.B.O,H.it):null;   // 폭 초과 화물을 들고 있을 때: 옆 OOG 와 가운데 칸을 같이 쓰게 되면 합 · 남는 틈
+  return s+"빈 칸"+(R?" · "+ogShTxt(R):"")+(H.how==="mv"?" — 누르면 여기로 옮겨요":H.how==="pal"&&!H.bad?" — 누르면 팔레트로 실어요":H.how==="ll"&&H.n?" — 누르면 로드리스트에서 실어요":"")}
 // 빈 칸을 눌렀을 때: 2D 에서 그 칸을 누른 것과 같은 일을 함
 function v3Put(c,e){
   if(!tOn())return plSay("보기 전용 화면에서는 싣거나 옮길 수 없어요.",true);
@@ -6313,7 +6348,7 @@ function v3Hit(x,y){for(var i=V3.faces.length-1;i>=0;i--){var q=V3.faces[i][0],i
 function v3Pick(x,y){var f=v3Hit(x,y);return f?f[1]:null}
 function v3Out(x,y){var b=V3.bb,m=14;return !!b&&b[2]>b[0]&&(x<b[0]-m||x>b[2]+m||y<b[1]-m||y>b[3]+m)}   // 베이 3D 플래닝: 베이 그림(선체 단면 · 컨테이너 · 빈 칸)에서 14px 넘게 벗어난 곳인가
 function v3BoxTip(i){var b=st.plan&&st.plan.boxes[i];if(!b)return "";
-  return (b.cntr||"(번호 없음)")+"  ·  "+pad(b.bay)+"-"+pad(b.row)+"-"+pad(b.tier)+"  ·  "+b.pol+" → "+b.pod+"  ·  "+(b.type||b.size+"'")+"  ·  "+ton(b.kg)+" t"+(st.pick.indexOf(i)>=0?"  ·  지정됨":"")}
+  return (b.cntr||"(번호 없음)")+"  ·  "+pad(b.bay)+"-"+pad(b.row)+"-"+pad(b.tier)+"  ·  "+b.pol+" → "+b.pod+"  ·  "+(b.type||b.size+"'")+"  ·  "+ton(b.kg)+" t"+(isOog(b)?"  ·  OOG "+ogShort(b):"")+(V3.B&&V3.B.bad&&V3.B.bad[i]?"  ·  ✗ "+V3.B.bad[i]:"")+(st.pick.indexOf(i)>=0?"  ·  지정됨":"")}
 // 입체 그림에서 컨테이너 지정: 그냥 누르면 그것 하나만(다시 누르면 풀림), Ctrl(터치는 '여러 개 고르기')을 같이 누르면 더하기 · 빼기. 지정은 General Plan · Bay Plan 과 같은 것(st.pick)
 function v3PickBox(i,add){var k=st.pick.indexOf(i);
   if(add){if(k<0)st.pick.push(i);else st.pick.splice(k,1)}
@@ -6490,7 +6525,7 @@ var KEYS=[
   {keys:["더블클릭"],d:"베이를 Bay Plan 창으로 열기"},
   {keys:["베이 3D 플래닝","선박 그림 창"],d:"General Plan 윗줄, «모바일 리모컨» 왼쪽의 버튼 두 개: 베이 3D 플래닝(베이 하나를 입체로 싣고 옮기기) · 선박 그림 창(입체 · 옆모습 · 윗모습)을 켜고 꺼요"},
   {keys:["VESSEL VIEW","클릭"],d:"선박 입체 그림에서 컨테이너나 베이를 누르면 그 베이의 3D 플래닝으로 — 지정은 되지 않음 (Ctrl+클릭 = 머문 채 지정 · 여러 개, 오른쪽 버튼 = 해제). 베이 3D 플래닝에서는 클릭 = 지정, 더블클릭 = 그 베이의 Bay Plan. 지정은 General Plan · Bay Plan 과 같은 것"},
-  {keys:["베이 3D 플래닝","클릭"],d:"베이 하나를 입체로 띄워 플래닝: 컨테이너를 눌러 지정 → 초록 빈 칸을 누르면 이동 (ROB 는 Shift+클릭). 로드리스트 · 팔레트 모드에서는 초록 칸 = 싣기, 컨테이너에 오른쪽 버튼 = 내리기 · 지우기. 빨간 칸 = OOG 때문에 못 쓰는 칸(DEAD). General Plan 에서 베이를 누르면 3D 도 그 베이로 넘어가요. Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정, 지정한 뒤(또는 로드리스트 · 팔레트에서) 초록 칸 위로 Ctrl + 끌기 = 여러 칸에 한꺼번에 놓기. 오른쪽 버튼 끌기 = 네모 안의 것 내리기 · 지우기. 베이 그림 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아가요"},
+  {keys:["베이 3D 플래닝","클릭"],d:"베이 하나를 입체로 띄워 플래닝: 컨테이너를 눌러 지정 → 초록 빈 칸을 누르면 이동 (ROB 는 Shift+클릭). 로드리스트 · 팔레트 모드에서는 초록 칸 = 싣기, 컨테이너에 오른쪽 버튼 = 내리기 · 지우기. 빨간 칸 = OOG 때문에 못 쓰는 칸(DEAD). OOG 가 넘치는 부분은 실제 치수대로 분홍 상자로 그려지고(규칙에 걸려 겹치는 것은 빨강), 폭 초과 화물 둘이 같이 쓰는 칸에는 남는 틈(cm)이 적혀요. General Plan 에서 베이를 누르면 3D 도 그 베이로 넘어가요. Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정, 지정한 뒤(또는 로드리스트 · 팔레트에서) 초록 칸 위로 Ctrl + 끌기 = 여러 칸에 한꺼번에 놓기. 오른쪽 버튼 끌기 = 네모 안의 것 내리기 · 지우기. 베이 그림 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아가요"},
   {keys:["공선에서 그리기"],d:"시작 화면의 «공선에서 그리기»: 선박 · 항차 · 포트를 고르면 컨테이너가 없는 빈 선박이 열려요. 팔레트 · LOAD LIST(폰은 모바일 리모컨)로 그린 뒤 EXPORT PLAN 으로 ASC 를 내보내요. 플랜을 보던 중이면 왼쪽 위 PLAN VIEWER 를 눌러 시작 화면으로 가면 돼요. 내보낸 파일은 쓰기 전에 cCASP 에 올려서 한 번 확인해 주세요."},
   {keys:["북신 · 신북"],d:"두 번째 포트 플랜(북신이면 PNC)에서 첫 포트(PUS) 짐도 같이 짜기: 도구 › «PUS 짐도 플래닝» 이 기본으로 켜져 있어서 PUS 에서 싣는 짐이 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요 (PUS 출항 뒤의 실제 쉬프팅을 적을 때는 꺼 주세요). 다 짜면 도구 › «PUS 플랜만 내보내기» — 탭으로 같이 열어 둔 PUS 플랜을 바탕으로(ROB · PNC 에서 내리는 짐 · 머리말 그대로) PUS 짐만 지금 배치대로 바꾼 ASC 가 저장돼요. PUS 출항 때 아직 다른 컨테이너가 있는 자리에 놓은 것이 있으면 그 자리를 알려 주고 내보내지 않아요. 신북이면 PUS · PNC 가 반대"},
   {keys:["화면 나누기"],d:"플랜 두 개를 한 창에 나란히: 도구 › 화면 나누기, 또는 탭 줄의 «◫ 나란히 보기». 지금 보던 플랜이 왼쪽, 나머지가 오른쪽에 뜨고 양쪽 다 그대로 고치고 저장 · 회신할 수 있어요. «같은 베이 따라가기»를 켜 두면 한쪽에서 연 베이가 반대쪽에도 열려요. «같이 고치기»: 두 플랜이 이어지는 두 포트(북항 → 신항, 신항 → 북항)의 것이면, 먼저 가는 포트에서 싣는 짐은 어느 쪽에서 옮기거나 고쳐도 반대쪽 플랜에 그대로 반영돼요(나중 포트의 짐 · ROB · 쉬프팅은 빼고). 반영하지 못한 것은 알려 주고, 띠에 서로 다른 자리 수가 보여요. «한 화면으로»를 누르면 고친 내용 그대로 탭으로 돌아와요. 탭 줄의 «⇄ 같은 베이» = 나누지 않고, 같은 베이를 다른 플랜에서 바로 보기 (폰에서 쓰기 좋아요)"},
