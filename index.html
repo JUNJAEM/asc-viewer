@@ -449,15 +449,20 @@ body.planning #gp .m[data-s]{cursor:crosshair}body.planning #gp .m[data-s]:hover
 .c.sf .ogn,.c.ck .ogn{top:10px;border-radius:3px}
 /* General Plan: 넘치는 치수만큼 칸 밖으로 그림 (한 칸 = 폭 244cm · 높이 259cm). --h · --p · --s · --f · --a = 위 · 좌현 · 우현 · 앞 · 뒤로 넘치는 길이(칸 크기 --ms 에 맞춰 같이 커짐) */
 .m.og{overflow:visible}.m.og:not(.hit){z-index:2}
-.m i.ogH,.m i.ogP,.m i.ogS{background:#e3008c;box-shadow:0 0 0 .5px #fff;z-index:1;pointer-events:none}
+/* 면이 아니라 선으로(사용자 지시): 세 조각이 이어져 화물의 실제 윤곽(네모) 하나가 됨 — 칸에 붙는 변과 조각끼리 맞닿는 변은 긋지 않음 */
+.m i.ogH,.m i.ogP,.m i.ogS{background:none;border:0 solid #e3008c;box-sizing:border-box;filter:drop-shadow(0 0 .5px #fff);z-index:1;pointer-events:none}
+.m i.ogH{border-width:1.5px 1.5px 0 1.5px}.m i.ogP{border-width:1.5px 0 1.5px 1.5px}.m i.ogS{border-width:1.5px 1.5px 1.5px 0}.m i.ogH~i.ogP,.m i.ogH~i.ogS{border-top-width:0}
 .m i.ogH{left:calc(-1px - var(--p,0px));right:calc(-1px - var(--s,0px));bottom:calc(100% + 1px);height:var(--h,2px)}
 .m i.ogP{right:calc(100% + 1px);top:-1px;bottom:-1px;width:var(--p,2px)}.m i.ogS{left:calc(100% + 1px);top:-1px;bottom:-1px;width:var(--s,2px)}
 /* 앞 · 뒤로 넘치는 것(길이 초과): 단면 그림이라 비스듬히 튀어나온 면으로 — 앞 = 오른쪽 위(선수 쪽), 뒤 = 왼쪽 아래. 폭과 같은 축척 */
 .m i.ogF,.m i.ogA{background:#a4006a;z-index:1;pointer-events:none;filter:drop-shadow(0 0 .5px #fff)}
+.m i.ogF{--t:min(1.5px,calc(var(--f)/3))}.m i.ogA{--t:min(1.5px,calc(var(--a)/3))}
 .m i.ogF{left:calc(-1px - var(--p,0px));right:calc(-1px - var(--s,0px) - var(--f));top:calc(-1px - var(--h,0px) - var(--f));bottom:-1px;
-  clip-path:polygon(0 var(--f),var(--f) 0,100% 0,100% calc(100% - var(--f)),calc(100% - var(--f)) 100%,calc(100% - var(--f)) var(--f))}
+  clip-path:polygon(evenodd,0 var(--f),var(--f) 0,100% 0,100% calc(100% - var(--f)),calc(100% - var(--f)) 100%,calc(100% - var(--f)) var(--f),0 var(--f),
+    calc(var(--t)*2.414) calc(var(--f) - var(--t)),calc(var(--f) + var(--t)*.414) var(--t),calc(100% - var(--t)) var(--t),calc(100% - var(--t)) calc(100% - var(--f) - var(--t)*.414),calc(100% - var(--f) + var(--t)) calc(100% - var(--t)*2.414),calc(100% - var(--f) + var(--t)) calc(var(--f) - var(--t)),calc(var(--t)*2.414) calc(var(--f) - var(--t)))}
 .m i.ogA{left:calc(-1px - var(--p,0px) - var(--a));right:calc(-1px - var(--s,0px));top:calc(-1px - var(--h,0px));bottom:calc(-1px - var(--a));
-  clip-path:polygon(var(--a) 0,0 var(--a),0 100%,calc(100% - var(--a)) 100%,100% calc(100% - var(--a)),var(--a) calc(100% - var(--a)))}
+  clip-path:polygon(evenodd,var(--a) 0,0 var(--a),0 100%,calc(100% - var(--a)) 100%,100% calc(100% - var(--a)),var(--a) calc(100% - var(--a)),var(--a) 0,
+    calc(var(--a) - var(--t)) calc(var(--t)*2.414),var(--t) calc(var(--a) + var(--t)*.414),var(--t) calc(100% - var(--t)),calc(100% - var(--a) - var(--t)*.414) calc(100% - var(--t)),calc(100% - var(--t)*2.414) calc(100% - var(--a) + var(--t)),calc(var(--a) - var(--t)) calc(100% - var(--a) + var(--t)),calc(var(--a) - var(--t)) calc(var(--t)*2.414))}
 .c.dd,.m.dd,.lg.dd{background:repeating-linear-gradient(45deg,rgba(227,0,140,.42) 0 2px,transparent 2px 6px),var(--win)}
 .c.dd4,.m.dd4{background:repeating-linear-gradient(45deg,rgba(227,0,140,.2) 0 1px,transparent 1px 7px),var(--win)}
 .c .ddx{font-size:8px;font-weight:700;color:#a0005f;background:var(--win);padding:0 2px;border-radius:2px;line-height:1.2;pointer-events:none}
@@ -1300,7 +1305,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-07 10:54 판</small></div>
+  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-07 11:28 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -1415,7 +1420,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
   <div class="body"><h4 class="hh">플랜 칸의 표시</h4>
   <div class="hlg"><span><b>H</b> 하이큐빅</span><span><b>R</b> 냉동</span><span><b>E</b> 공컨</span><span><b>T</b> 탱크</span>
     <span><b style="color:var(--warn)">3</b> 위험물 등급</span><span><b style="color:#7a00c8">S</b> 쉬프팅한 컨테이너</span><span><i class="lg out"></i>선박 구조에 없는 칸</span>
-    <span><i class="lg ogl"></i>OOG — 분홍 막대 = 넘치는 쪽 (위 · 좌현 · 우현). General Plan 에서는 넘치는 치수만큼 칸 밖으로 그려지고, 앞 · 뒤로 넘치는 것(길이 초과)은 진한 자주색으로 비스듬히 (앞 = 오른쪽 위, 뒤 = 왼쪽 아래)</span><span><i class="lg dd"></i>DEAD — OOG 때문에 못 쓰는 칸 (폭 초과 화물 둘이 같이 쓰는 칸에는 <b style="color:#0a7a36">틈</b> = 남는 폭 · <b style="color:#e00000">겹침</b> = 넘치는 폭, cm. 틈이 30cm 미만이면 <b style="background:#ffcc00;color:#000;padding:0 3px">⚠ 노랑</b> — 닿을 수 있으니 확인, 68cm 미만이면 옅은 노랑 — 지금까지의 플랜보다 빠듯함. 싣는 것을 막지는 않아요)</span><span><i class="lg ogx"></i>OOG 와 겹치게 실린 컨테이너</span></div>
+    <span><i class="lg ogl"></i>OOG — 분홍 막대 = 넘치는 쪽 (위 · 좌현 · 우현). General Plan 에서는 넘치는 치수만큼 칸 밖으로 분홍 선(화물의 실제 윤곽)이 그려지고, 앞 · 뒤로 넘치는 것(길이 초과)은 진한 자주색 선으로 비스듬히 (앞 = 오른쪽 위, 뒤 = 왼쪽 아래)</span><span><i class="lg dd"></i>DEAD — OOG 때문에 못 쓰는 칸 (폭 초과 화물 둘이 같이 쓰는 칸에는 <b style="color:#0a7a36">틈</b> = 남는 폭 · <b style="color:#e00000">겹침</b> = 넘치는 폭, cm. 틈이 30cm 미만이면 <b style="background:#ffcc00;color:#000;padding:0 3px">⚠ 노랑</b> — 닿을 수 있으니 확인, 68cm 미만이면 옅은 노랑 — 지금까지의 플랜보다 빠듯함. 싣는 것을 막지는 않아요)</span><span><i class="lg ogx"></i>OOG 와 겹치게 실린 컨테이너</span></div>
   <h4 class="hh">아이폰: 메일 첨부를 바로 열기 (한 번만 설정)</h4>
   <div class="hsc">단축어 앱 ▸ ＋ ▸ 아래 검색창에서 동작을 이름으로 찾아 차례로 넣어요.
     <ol><li><b>아카이브 만들기</b> — 입력: 단축어 입력, 형식 zip</li>
@@ -5976,10 +5981,11 @@ function v3BayDraw(O){   // O = 화면 밖에 그릴 때 (v3BayPic): {cv,w,h,k,B
     else{g.setLineDash([4,3]);F.forEach(function(q){poly(q,hv?"rgba(220,40,40,.4)":"rgba(220,40,40,.12)","rgba(190,30,30,.85)")});g.setLineDash([]);
       var t=F[2];g.strokeStyle="rgba(190,30,30,.85)";g.beginPath();g.moveTo(t[0][0],t[0][1]);g.lineTo(t[2][0],t[2][1]);g.moveTo(t[1][0],t[1][1]);g.lineTo(t[3][0],t[3][1]);g.stroke()}
     V3.faces.push([F[0],c.bay,null,c],[F[1],c.bay,null,c],[F[2],c.bay,null,c])}   // [면, 베이, (컨테이너 없음), 빈 칸]
-  // OOG 가 넘치는 조각: 분홍(겹친다고 본 것은 빨강) 반투명 상자 — 컨테이너와 같은 차례(먼 것부터)로 그려 앞뒤가 맞게. 움직이는 중인 컨테이너의 것은 내려앉은 뒤에
-  function ogSlab(c){if(anOf(c))return;var F=faces3(c,c.cw),q=c.bad?"224,0,0":c.wn?"236,168,0":"227,0,140";g.lineWidth=1;
-    F.forEach(function(f,n){poly(f,"rgba("+q+","+(n===2?".5":n?".62":".74")+")","rgb("+q+")")});g.lineWidth=0.6;
-    V3.faces.push([F[0],c.bay,c.i],[F[1],c.bay,c.i],[F[2],c.bay,c.i])}
+  // OOG 가 넘치는 조각: 분홍(겹친다고 본 것은 빨강 · 틈이 빠듯한 것은 주황) 선으로만 된 상자(면을 칠하지 않음 — 사용자 지시). 보이는 변은 실선, 뒤쪽 변은 옅은 점선.
+  // 컨테이너와 같은 차례(먼 것부터)로 그려 앞뒤가 맞게. 움직이는 중인 컨테이너의 것은 내려앉은 뒤에. 면이 없으니 누르는 대상도 아님(그 뒤의 칸 · 컨테이너가 그대로 눌림)
+  function ogSlab(c){if(anOf(c))return;var F=faces3(c,c.cw),q=c.bad?"224,0,0":c.wn?"236,168,0":"227,0,140",y0=c.y-c.cw,y1=c.y+c.cw,z1=c.z+c.hh,fx=xs?c.x0:c.x1,fy=ys?y0:y1,o=pr(fx,fy,c.z);
+    g.lineWidth=1;g.setLineDash([3,3]);g.strokeStyle="rgba("+q+",.6)";g.beginPath();[pr(xs?c.x1:c.x0,fy,c.z),pr(fx,ys?y1:y0,c.z),pr(fx,fy,z1)].forEach(function(u){g.moveTo(o[0],o[1]);g.lineTo(u[0],u[1])});g.stroke();g.setLineDash([]);
+    g.lineWidth=3.4;F.forEach(function(f){poly(f,null,dark?"rgba(0,0,0,.45)":"rgba(255,255,255,.7)")});g.lineWidth=1.7;F.forEach(function(f){poly(f,null,"rgb("+q+")")});g.lineWidth=0.6}
   var cs=B.cells.concat(B.og||[]).sort(function(u,v){return near((u.x0+u.x1)/2,u.y,u.z)-near((v.x0+v.x1)/2,v.y,v.z)});
   cs.forEach(function(c){if(c.hold){if(c.og)ogSlab(c);else if(c.ghost)ghost(c);else put(c)}});
   if(B.nH){poly([pr(B.x0,yN,zK),pr(B.x1,yN,zK),pr(B.x1,yN,zDk),pr(B.x0,yN,zDk)],HUL,"rgba(0,0,0,.5)",0.13);
@@ -6537,7 +6543,7 @@ var KEYS=[
   {keys:["더블클릭"],d:"베이를 Bay Plan 창으로 열기"},
   {keys:["베이 3D 플래닝","선박 그림 창"],d:"General Plan 윗줄, «모바일 리모컨» 왼쪽의 버튼 두 개: 베이 3D 플래닝(베이 하나를 입체로 싣고 옮기기) · 선박 그림 창(입체 · 옆모습 · 윗모습)을 켜고 꺼요"},
   {keys:["VESSEL VIEW","클릭"],d:"선박 입체 그림에서 컨테이너나 베이를 누르면 그 베이의 3D 플래닝으로 — 지정은 되지 않음 (Ctrl+클릭 = 머문 채 지정 · 여러 개, 오른쪽 버튼 = 해제). 베이 3D 플래닝에서는 클릭 = 지정, 더블클릭 = 그 베이의 Bay Plan. 지정은 General Plan · Bay Plan 과 같은 것"},
-  {keys:["베이 3D 플래닝","클릭"],d:"베이 하나를 입체로 띄워 플래닝: 컨테이너를 눌러 지정 → 초록 빈 칸을 누르면 이동 (ROB 는 Shift+클릭). 로드리스트 · 팔레트 모드에서는 초록 칸 = 싣기, 컨테이너에 오른쪽 버튼 = 내리기 · 지우기. 빨간 칸 = OOG 때문에 못 쓰는 칸(DEAD). OOG 가 넘치는 부분은 실제 치수대로 분홍 상자로 그려지고(규칙에 걸려 겹치는 것은 빨강), 폭 초과 화물 둘이 같이 쓰는 칸에는 남는 틈(cm)이 적혀요. General Plan 에서 베이를 누르면 3D 도 그 베이로 넘어가요. Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정, 지정한 뒤(또는 로드리스트 · 팔레트에서) 초록 칸 위로 Ctrl + 끌기 = 여러 칸에 한꺼번에 놓기. 오른쪽 버튼 끌기 = 네모 안의 것 내리기 · 지우기. 베이 그림 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아가요"},
+  {keys:["베이 3D 플래닝","클릭"],d:"베이 하나를 입체로 띄워 플래닝: 컨테이너를 눌러 지정 → 초록 빈 칸을 누르면 이동 (ROB 는 Shift+클릭). 로드리스트 · 팔레트 모드에서는 초록 칸 = 싣기, 컨테이너에 오른쪽 버튼 = 내리기 · 지우기. 빨간 칸 = OOG 때문에 못 쓰는 칸(DEAD). OOG 가 넘치는 부분은 실제 치수대로 분홍 선(테두리만 있는 상자)으로 그려지고(규칙에 걸려 겹치는 것은 빨강 · 틈이 30cm 미만이면 주황), 폭 초과 화물 둘이 같이 쓰는 칸에는 남는 틈(cm)이 적혀요. General Plan 에서 베이를 누르면 3D 도 그 베이로 넘어가요. Ctrl + 끌기 = 네모 안의 컨테이너를 한꺼번에 지정, 지정한 뒤(또는 로드리스트 · 팔레트에서) 초록 칸 위로 Ctrl + 끌기 = 여러 칸에 한꺼번에 놓기. 오른쪽 버튼 끌기 = 네모 안의 것 내리기 · 지우기. 베이 그림 바깥을 오른쪽 버튼으로 누르면 선박 그림으로 돌아가요"},
   {keys:["공선에서 그리기"],d:"시작 화면의 «공선에서 그리기»: 선박 · 항차 · 포트를 고르면 컨테이너가 없는 빈 선박이 열려요. 팔레트 · LOAD LIST(폰은 모바일 리모컨)로 그린 뒤 EXPORT PLAN 으로 ASC 를 내보내요. 플랜을 보던 중이면 왼쪽 위 PLAN VIEWER 를 눌러 시작 화면으로 가면 돼요. 내보낸 파일은 쓰기 전에 cCASP 에 올려서 한 번 확인해 주세요."},
   {keys:["북신 · 신북"],d:"두 번째 포트 플랜(북신이면 PNC)에서 첫 포트(PUS) 짐도 같이 짜기: 도구 › «PUS 짐도 플래닝» 이 기본으로 켜져 있어서 PUS 에서 싣는 짐이 Shift 없이 옮겨지고 쉬프팅으로 남지 않아요 (PUS 출항 뒤의 실제 쉬프팅을 적을 때는 꺼 주세요). 다 짜면 도구 › «PUS 플랜만 내보내기» — 탭으로 같이 열어 둔 PUS 플랜을 바탕으로(ROB · PNC 에서 내리는 짐 · 머리말 그대로) PUS 짐만 지금 배치대로 바꾼 ASC 가 저장돼요. PUS 출항 때 아직 다른 컨테이너가 있는 자리에 놓은 것이 있으면 그 자리를 알려 주고 내보내지 않아요. 신북이면 PUS · PNC 가 반대"},
   {keys:["화면 나누기"],d:"플랜 두 개를 한 창에 나란히: 도구 › 화면 나누기, 또는 탭 줄의 «◫ 나란히 보기». 지금 보던 플랜이 왼쪽, 나머지가 오른쪽에 뜨고 양쪽 다 그대로 고치고 저장 · 회신할 수 있어요. «같은 베이 따라가기»를 켜 두면 한쪽에서 연 베이가 반대쪽에도 열려요. «같이 고치기»: 두 플랜이 이어지는 두 포트(북항 → 신항, 신항 → 북항)의 것이면, 먼저 가는 포트에서 싣는 짐은 어느 쪽에서 옮기거나 고쳐도 반대쪽 플랜에 그대로 반영돼요(나중 포트의 짐 · ROB · 쉬프팅은 빼고). 반영하지 못한 것은 알려 주고, 띠에 서로 다른 자리 수가 보여요. «한 화면으로»를 누르면 고친 내용 그대로 탭으로 돌아와요. 탭 줄의 «⇄ 같은 베이» = 나누지 않고, 같은 베이를 다른 플랜에서 바로 보기 (폰에서 쓰기 좋아요)"},
