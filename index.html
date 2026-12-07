@@ -466,6 +466,9 @@ body.planning #gp .m[data-s]{cursor:crosshair}body.planning #gp .m[data-s]:hover
 [data-theme="dark"] .c .ddx{color:#ff8ad0}
 /* 폭 초과 화물 둘이 같이 쓰는 칸: 남는 틈(초록) · 겹침(빨강) */
 .c .ddx.ok{color:#fff;background:#0a7a36}.c .ddx.no{color:#fff;background:#e00000}
+.c .ddx.wn{color:#000;background:#ffcc00;box-shadow:0 0 0 1px #8a6400}.c .ddx.tt{color:#5c4500;background:#fff3b8;box-shadow:0 0 0 1px #d9b84a}
+/* 남는 틈이 30cm 미만인 폭 초과 화물: 노란 점선 테두리 (겹침 = 빨간 점선보다 약한 알림) */
+.c.ogw{outline:3px dashed #e0a000;outline-offset:-3px;z-index:3}.m.ogw{outline:2px dashed #e0a000;outline-offset:-1px;z-index:2}
 /* Compare 탭: 달라진 칸은 검은 테두리 + 작은 표시, 나머지는 흐리게 */
 .m.ckA,.m.ckM,.m.ckC,.m.ckG{box-shadow:inset 0 0 0 1.5px #000,inset 0 0 0 2.5px #fff;z-index:1}
 .m i.mk{left:50%;top:50%;transform:translate(-50%,-50%);background:#000;color:#fff;padding:0 1.5px;border-radius:2px;font-size:calc(var(--ms,15px) * .52)}
@@ -1297,7 +1300,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-07 10:41 판</small></div>
+  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-07 10:54 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -1412,7 +1415,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
   <div class="body"><h4 class="hh">플랜 칸의 표시</h4>
   <div class="hlg"><span><b>H</b> 하이큐빅</span><span><b>R</b> 냉동</span><span><b>E</b> 공컨</span><span><b>T</b> 탱크</span>
     <span><b style="color:var(--warn)">3</b> 위험물 등급</span><span><b style="color:#7a00c8">S</b> 쉬프팅한 컨테이너</span><span><i class="lg out"></i>선박 구조에 없는 칸</span>
-    <span><i class="lg ogl"></i>OOG — 분홍 막대 = 넘치는 쪽 (위 · 좌현 · 우현). General Plan 에서는 넘치는 치수만큼 칸 밖으로 그려지고, 앞 · 뒤로 넘치는 것(길이 초과)은 진한 자주색으로 비스듬히 (앞 = 오른쪽 위, 뒤 = 왼쪽 아래)</span><span><i class="lg dd"></i>DEAD — OOG 때문에 못 쓰는 칸 (폭 초과 화물 둘이 같이 쓰는 칸에는 <b style="color:#0a7a36">틈</b> = 남는 폭 · <b style="color:#e00000">겹침</b> = 넘치는 폭, cm)</span><span><i class="lg ogx"></i>OOG 와 겹치게 실린 컨테이너</span></div>
+    <span><i class="lg ogl"></i>OOG — 분홍 막대 = 넘치는 쪽 (위 · 좌현 · 우현). General Plan 에서는 넘치는 치수만큼 칸 밖으로 그려지고, 앞 · 뒤로 넘치는 것(길이 초과)은 진한 자주색으로 비스듬히 (앞 = 오른쪽 위, 뒤 = 왼쪽 아래)</span><span><i class="lg dd"></i>DEAD — OOG 때문에 못 쓰는 칸 (폭 초과 화물 둘이 같이 쓰는 칸에는 <b style="color:#0a7a36">틈</b> = 남는 폭 · <b style="color:#e00000">겹침</b> = 넘치는 폭, cm. 틈이 30cm 미만이면 <b style="background:#ffcc00;color:#000;padding:0 3px">⚠ 노랑</b> — 닿을 수 있으니 확인, 68cm 미만이면 옅은 노랑 — 지금까지의 플랜보다 빠듯함. 싣는 것을 막지는 않아요)</span><span><i class="lg ogx"></i>OOG 와 겹치게 실린 컨테이너</span></div>
   <h4 class="hh">아이폰: 메일 첨부를 바로 열기 (한 번만 설정)</h4>
   <div class="hsc">단축어 앱 ▸ ＋ ▸ 아래 검색창에서 동작을 이름으로 찾아 차례로 넣어요.
     <ol><li><b>아카이브 만들기</b> — 입력: 단축어 입력, 형식 zip</li>
@@ -1529,7 +1532,7 @@ var $=function(id){return document.getElementById(id)};
 var st={plan:null,name:"",example:false,color:"podpol",filter:[],q:"",sel:-1,open:null,ship:"",shipBad:false,pick:[],lines:null,orig:null,eol:"\r\n",plan0:null,saved:""};   // lines·orig: 편집용 원본 줄(바이트 그대로), plan0: 고치기 전 값
 var SHIPS=window.ASC_SHIPS||null;
 var LAYOUT="wrap";   // 플랜을 열면 항상 여러 줄 배열 (2026-11 사용자 요청). 한 줄로 바꾼 것은 그 플랜을 보는 동안만
-var BP={},ORD=[],HITB=[],PANELS={},BOXP={},OGN={n:0,bad:0};
+var BP={},ORD=[],HITB=[],PANELS={},BOXP={},OGN={n:0,bad:0,wn:0};
 // 찾기 결과: QHIT = 찾은 컨테이너(없으면 null), QN = 개수, QED = 찾기가 띄운 PIVOT / EDITOR 창(닫을 때 돌려놓을 탭)
 var QHIT=null,QN=0,QED=null,QB={tm:0,ph:0,sig:"",mv:0};   // PANELS·BOXP: 긴급양하 메일 그림용 (베이 그림 재료, 컨테이너가 있는 베이)   // Bay Plan 창에 넣을 그림(베이별), 베이 순서, 검색에 걸린 베이들
 // 양하항 색 (색정렬): 양하항이 N개면 이 목록의 앞 N색을 기항 순서대로. 앞 N색이 곧 'N개일 때 가장 잘 구분되는 묶음'
@@ -1819,7 +1822,7 @@ function render(){
   function qHit(b){return QF.hit[b.i]===1}
   QHIT=QF?QF.hit:null;QN=QF?QF.n:0;
   if(!QF&&QED){ES.on=false;ES.tab=QED.tab;QED=null}   // 찾기가 띄웠던 PIVOT / EDITOR 창은 찾기를 지우면 같이 닫힘 (직접 켠 창은 그대로)
-  BP={};ORD=[];HITB=[];PANELS={};BOXP={};OGN={n:0,bad:0};
+  BP={};ORD=[];HITB=[];PANELS={};BOXP={};OGN={n:0,bad:0,wn:0};
   function kc(b){return ' k'+b.pod.replace(/\W/g,"_")+' l'+b.pol.replace(/\W/g,"_")}
   function dimmed(b){return (FD.length&&FD.indexOf(keyOf(b))<0)||(FL.length&&FL.indexOf(b.pol)<0)||(q&&!qHit(b))||(ES.fade&&st.pick.length&&st.pick.indexOf(b.i)<0)||ckDim(b)}
   function marks(b){var d=b.dgno?((P.dg[b.dgno]||[])[0]||{}).cls||"DG":"";   // General Plan 칸 구석 표시 (Bay Plan 과 같은 자리)
@@ -1829,13 +1832,13 @@ function render(){
   hatches(B,sh).forEach(function(H){GSH.push(H.h);
     var X=panels(H,sh), rs=X.rs, T=X.T, hk=0,teu=0, OG=oogHatch(H,rs);
     function dead(p2,r,t){var y=p2.kind==="f"?p2.f:p2.a,a2=OG.dead[y+"_"+r+"_"+t],a4=OG.dead[p2.h+"_"+r+"_"+t],s2=OG.sh[y+"_"+r+"_"+t]||(p2.kind!=="f"&&OG.sh[p2.h+"_"+r+"_"+t])||null;return a2?{c:" dd",t:a2,s:s2}:(a4&&p2.kind!=="f"?{c:" dd4",t:a4,s:s2}:null)}
-    H.boxes.forEach(function(b){if(isOog(b))OGN.n++;if(OG.bad[b.i])OGN.bad++});
+    H.boxes.forEach(function(b){if(isOog(b))OGN.n++;if(OG.bad[b.i])OGN.bad++;else if(OG.warn[b.i])OGN.wn++});
     H.boxes.forEach(function(b){hk+=b.kg;teu+=b.size===20?1:2});
     // General Plan (축소)
     GH.push('<div class="gh">'+X.P.map(function(p){
       function line(ts){return ts.map(function(t){return rs.map(function(r){var c=p.cell(r,t);
         if(c.b){var mh=q&&qHit(c.b);
-          return '<div class="m b'+(PP?' pp':'')+(c.f40?' f40':'')+(mh?' hit':'')+(dimmed(c.b)?' dim':'')+(st.pick.indexOf(c.b.i)>=0?' pk':'')+(fromOf(c.b)?' sf':'')+(OG.bad[c.b.i]?' ogx':'')+ckCls(c.b)+kc(c.b)+(ogVars(c.b)?' og':'')+'" data-i="'+c.b.i+'" style="'+sty(c.b)+ogVars(c.b)+'">'+marks(c.b)+ogMarks(c.b,1)+'</div>'}
+          return '<div class="m b'+(PP?' pp':'')+(c.f40?' f40':'')+(mh?' hit':'')+(dimmed(c.b)?' dim':'')+(st.pick.indexOf(c.b.i)>=0?' pk':'')+(fromOf(c.b)?' sf':'')+(OG.bad[c.b.i]?' ogx':OG.warn[c.b.i]?' ogw':'')+ckCls(c.b)+kc(c.b)+(ogVars(c.b)?' og':'')+'" data-i="'+c.b.i+'" style="'+sty(c.b)+ogVars(c.b)+'">'+marks(c.b)+ogMarks(c.b,1)+'</div>'}
         var dz=c.slot&&!c.x?dead(p,r,t):null;
         return c.x?'<div class="m">×</div>':'<div class="m'+(c.slot?'':' n')+(dz?dz.c:'')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+'></div>'}).join("")+'<div class="mt">'+pad(t)+'</div>'}).join("")}
       var mrow=rs.map(function(r){return '<div class="mr">'+pad(r)+'</div>'}).join("")+'<div class="mr"></div>';
@@ -1849,13 +1852,13 @@ function render(){
       function tierRows(ts){return ts.map(function(t){return rs.map(function(r){
         var c=p.cell(r,t),b=c.b;
         var dz=!b&&c.slot&&!c.x?dead(p,r,t):null;
-        if(!b)return c.x?'<div class="c xx">×</div>':'<div class="c'+(!c.slot?' no':c.slot===3?' rp':'')+(dz?dz.c:'')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+(dz?' title="'+esc((dz.c===" dd4"?"40' 는 못 싣는 칸 — ":"못 쓰는 칸(DEAD) — ")+dz.t.join(" / ")+(dz.s?"\n"+ogShTxt(dz.s):""))+'"':'')+'>'+(dz?'<span class="ddx'+(dz.s?(dz.s.room<0?' no':' ok'):'')+'">'+(dz.s?(dz.s.room<0?"겹침 "+(-dz.s.room):"틈 "+dz.s.room):dz.c===" dd4"?"40' ✕":"DEAD")+'</span>':'')+'</div>';
+        if(!b)return c.x?'<div class="c xx">×</div>':'<div class="c'+(!c.slot?' no':c.slot===3?' rp':'')+(dz?dz.c:'')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+(dz?' title="'+esc((dz.c===" dd4"?"40' 는 못 싣는 칸 — ":"못 쓰는 칸(DEAD) — ")+dz.t.join(" / ")+(dz.s?"\n"+ogShTxt(dz.s):""))+'"':'')+'>'+(dz?'<span class="ddx'+(dz.s?' '+ogLv(dz.s.room):'')+'">'+(dz.s?(dz.s.room<0?"겹침 "+(-dz.s.room):(dz.s.room<OGWARN?"⚠ ":"")+"틈 "+dz.s.room):dz.c===" dd4"?"40' ✕":"DEAD")+'</span>':'')+'</div>';
         var fr=fromOf(b);
         var cls="c b"+(PP?" pp":"")+(c.f40?" f40":"")+(c.out?" out":"")+kc(b), hit=q&&qHit(b);
-        if(hit){cls+=" hit";hits++} if(dimmed(b))cls+=" dim"; if(b.i===st.sel)cls+=" sel"; if(st.pick.indexOf(b.i)>=0)cls+=" pk"; if(st.lines&&st.lines[b.li]!==st.orig[b.li])cls+=" ed"; if(fr)cls+=" sf"; cls+=ckCls(b); var og=isOog(b),ob=OG.bad[b.i]; if(og)cls+=" og"; if(ob)cls+=" ogx";
+        if(hit){cls+=" hit";hits++} if(dimmed(b))cls+=" dim"; if(b.i===st.sel)cls+=" sel"; if(st.pick.indexOf(b.i)>=0)cls+=" pk"; if(st.lines&&st.lines[b.li]!==st.orig[b.li])cls+=" ed"; if(fr)cls+=" sf"; cls+=ckCls(b); var og=isOog(b),ob=OG.bad[b.i],ow=OG.warn[b.i]; if(og)cls+=" og"; if(ob)cls+=" ogx"; else if(ow)cls+=" ogw";
         if(!(b.i in BOXP))BOXP[b.i]=p.id;
         var d=b.dgno?((P.dg[b.dgno]||[])[0]||{}).cls||"DG":"";
-        return '<button type="button" class="'+cls+'" data-i="'+b.i+'" style="'+sty(b)+'" aria-label="'+esc(b.cntr+" "+b.pod)+'"'+(og||ob?' title="'+esc((og?ogTxt(b):"")+(ob?(og?"\n":"")+"✗ "+ob:""))+'"':'')+'>'+ogMarks(b,0)+
+        return '<button type="button" class="'+cls+'" data-i="'+b.i+'" style="'+sty(b)+'" aria-label="'+esc(b.cntr+" "+b.pod)+'"'+(og||ob?' title="'+esc((og?ogTxt(b):"")+(ob?(og?"\n":"")+"✗ "+ob:"")+(!ob&&ow?"\n⚠ "+ow:""))+'"':'')+'>'+ogMarks(b,0)+
           (fr?'<span class="sfm" title="쉬프팅: 원래 자리 '+p6d(fr)+'">S</span>':'')+ckBadge(b)+(b.hc?'<span class="h">H</span>':'')+(d?'<span class="dgm">'+esc(d)+'</span>':'')+(b.rf?'<span class="r">R</span>':'')+(b.tk||b.fe==="E"?'<span class="e">'+(b.tk?"T":"")+(b.fe==="E"?"E":"")+'</span>':'')+
           '<span class="w">'+ton(b.kg)+'</span><span class="p">'+esc(st.color==="line"?(b.line||"-").slice(0,4):PP?b.pol:b.pod)+'</span></button>'
       }).join("")+'<div class="tl">'+pad(t)+'</div>'}).join("")}
@@ -1894,7 +1897,7 @@ function render(){
   if(st.saved){nt.hidden=false;nt.className="note";nt.textContent=st.saved}
   $("ship").value=st.ship;
   BAY2P={};ORD.forEach(function(id){var nm=PANELS[id].p.name.match(/\d+/g)||[];nm.forEach(function(n){if(!(+n in BAY2P))BAY2P[+n]=id})});
-  var oe=$("ogSum");if(oe){if(OGN.n||OGN.bad)oe.innerHTML='<span>OOG</span><b>'+OGN.n+(OGN.bad?' <small style="color:var(--warn)" title="DEAD 칸에 실렸거나, 폭 · 높이 초과 화물과 겹치는 컨테이너예요. 플랜에서 빨간 테두리로 보여요">✗ 겹침 '+OGN.bad+'</small>':'')+'</b>';else oe.remove()}
+  var oe=$("ogSum");if(oe){if(OGN.n||OGN.bad)oe.innerHTML='<span>OOG</span><b>'+OGN.n+(OGN.bad?' <small style="color:var(--warn)" title="DEAD 칸에 실렸거나, 폭 · 높이 초과 화물과 겹치는 컨테이너예요. 플랜에서 빨간 테두리로 보여요">✗ 겹침 '+OGN.bad+'</small>':'')+(OGN.wn?' <small style="color:#9a6700" title="폭 초과 화물끼리 같이 쓰는 칸의 남는 틈이 '+OGWARN+'cm 미만인 컨테이너예요. 플랜에서 노란 점선 테두리로 보여요 (싣는 것을 막지는 않아요)">⚠ 빠듯 '+OGN.wn+'</small>':'')+'</b>';else oe.remove()}
   pvSnap(); edDraw(); pickFlag(); if(!$("v3").hidden)v3Build();
   wsTouch();if(PANE){paneBay();lkScan()}
 }
@@ -2277,6 +2280,11 @@ function ckCopy(){var C=CK.copy;if(!C||!C.length)return;var t=C.map(function(r){
 //    (실제 플랜 219개: 폭 초과 쪽 옆 칸은 787번 모두 비어 있었고, 가운데 한 칸을 같이 쓴 것이 152번 · 합은 최대 176cm)
 //  · 바로 옆 칸에 붙여 싣는 것, DEAD 칸에 싣는 것, 높이 초과 화물 위에 싣는 것은 막음. 이미 그렇게 실려 있는 플랜은 빨갛게 표시.
 var OGW=244;
+// 폭 초과 화물 둘이 한 칸을 같이 쓸 때 남는 틈의 기준 (싣는 것을 막지는 않고 알리기만 함). 사용자가 팀 · 터미널 기준을 알아보고 알려 주면 이 두 숫자를 바꿈.
+//  OGWARN  미만 = 노랑 경고: 닿을 수 있음 (적어 낸 치수의 오차 · 내려놓을 때 흔들림)
+//  OGTIGHT 미만 = 옅은 표시: 지금까지의 실제 플랜에서 가장 빠듯했던 틈(68cm)보다 좁음
+var OGWARN=30,OGTIGHT=68;
+function ogLv(room){return room<0?"no":room<OGWARN?"wn":room<OGTIGHT?"tt":"ok"}
 function ogv(b){return (b&&b.ov)||[0,0,0,0,0]}
 function ogE(w){return Math.min(w>0?w:0,OGW)}   // 계산에 쓰는 초과 폭: 한 칸(244cm)까지만 봄 — 파일에 380 처럼 한 칸보다 크게 적힌 것은 실제 플랜에서 두 칸 건너에 컨테이너가 실려 있었음(단위를 잘못 적은 것으로 보임)
 function isOog(b){var v=ogv(b);return v[0]>0||v[1]>0||v[2]>0||v[3]>0||v[4]>0||/^(AK|OG|BB)$/.test(b.lab||"")}
@@ -2286,7 +2294,7 @@ function ogTxt(b){var v=ogv(b),o=[];if(v[0]>0)o.push("높이 +"+v[0]);if(v[1]>0)
 function ogShort(b){var v=ogv(b),o=[];if(v[0]>0)o.push("H"+v[0]);if(v[1]>0)o.push("P"+v[1]);if(v[2]>0)o.push("S"+v[2]);if(v[3]>0)o.push("F"+v[3]);if(v[4]>0)o.push("A"+v[4]);return o.join(" ")||(isOog(b)?(b.lab||"OOG"):"")}
 // 해치 하나(H.boxes, 로우 순서 rs = 좌현 … 우현)의 DEAD 칸과 잘못 실린 컨테이너
 function oogHatch(H,rs){
-  var G={dead:{},bad:{},share:[],sh:{}},h=H.h,f=h-1,a=h+1,ix={},L=H.boxes.filter(function(b){var v=ogv(b);return v[0]>0||v[1]>0||v[2]>0});
+  var G={dead:{},bad:{},warn:{},share:[],sh:{}},h=H.h,f=h-1,a=h+1,ix={},L=H.boxes.filter(function(b){var v=ogv(b);return v[0]>0||v[1]>0||v[2]>0});
   if(!L.length)return G;
   rs.forEach(function(r,i){ix[r]=i});
   var at={};H.boxes.forEach(function(b){var k=b.row+"_"+b.tier;(at[k]=at[k]||[]).push(b)});
@@ -2297,6 +2305,7 @@ function oogHatch(H,rs){
   function share(b,u,i,j,gap,sum){var rows=rs.slice(i+1,j),tier=b.tier,k;if(gap*OGW-sum>=OGW)return;   // 한 칸이 통째로 남으면 같이 쓰는 것이 아님
     for(k=0;k<rows.length;k++)if((at[rows[k]+"_"+tier]||[]).some(function(x){return lap(x,b)||lap(x,u)}))return;
     var S={a:b.i,b:u.i,gap:gap,sum:sum,room:gap*OGW-sum,rows:rows,tier:tier};G.share.push(S);
+    if(S.room>=0&&S.room<OGWARN){G.warn[b.i]="옆 폭 초과 화물과 남는 틈이 "+S.room+"cm 뿐 ("+ogPos(u)+")";G.warn[u.i]="옆 폭 초과 화물과 남는 틈이 "+S.room+"cm 뿐 ("+ogPos(b)+")"}
     (b.bay===h?(u.bay===h?[h,f,a]:[u.bay,h]):[b.bay,h]).forEach(function(y){rows.forEach(function(r){var q=y+"_"+r+"_"+tier;if(!G.sh[q]||G.sh[q].room>S.room)G.sh[q]=S})})}
   L.forEach(function(b){var v=ogv(b),i=ix[b.row];if(i===undefined)return;
     [[-1,v[1],"좌현"],[1,v[2],"우현"]].forEach(function(d){var w=d[1];if(!(w>0))return;
@@ -2317,7 +2326,8 @@ function ogVars(b){var v=ogv(b);if(!(v[0]>0||v[1]>0||v[2]>0||v[3]>0||v[4]>0))ret
 function ogMarks(b,mini){if(!isOog(b))return "";var v=ogv(b),t=mini?"i":"span";
   return (mini&&v[3]>0?'<i class="ogF"></i>':'')+(mini&&v[4]>0?'<i class="ogA"></i>':'')+(v[0]>0?'<'+t+' class="ogH"></'+t+'>':'')+(v[1]>0?'<'+t+' class="ogP"></'+t+'>':'')+(v[2]>0?'<'+t+' class="ogS"></'+t+'>':'')+
     (mini?'':'<span class="ogn">'+esc(b.lab==="BB"?"BB":b.lab==="OG"?"OG":b.lab==="AK"?"AK":"OOG")+'</span>')}
-function ogShTxt(S){return "폭 초과끼리 가운데 "+(S.gap>1?S.gap+"칸":"칸")+"을 같이 씀 : 합 "+S.sum+"cm / "+S.gap*OGW+"cm → "+(S.room>=0?"겹쳐 실을 수 있음 (남는 틈 "+S.room+"cm)":"겹쳐 실을 수 없음 ("+(-S.room)+"cm 겹침)")}
+function ogShTxt(S){return "폭 초과끼리 가운데 "+(S.gap>1?S.gap+"칸":"칸")+"을 같이 씀 : 합 "+S.sum+"cm / "+S.gap*OGW+"cm → "+(S.room>=0?"겹쳐 실을 수 있음 (남는 틈 "+S.room+"cm)":"겹쳐 실을 수 없음 ("+(-S.room)+"cm 겹침)")+
+  (S.room>=0&&S.room<OGWARN?"  ⚠ 틈이 "+OGWARN+"cm 미만 — 닿을 수 있어요 (치수 오차 · 내려놓을 때 흔들림). 터미널 · 본선과 확인해 주세요":S.room>=OGWARN&&S.room<OGTIGHT?"  · 지금까지의 플랜(가장 빠듯했던 틈 "+OGTIGHT+"cm)보다 빠듯해요":"")}
 // 그 자리에 놓으면 옆의 폭 초과 화물과 가운데 빈 칸을 같이 쓰게 되나: {sum, gap, room} (가장 빠듯한 쪽) 또는 null. it = 놓으려는 컨테이너
 function ogRoom(is40,H,bay,row,tier,O,it){
   var P=H&&PANELS[H.id],rs=P&&P.rs,tv=ogv(it),best=null;if(!rs||!(tv[1]>0||tv[2]>0))return null;var i=rs.indexOf(row);if(i<0)return null;
@@ -5870,16 +5880,16 @@ function v3Bay(h){
   var og=[],shl=[],cwh=Math.min(1.219,CW/2-0.02);
   for(var oi in ext){var ob=st.plan.boxes[oi],v=ogv(ob),e=ext[oi];if(!(v[0]>0||v[1]>0||v[2]>0||v[3]>0||v[4]>0))continue;
     var oH=Math.min(v[0],OGHI)/100,oP=ogE(v[1])/100,oS=ogE(v[2])/100,oF=Math.min(v[3],OGLEN)/100,oA=Math.min(v[4],OGLEN)/100,yy=e.y+(oS-oP)/2,ww=cwh+(oS+oP)/2,zz=e.hh+(oH>0?oH:0);
-    var mkp=function(o){o.og=1;o.i=+oi;o.bay=ob.bay;o.hold=e.hold;o.bad=!!OG.bad[oi];o.k=KI[oi];og.push(o)};
+    var mkp=function(o){o.og=1;o.i=+oi;o.bay=ob.bay;o.hold=e.hold;o.bad=!!OG.bad[oi];o.wn=!o.bad&&!!OG.warn[oi];o.k=KI[oi];og.push(o)};
     if(oF>0)mkp({x0:e.x1,x1:e.x1+oF,y:yy,cw:ww,z:e.z,hh:zz});
     if(oA>0)mkp({x0:e.x0-oA,x1:e.x0,y:yy,cw:ww,z:e.z,hh:zz});
     if(oP>0)mkp({x0:e.x0,x1:e.x1,y:e.y-cwh-oP/2,cw:oP/2,z:e.z,hh:zz});
     if(oS>0)mkp({x0:e.x0,x1:e.x1,y:e.y+cwh+oS/2,cw:oS/2,z:e.z,hh:zz});
     if(oH>0)mkp({x0:e.x0,x1:e.x1,y:e.y,cw:cwh,z:e.z+e.hh,hh:oH})}
   OG.share.forEach(function(S){var ea=ext[S.a],eb=ext[S.b];if(!ea||!eb)return;
-    shl.push({x0:Math.max(ea.x0,eb.x0),x1:Math.min(ea.x1,eb.x1),y:(ea.y+eb.y)/2,z:ea.z+ea.hh/2,hold:ea.hold,room:S.room,t:S.room>=0?"틈 "+S.room+"cm":"겹침 "+(-S.room)+"cm"})});
+    shl.push({x0:Math.max(ea.x0,eb.x0),x1:Math.min(ea.x1,eb.x1),y:(ea.y+eb.y)/2,z:ea.z+ea.hh/2,hold:ea.hold,room:S.room,t:S.room>=0?(S.room<OGWARN?"⚠ ":"")+"틈 "+S.room+"cm":"겹침 "+(-S.room)+"cm"})});
   var hb=Math.min(M.hb,ymax+CW/2+1.3);
-  return {h:h,p:p,name:v3BayName(h),cells:cells,ext:ext,X:X,rs:rs,tH:tH,tD:tD,x0:-0.7,x1:2*CL+GAP+0.7,hb:hb,zC:zC,zD:zD,zT:zD+nD*PT+0.3,nH:nH,CW:CW,zOf:zOf,yOf:yOf,held:held,can:can,nOk:nOk,has:{f:!!Pf,a:!!Pa},og:og,shl:shl,cwh:cwh,bad:OG.bad,O:O}}
+  return {h:h,p:p,name:v3BayName(h),cells:cells,ext:ext,X:X,rs:rs,tH:tH,tD:tD,x0:-0.7,x1:2*CL+GAP+0.7,hb:hb,zC:zC,zD:zD,zT:zD+nD*PT+0.3,nH:nH,CW:CW,zOf:zOf,yOf:yOf,held:held,can:can,nOk:nOk,has:{f:!!Pf,a:!!Pa},og:og,shl:shl,cwh:cwh,bad:OG.bad,warn:OG.warn,O:O}}
 // ---------- 싣고 내리는 움직임 (베이 3D 플래닝) ----------
 // 플랜이 바뀔 때마다(v3Build) 이 베이의 직전 모습(V3.snap)과 견주어: 새로 생긴 컨테이너 = 위에서 내려옴, 없어진 것 = 위로 들려 나감, 자리만 바뀐 것 = 들려서 옮겨 감.
 // 그림만 그렇게 보일 뿐 플랜은 이미 바뀐 뒤라 움직이는 동안에도 바로 다음 것을 누를 수 있음. 2D 에서 싣거나 되돌리기(Alt + 3)를 해도 같음.
@@ -5967,7 +5977,7 @@ function v3BayDraw(O){   // O = 화면 밖에 그릴 때 (v3BayPic): {cv,w,h,k,B
       var t=F[2];g.strokeStyle="rgba(190,30,30,.85)";g.beginPath();g.moveTo(t[0][0],t[0][1]);g.lineTo(t[2][0],t[2][1]);g.moveTo(t[1][0],t[1][1]);g.lineTo(t[3][0],t[3][1]);g.stroke()}
     V3.faces.push([F[0],c.bay,null,c],[F[1],c.bay,null,c],[F[2],c.bay,null,c])}   // [면, 베이, (컨테이너 없음), 빈 칸]
   // OOG 가 넘치는 조각: 분홍(겹친다고 본 것은 빨강) 반투명 상자 — 컨테이너와 같은 차례(먼 것부터)로 그려 앞뒤가 맞게. 움직이는 중인 컨테이너의 것은 내려앉은 뒤에
-  function ogSlab(c){if(anOf(c))return;var F=faces3(c,c.cw),q=c.bad?"224,0,0":"227,0,140";g.lineWidth=1;
+  function ogSlab(c){if(anOf(c))return;var F=faces3(c,c.cw),q=c.bad?"224,0,0":c.wn?"236,168,0":"227,0,140";g.lineWidth=1;
     F.forEach(function(f,n){poly(f,"rgba("+q+","+(n===2?".5":n?".62":".74")+")","rgb("+q+")")});g.lineWidth=0.6;
     V3.faces.push([F[0],c.bay,c.i],[F[1],c.bay,c.i],[F[2],c.bay,c.i])}
   var cs=B.cells.concat(B.og||[]).sort(function(u,v){return near((u.x0+u.x1)/2,u.y,u.z)-near((v.x0+v.x1)/2,v.y,v.z)});
@@ -6014,7 +6024,7 @@ function v3BayDraw(O){   // O = 화면 밖에 그릴 때 (v3BayPic): {cv,w,h,k,B
   B.rs.forEach(function(r){lab(pad(r),pr(xe,B.yOf(r,82),B.zD-0.25),ink,11)});
   B.tD.concat(B.tH).forEach(function(t){lab(pad(t),pr(xe,ye,B.zOf(t)+1.25),ink,11)});
   // 폭 초과 화물 둘이 같이 쓰는 칸: 남는 틈(초록) · 겹침(빨강)을 그 사이에 적음
-  (B.shl||[]).forEach(function(S){if(V3.hold&&!S.hold)return;lab(S.t,pr(xs?S.x1:S.x0,S.y,S.z),S.room>=0?(dark?"#7be0a0":"#0a6a30"):"#e00000",11)});
+  (B.shl||[]).forEach(function(S){if(V3.hold&&!S.hold)return;lab(S.t,pr(xs?S.x1:S.x0,S.y,S.z),S.room<0?"#e00000":S.room<OGWARN?(dark?"#ffd24a":"#9a5b00"):S.room<OGTIGHT?(dark?"#e6cf7a":"#7a6200"):(dark?"#7be0a0":"#0a6a30"),11)});
   if(B.has.f)lab("BAY "+pad(B.p.f),pr((B.X[B.p.f][0]+B.X[B.p.f][1])/2,0,B.zT+0.9),ink,13);
   if(B.has.a)lab("BAY "+pad(B.p.a),pr((B.X[B.p.a][0]+B.X[B.p.a][1])/2,0,B.zT+0.9),ink,13);
   lab("선수 쪽",pr(B.x1+2.6,yN*1.12,0),sub,11);lab("선미 쪽",pr(B.x0-2.6,yN*1.12,0),sub,11);
@@ -6350,7 +6360,7 @@ function v3Hit(x,y){for(var i=V3.faces.length-1;i>=0;i--){var q=V3.faces[i][0],i
 function v3Pick(x,y){var f=v3Hit(x,y);return f?f[1]:null}
 function v3Out(x,y){var b=V3.bb,m=14;return !!b&&b[2]>b[0]&&(x<b[0]-m||x>b[2]+m||y<b[1]-m||y>b[3]+m)}   // 베이 3D 플래닝: 베이 그림(선체 단면 · 컨테이너 · 빈 칸)에서 14px 넘게 벗어난 곳인가
 function v3BoxTip(i){var b=st.plan&&st.plan.boxes[i];if(!b)return "";
-  return (b.cntr||"(번호 없음)")+"  ·  "+pad(b.bay)+"-"+pad(b.row)+"-"+pad(b.tier)+"  ·  "+b.pol+" → "+b.pod+"  ·  "+(b.type||b.size+"'")+"  ·  "+ton(b.kg)+" t"+(isOog(b)?"  ·  OOG "+ogShort(b):"")+(V3.B&&V3.B.bad&&V3.B.bad[i]?"  ·  ✗ "+V3.B.bad[i]:"")+(st.pick.indexOf(i)>=0?"  ·  지정됨":"")}
+  return (b.cntr||"(번호 없음)")+"  ·  "+pad(b.bay)+"-"+pad(b.row)+"-"+pad(b.tier)+"  ·  "+b.pol+" → "+b.pod+"  ·  "+(b.type||b.size+"'")+"  ·  "+ton(b.kg)+" t"+(isOog(b)?"  ·  OOG "+ogShort(b):"")+(V3.B&&V3.B.bad&&V3.B.bad[i]?"  ·  ✗ "+V3.B.bad[i]:V3.B&&V3.B.warn&&V3.B.warn[i]?"  ·  ⚠ "+V3.B.warn[i]:"")+(st.pick.indexOf(i)>=0?"  ·  지정됨":"")}
 // 입체 그림에서 컨테이너 지정: 그냥 누르면 그것 하나만(다시 누르면 풀림), Ctrl(터치는 '여러 개 고르기')을 같이 누르면 더하기 · 빼기. 지정은 General Plan · Bay Plan 과 같은 것(st.pick)
 function v3PickBox(i,add){var k=st.pick.indexOf(i);
   if(add){if(k<0)st.pick.push(i);else st.pick.splice(k,1)}
