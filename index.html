@@ -447,8 +447,17 @@ body.planning #gp .m[data-s]{cursor:crosshair}body.planning #gp .m[data-s]:hover
 .c .ogH{left:0;right:0;top:0;height:4px}.c .ogP{left:0;top:0;bottom:0;width:4px}.c .ogS{right:0;top:0;bottom:0;width:4px}
 .c .ogn{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:7.5px;font-weight:700;line-height:9px;padding:0 3px;background:#e3008c;color:#fff;border-radius:0 0 3px 3px;z-index:2;white-space:nowrap}
 .c.sf .ogn,.c.ck .ogn{top:10px;border-radius:3px}
-.m i.ogH,.m i.ogP,.m i.ogS{background:#e3008c;box-shadow:0 0 0 .5px #fff;z-index:1}
-.m i.ogH{left:0;right:0;top:0;height:2px}.m i.ogP{left:0;top:0;bottom:0;width:2px}.m i.ogS{right:0;top:0;bottom:0;width:2px}
+/* General Plan: 넘치는 치수만큼 칸 밖으로 그림 (한 칸 = 폭 244cm · 높이 259cm). --h · --p · --s · --f · --a = 위 · 좌현 · 우현 · 앞 · 뒤로 넘치는 길이(칸 크기 --ms 에 맞춰 같이 커짐) */
+.m.og{overflow:visible}.m.og:not(.hit){z-index:2}
+.m i.ogH,.m i.ogP,.m i.ogS{background:#e3008c;box-shadow:0 0 0 .5px #fff;z-index:1;pointer-events:none}
+.m i.ogH{left:calc(-1px - var(--p,0px));right:calc(-1px - var(--s,0px));bottom:calc(100% + 1px);height:var(--h,2px)}
+.m i.ogP{right:calc(100% + 1px);top:-1px;bottom:-1px;width:var(--p,2px)}.m i.ogS{left:calc(100% + 1px);top:-1px;bottom:-1px;width:var(--s,2px)}
+/* 앞 · 뒤로 넘치는 것(길이 초과): 단면 그림이라 비스듬히 튀어나온 면으로 — 앞 = 오른쪽 위(선수 쪽), 뒤 = 왼쪽 아래. 폭과 같은 축척 */
+.m i.ogF,.m i.ogA{background:#a4006a;z-index:1;pointer-events:none;filter:drop-shadow(0 0 .5px #fff)}
+.m i.ogF{left:calc(-1px - var(--p,0px));right:calc(-1px - var(--s,0px) - var(--f));top:calc(-1px - var(--h,0px) - var(--f));bottom:-1px;
+  clip-path:polygon(0 var(--f),var(--f) 0,100% 0,100% calc(100% - var(--f)),calc(100% - var(--f)) 100%,calc(100% - var(--f)) var(--f))}
+.m i.ogA{left:calc(-1px - var(--p,0px) - var(--a));right:calc(-1px - var(--s,0px));top:calc(-1px - var(--h,0px));bottom:calc(-1px - var(--a));
+  clip-path:polygon(var(--a) 0,0 var(--a),0 100%,calc(100% - var(--a)) 100%,100% calc(100% - var(--a)),var(--a) calc(100% - var(--a)))}
 .c.dd,.m.dd,.lg.dd{background:repeating-linear-gradient(45deg,rgba(227,0,140,.42) 0 2px,transparent 2px 6px),var(--win)}
 .c.dd4,.m.dd4{background:repeating-linear-gradient(45deg,rgba(227,0,140,.2) 0 1px,transparent 1px 7px),var(--win)}
 .c .ddx{font-size:8px;font-weight:700;color:#a0005f;background:var(--win);padding:0 2px;border-radius:2px;line-height:1.2;pointer-events:none}
@@ -1286,7 +1295,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-04 17:12 판</small></div>
+  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-07 10:20 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -1401,7 +1410,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
   <div class="body"><h4 class="hh">플랜 칸의 표시</h4>
   <div class="hlg"><span><b>H</b> 하이큐빅</span><span><b>R</b> 냉동</span><span><b>E</b> 공컨</span><span><b>T</b> 탱크</span>
     <span><b style="color:var(--warn)">3</b> 위험물 등급</span><span><b style="color:#7a00c8">S</b> 쉬프팅한 컨테이너</span><span><i class="lg out"></i>선박 구조에 없는 칸</span>
-    <span><i class="lg ogl"></i>OOG — 분홍 막대 = 넘치는 쪽 (위 · 좌현 · 우현)</span><span><i class="lg dd"></i>DEAD — OOG 때문에 못 쓰는 칸</span><span><i class="lg ogx"></i>OOG 와 겹치게 실린 컨테이너</span></div>
+    <span><i class="lg ogl"></i>OOG — 분홍 막대 = 넘치는 쪽 (위 · 좌현 · 우현). General Plan 에서는 넘치는 치수만큼 칸 밖으로 그려지고, 앞 · 뒤로 넘치는 것(길이 초과)은 진한 자주색으로 비스듬히 (앞 = 오른쪽 위, 뒤 = 왼쪽 아래)</span><span><i class="lg dd"></i>DEAD — OOG 때문에 못 쓰는 칸</span><span><i class="lg ogx"></i>OOG 와 겹치게 실린 컨테이너</span></div>
   <h4 class="hh">아이폰: 메일 첨부를 바로 열기 (한 번만 설정)</h4>
   <div class="hsc">단축어 앱 ▸ ＋ ▸ 아래 검색창에서 동작을 이름으로 찾아 차례로 넣어요.
     <ol><li><b>아카이브 만들기</b> — 입력: 단축어 입력, 형식 zip</li>
@@ -1824,7 +1833,7 @@ function render(){
     GH.push('<div class="gh">'+X.P.map(function(p){
       function line(ts){return ts.map(function(t){return rs.map(function(r){var c=p.cell(r,t);
         if(c.b){var mh=q&&qHit(c.b);
-          return '<div class="m b'+(PP?' pp':'')+(c.f40?' f40':'')+(mh?' hit':'')+(dimmed(c.b)?' dim':'')+(st.pick.indexOf(c.b.i)>=0?' pk':'')+(fromOf(c.b)?' sf':'')+(OG.bad[c.b.i]?' ogx':'')+ckCls(c.b)+kc(c.b)+'" data-i="'+c.b.i+'" style="'+sty(c.b)+'">'+marks(c.b)+ogMarks(c.b,1)+'</div>'}
+          return '<div class="m b'+(PP?' pp':'')+(c.f40?' f40':'')+(mh?' hit':'')+(dimmed(c.b)?' dim':'')+(st.pick.indexOf(c.b.i)>=0?' pk':'')+(fromOf(c.b)?' sf':'')+(OG.bad[c.b.i]?' ogx':'')+ckCls(c.b)+kc(c.b)+(ogVars(c.b)?' og':'')+'" data-i="'+c.b.i+'" style="'+sty(c.b)+ogVars(c.b)+'">'+marks(c.b)+ogMarks(c.b,1)+'</div>'}
         var dz=c.slot&&!c.x?dead(p,r,t):null;
         return c.x?'<div class="m">×</div>':'<div class="m'+(c.slot?'':' n')+(dz?dz.c:'')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+'></div>'}).join("")+'<div class="mt">'+pad(t)+'</div>'}).join("")}
       var mrow=rs.map(function(r){return '<div class="mr">'+pad(r)+'</div>'}).join("")+'<div class="mr"></div>';
@@ -2293,8 +2302,13 @@ function oogHatch(H,rs){
       (at[b.row+"_"+(b.tier+2)]||[]).forEach(function(u){if(lap(u,b)){bad(u,ogPos(b)+" 의 높이 초과 때문에 못 쓰는 칸(DEAD)에 실림");bad(b,"높이 초과 화물 위에 컨테이너가 있음 ("+ogPos(u)+")")}})}});
   return G}
 // 칸에 붙는 표시: 넘치는 쪽에 막대(위 = 높이, 왼쪽 = 좌현, 오른쪽 = 우현) + 화물 구분
+// General Plan(mini)에서는 막대가 넘치는 치수만큼 칸 밖으로 나옴(ogVars 가 길이를 줌) + 앞 · 뒤로 넘치는 것은 비스듬한 면(ogF · ogA).
+var OGTH=259,OGLEN=366,OGHI=518;   // 한 단의 높이(8'6"), 그림에 그리는 가장 큰 길이 초과 · 높이 초과(cm) — 잘못 적힌 큰 값이 그림을 덮지 않게
+function ogVars(b){var v=ogv(b);if(!(v[0]>0||v[1]>0||v[2]>0||v[3]>0||v[4]>0))return "";
+  function L(cm,one){return cm>0?"max(2px,calc(var(--ms,15px)*"+(Math.round(cm/one*1000)/1000)+"))":"0px"}
+  return ";--h:"+L(Math.min(v[0],OGHI),OGTH)+";--p:"+L(ogE(v[1]),OGW)+";--s:"+L(ogE(v[2]),OGW)+";--f:"+L(Math.min(v[3],OGLEN),OGW)+";--a:"+L(Math.min(v[4],OGLEN),OGW)}
 function ogMarks(b,mini){if(!isOog(b))return "";var v=ogv(b),t=mini?"i":"span";
-  return (v[0]>0?'<'+t+' class="ogH"></'+t+'>':'')+(v[1]>0?'<'+t+' class="ogP"></'+t+'>':'')+(v[2]>0?'<'+t+' class="ogS"></'+t+'>':'')+
+  return (mini&&v[3]>0?'<i class="ogF"></i>':'')+(mini&&v[4]>0?'<i class="ogA"></i>':'')+(v[0]>0?'<'+t+' class="ogH"></'+t+'>':'')+(v[1]>0?'<'+t+' class="ogP"></'+t+'>':'')+(v[2]>0?'<'+t+' class="ogS"></'+t+'>':'')+
     (mini?'':'<span class="ogn">'+esc(b.lab==="BB"?"BB":b.lab==="OG"?"OG":b.lab==="AK"?"AK":"OOG")+'</span>')}
 // 그 자리에 싣는 것을 OOG 때문에 못 하는 까닭 ("" = 됨). it = 놓으려는 컨테이너(폭 · 높이 초과가 있을 수 있음), O = 지금 실려 있는 것들
 function oogWhy(is40,H,bay,row,tier,O,it){
