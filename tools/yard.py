@@ -18,6 +18,9 @@ build_ships.py 가 구 CASP · cCASP 를 합친 뒤 apply() 를 불러 여기 �
     merge1(bays)               여러 판 → 한 판
     split(bays)                한 판 → 좌현 판(짝수 로우) · 우현 판(00 + 홀수 로우)
     nocover(bays)              그 베이에는 해치커버가 없음
+    zero_port(bays)            두 판 커버의 이음을 00 과 01 사이로 (00 로우는 좌현 판)
+
+도면이 아니라 사용자가 정해 준 것도 여기 적는다(«사용자 지시»로 표시) — 도면과 같은 자리에서 덮어쓴다.
 """
 
 
@@ -101,6 +104,17 @@ def split(m, bays):
         m["covers"][k] = [(p(d), p(h)), (s(d), s(h))]
 
 
+def zero_port(m, bays):
+    for k, cv in _each(m, bays):
+        if len(cv) != 2:
+            continue
+        for i in (0, 1):                                  # 갑판 로우 · 홀드 로우 둘 다
+            if 0 in cv[1][i]:
+                cv[1][i].remove(0)
+                if 0 not in cv[0][i]: cv[0][i].append(0)
+        m["covers"][k] = cv
+
+
 def nocover(m, bays):
     for bay in bays:
         k = _key(m["covers"], bay)
@@ -142,6 +156,9 @@ FIXES = [
     (["ATSH", "PCBS"], "No.1 해치 앞쪽(베이 01/03)은 좁음: 06 · 05 는 커버 밖", [(drop, [1, 2, 3], [6, 5])]),
     # ── 카센스 CW700 (ATPR · PCMC) ─ 조선소 GA 010-01 + Capacity plan 013-02
     (["ATPR"], "No.1 해치(01~07)의 08 · 07 은 커버 밖 (06 · 05 는 반 걸침)", [(drop, [1, 2, 3, 5, 6, 7], [8, 7])]),
+    # ── 사용자 지시 (2026-12-09 "SDTR는 AKTR TYTR 따라가고 PCSZ는 PCTJ 따라가" — 해치커버 나눔만; 베이 · 칸은 실제 플랜과 맞는 지금 것 그대로) ──
+    (["SDTR"], "사용자 지시: 해치커버 나눔은 AKTR · TYTR 처럼 — 두 판의 이음이 00 과 01 사이(00 로우는 좌현 판)", [(zero_port, B(5, 31))]),
+    (["PCSZ"], "사용자 지시: 해치커버 나눔은 PCTJ 처럼 — 해치마다 전폭 한 판", [(merge1, B(1, 31))]),
     # ── HRON 은 도면 보정 없음: 2026-12-09 사용자 지시 "HRON도 구CASP 따라가줘" (명세서의 폰툰 12 개 · 베이 25 선미루 갑판과 달라도 구 CASP 그대로)
 ]
 
@@ -149,7 +166,7 @@ FIXES = [
 OPEN = [
     ("HRON", "사용자 지시(2026-12-09)로 구 CASP 그대로: 해치당 한 판, 베이 25 에도 커버 (명세서는 폰툰 12 개, 로딩 매뉴얼은 베이 25 가 선미루 갑판)"),
     ("ATPR", "해치 사이 가로 20' 베이 17(3 줄 5 단)이 도면에 있으나 로우 번호가 적혀 있지 않음 → 넣지 않음"),
-    ("SDTR PCSZ", "NBTD 와 같은 배치로 보이나 크레인 옆 베이 09 · 27 을 보여 주는 도면이 없음 → 넣지 않음"),
+    ("SDTR PCSZ", "크레인 옆 베이 09 · 27 을 보여 주는 도면이 없음 → 넣지 않음. 해치커버 나눔은 사용자 지시대로(SDTR = AKTR · TYTR 식, PCSZ = PCTJ 식)"),
     ("KBTR YKTD QDTR YTTR", "GA 단면은 이음을 중심선(00 이 걸침)으로 그렸으나 간격 치수는 00 과 01 사이일 수도 있음 → 구 CASP(00 을 두 판이 나눠 덮음) 그대로"),
     ("ATSH PCBS ATPR PCTJ HTVY OSVY PCSG PCNB VTVY", "폴딩 커버: 가로 베이(09 · 19 / 17) 화물이 커버를 접는 자리를 막을 수 있음 — 도면 해석일 뿐이라 판정에는 안 넣음"),
 ]
