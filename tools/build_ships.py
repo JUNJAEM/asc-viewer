@@ -1,23 +1,25 @@
 # -*- coding: utf-8 -*-
-"""ships.js 만들기: 구 CASP DEFINE(.def) + cCASP 구조(tools/ccasp/*_structure.json) -> 뷰어용 ships.js
+"""ships.js 만들기: 구 CASP DEFINE(.def) + cCASP 구조(tools/ccasp/*_structure.json) + 조선소 도면 보정(tools/yard.py) -> 뷰어용 ships.js
 
     python tools/build_ships.py
 
+- 0 순위 = 조선소 도면 (2026-12-09 사용자 지시 "조선소 도면을 최우선으로") — tools/yard.py 에 적힌 곳만 덮어씀. 도면으로 알 수 없는 것은 아래 순위대로
 - 1 순위 = 구 CASP(CASP69) 의 DEFINE(.def) — tools/casp_def.py 가 고정 위치로 읽음. 해치커버 나뉨 · 베이 차례(시퀀스) · 거주구 자리는 이쪽이 정확함 (2026-12 사용자 확인).
 - 2 순위 = cCASP 구조(JSON). .def 가 없는 배는 전부 이쪽에서, 있는 배는 .def 에 빠진 칸만 보탬
   (실제 플랜 대조: 양쪽 중 한쪽에만 있는 칸도 실제로 화물이 실림 → 칸은 둘을 합친다).
 - 선박 목록 = cCASP 에서 받은 것(SKR·HAS 가 운용하는 컨테이너선, 2026-11-17 기준 69척).
 - tools/ccasp/_lanes.json = {서비스: [선박 코드]} (전산 포트 스케줄에서 운항사가 SKR/HAS 인 것)
 - 배마다 넣는 것: n 선명, b 칸, r 리퍼 칸, g 3D 치수 · 거주구, s 서비스, h HOMO14,
-    q = 베이 차례 [베이 번호 …] (선수부터, DEFINE 에 적힌 순서 — 번호 순서와 다른 배가 있음: OSVY 의 17 베이는 맨 뒤)
+    q = 베이 차례 [베이 번호 …] (선수부터, DEFINE 에 적힌 순서. 조선소 도면과 다르면 도면대로 — OSVY 등의 17 베이는 DEFINE 에 맨 뒤로 적혀 있으나 도면은 15 와 19 사이)
     k = 해치 묶음 [[베이 …] …] (선수부터) · dk = 거주구 앞에 있는 해치 수
     c = 해치커버 {베이: [[갑판 로우, 홀드 로우] …]} (좌현부터 판 차례, 로우는 두 글자씩 이어 붙임)
+    cs = 해치커버 여는 순서 {베이: [이음마다 1 좌현 쪽 판 먼저 · 2 우현 쪽 판 먼저]} (순서가 있는 배만) · y = 1 조선소 도면으로 고친 곳이 있는 배
     src = "def" | "def+cc" (cCASP 로 빠진 칸을 보탬) | "cc" (.def 없음)
 """
 import glob, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import casp_def
+import casp_def, yard
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CC = os.path.join(HERE, "ccasp")
@@ -155,7 +157,7 @@ def main():
     svc_of = {}
     for svc in sorted(lanes):
         for v in lanes[svc]: svc_of.setdefault(v, []).append(svc)
-    ships, fail, note = {}, [], []
+    ships, fail, note, ynote = {}, [], [], []
     hp = os.path.join(HERE, "homo14.json")   # 전산 Vessel Code 의 HOMO14 (14t 균일 적재 TEU = BSA 기준)
     homo = json.load(open(hp, encoding="utf-8")) if os.path.exists(hp) else {}
     for p in sorted(glob.glob(os.path.join(CC, "*_structure.json"))):
@@ -164,7 +166,10 @@ def main():
             cc = ccasp(p)
             df = casp(code)
             m, add, only = merge(df, cc, USE_CC.get(code, ()))
+            yn = yard.apply(code, m)                      # 조선소 도면이 최우선
+            if yn: ynote.append((code, yn))
             s = pack(m)
+            if yn: s["y"] = 1                             # 조선소 도면으로 고친 곳이 있는 배
             if not s["b"]: raise ValueError("no slots")
             note.append((code, s["src"], df["ver"] if df else "-", add, only, len(df["warn"]) if df else 0))
             s["s"] = u"·".join(svc_of.get(code, []))
@@ -188,6 +193,8 @@ def main():
     print("code  .def  +cCASP 칸  .def 에만 있는 칸  .def 경고")
     for n in note:
         if n[3] or n[4] or n[5]: print("%-5s %-5s %8d %14d %8d" % (n[0], n[2], n[3], n[4], n[5]))
+    print("조선소 도면으로 고친 배:", len(ynote))
+    for c, yn in ynote: print("  %-5s %s" % (c, " / ".join(yn)))
     odd = [c for c, s in ships.items() if s["q"] != sorted(s["q"])]
     print("bay order not numeric:", {c: ships[c]["q"] for c in odd})
 
