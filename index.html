@@ -98,6 +98,10 @@ body.rzing{user-select:none;-webkit-user-select:none}
 .m.f40{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ck,#000) 62%,transparent) 0 1px,transparent 1px 3px),var(--c)}
 .m.dim{opacity:.18}
 .mbar{grid-column:1/-1;height:2px;background:var(--edge);margin:3px calc(var(--ms,15px) + 5px) 2px 0}
+.mbar.sg,.hbar.sg{position:relative;background:none!important}
+.mbar.sg i,.hbar.sg i{position:absolute;top:0;bottom:0;background:var(--edge);box-sizing:border-box;border:solid transparent;border-width:0 1px;background-clip:padding-box;border-radius:1px}
+.hbar.sg i{border-width:0 2px}
+.mbar.sg i+i{border-left-width:3px}.hbar.sg i+i{border-left-width:5px}
 .mr,.mt{font-family:Arial,sans-serif;font-size:calc(var(--ms,15px) * .56);color:var(--num);line-height:1;display:flex;align-items:center;justify-content:center;letter-spacing:-.03em}
 .mr{height:calc(var(--ms,15px) * .8)}
 .mt{padding-left:3px}
@@ -666,7 +670,7 @@ header.win .body{background:linear-gradient(#f7faff,#e7eef8)}
 .swc{border-right-color:#8fa3c2}
 /* 플랜 칸은 또렷하게 (어두운 테두리 유지) */
 .c,.m,.lg{border-color:var(--cell)}
-.hbar,.mbar{background:var(--cell)}
+.hbar,.mbar,.hbar.sg i,.mbar.sg i{background-color:var(--cell)}
 .gh{border-left-color:#d5dde9}
 .mini.cur span{background:var(--title);border-radius:3px}
 /* Bay Plan 창 */
@@ -904,7 +908,7 @@ body.static #v3PBtn,body.static #v3Btn{display:none}
 [data-theme="dark"] #bwX,[data-theme="dark"] #v3X,[data-theme="dark"] .hwin .tb button{background:#c42b1c;border-color:#c42b1c;color:#fff}
 [data-theme="dark"] #ship,[data-theme="dark"] #q,[data-theme="dark"] .tb select,[data-theme="dark"] .pvc select,[data-theme="dark"] .ef,[data-theme="dark"] .ei,[data-theme="dark"] .mwin .tb select,[data-theme="dark"] .mwin .tb input,[data-theme="dark"] .plBrush input,[data-theme="dark"] #llForm input,[data-theme="dark"] .plBrush select,[data-theme="dark"] #llForm select,[data-theme="dark"] #fbox #q{background:#1c1c1c;color:var(--fg);border-color:#777}
 [data-theme="dark"] .chip{border-color:#666;background:var(--win)}[data-theme="dark"] .swc{border-right-color:#666}
-[data-theme="dark"] .gh{border-color:#3d3d3d}[data-theme="dark"] .hbar,[data-theme="dark"] .mbar{background:#c9cdd3}
+[data-theme="dark"] .gh{border-color:#3d3d3d}[data-theme="dark"] .hbar,[data-theme="dark"] .mbar,[data-theme="dark"] .hbar.sg i,[data-theme="dark"] .mbar.sg i{background-color:#c9cdd3}
 [data-theme="dark"] .c.xx,[data-theme="dark"] .m{color:#9aa0a8}
 [data-theme="dark"] body.planning #bwB .c[data-s]:hover,[data-theme="dark"] body.planning #gp .m[data-s]:hover{background:#1d3b57}[data-theme="dark"] body.canmv #bwB .c[data-s]:hover,[data-theme="dark"] body.canmv #gp .m[data-s]:hover{background:#5a4a12}
 [data-theme="dark"] #bwB .c.mk{background:#17456b}
@@ -987,7 +991,7 @@ body.static #v3PBtn,body.static #v3Btn{display:none}
 [data-skin="new"] .gh,[data-skin="new"] .gp.wrap .gh{border-color:var(--line)}
 [data-skin="new"] .mini span{font-weight:700;letter-spacing:0}
 [data-skin="new"] .mini.cur span{background:var(--acc);color:#fff;border-radius:6px}
-[data-skin="new"] .hbar,[data-skin="new"] .mbar{background:#8592a6}
+[data-skin="new"] .hbar,[data-skin="new"] .mbar,[data-skin="new"] .hbar.sg i,[data-skin="new"] .mbar.sg i{background-color:#8592a6}
 [data-skin="new"] .mr,[data-skin="new"] .mt,[data-skin="new"] .rl,[data-skin="new"] .tl{color:var(--fg2)}
 /* 뜨는 창들 */
 [data-skin="new"] #bw,[data-skin="new"] #mailV,[data-skin="new"] #outV,[data-skin="new"] #inbV,[data-skin="new"] #cbfV,[data-skin="new"] #setV{background:rgba(16,24,40,.42)}
@@ -1079,7 +1083,7 @@ body.static #v3PBtn,body.static #v3Btn{display:none}
 [data-skin="new"] .chip{border-radius:4px;border-color:var(--line)}[data-skin="new"] .chip.on{box-shadow:0 0 0 2px var(--fg)}
 /* 플랜: 지금 보는 베이 이름표 */
 [data-skin="new"] .mini.cur span{background:var(--fg);color:var(--win);border-radius:3px}
-[data-skin="new"] .hbar,[data-skin="new"] .mbar{background:#6f7277}
+[data-skin="new"] .hbar,[data-skin="new"] .mbar,[data-skin="new"] .hbar.sg i,[data-skin="new"] .mbar.sg i{background-color:#6f7277}
 /* 뜨는 창 · 메뉴 */
 [data-skin="new"] #bw,[data-skin="new"] #mailV,[data-skin="new"] #outV,[data-skin="new"] #inbV,[data-skin="new"] #cbfV,[data-skin="new"] #setV,[data-skin="new"] #help{background:rgba(0,0,0,.4)}
 [data-skin="new"] .bwin,[data-skin="new"] .hwin,[data-skin="new"] .mwin,[data-skin="new"] .owin{border:0;border-radius:8px}
@@ -1305,7 +1309,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-07 11:28 판</small></div>
+  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-09 09:02 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -1698,13 +1702,41 @@ function hatches(boxes,sh){
   var all={},ev={},cnt={0:0,2:0},k;
   boxes.forEach(function(b){all[b.bay]=1}); if(sh)for(k in sh.b)all[+k]=1;
   for(k in all)if(k%2===0){ev[+k]=1;cnt[k%4]++}
-  var ph=cnt[0]>cnt[2]?0:2, m={};
-  function hOf(y){if(y%2===0)return y;var a=ev[y+1],c=ev[y-1];
+  var ph=cnt[0]>cnt[2]?0:2, m={}, kh={};
+  if(sh&&sh.k)sh.k.forEach(function(G){var e=G.filter(function(y){return y%2===0})[0];if(e!==undefined)G.forEach(function(y){kh[y]=e})});   // DEFINE 의 해치 묶음(20'·40'·20')
+  function hOf(y){if(y%2===0)return y;if(kh[y]!==undefined)return kh[y];var a=ev[y+1],c=ev[y-1];
     return a&&!c?y+1:c&&!a?y-1:((y+1)%4===ph?y+1:y-1)}
   for(k in all){var h=hOf(+k);(m[h]=m[h]||{h:h,boxes:[],bays:[]}).bays.push(+k)}
   boxes.forEach(function(b){m[hOf(b.bay)].boxes.push(b)});
-  return Object.keys(m).map(Number).sort(function(a,b){return a-b}).map(function(h){return m[h]});
+  var hs=Object.keys(m).map(Number).sort(function(a,b){return a-b});
+  if(sh&&sh.q){   // 베이 차례는 DEFINE 에 적힌 대로(선수 → 선미). 번호 순이 아닌 배가 있음: 거주구 뒤의 BAY 17 처럼
+    var qi={},pv=-1;sh.q.forEach(function(y,i){qi[y]=i});
+    hs.forEach(function(h){var o=1e9;m[h].bays.forEach(function(y){if(qi[y]!==undefined&&qi[y]<o)o=qi[y]});
+      if(o<1e9)pv=o;else o=pv+.5;m[h].o=o});          // 자료에 없는 베이는 번호가 바로 앞인 베이 뒤에
+    hs.sort(function(a,b){return m[a].o-m[b].o||a-b})}
+  return hs.map(function(h){return m[h]});
 }
+function bayOrder(sh,bays){   // 20' 베이 번호들을 선수 → 선미 차례로
+  var a=bays.slice().sort(function(x,y){return x-y});if(!sh||!sh.q)return a;
+  var qi={},pv=-1,o={};sh.q.forEach(function(y,i){qi[y]=i});
+  a.forEach(function(y){if(qi[y]!==undefined)pv=o[y]=qi[y];else o[y]=pv+.5});
+  return a.sort(function(x,y){return o[x]-o[y]||x-y})}
+function coverSegs(sh,bays,rs){   // 해치커버 조각: [[시작 칸, 끝 칸], …] (칸 단위, 좌현부터). 자료가 없으면 null, 커버가 없는 베이면 []
+  if(!sh||!sh.c)return null;var C=null,i;
+  for(i=0;i<bays.length&&!C;i++)C=sh.c[bays[i]]||null;
+  if(!C)return [];
+  var ix={},own={},S=[];rs.forEach(function(r,k){ix[r]=k});
+  var L=C.map(function(cv){var a=[];for(var k=0;k<cv[0].length;k+=2){var r=+cv[0].substr(k,2);if(ix[r]!==undefined){a.push(r);own[r]=(own[r]||0)+1}}return a});
+  var seen={};
+  L.forEach(function(a){if(!a.length)return;var lo=1e9,hi=-1;
+    a.forEach(function(r){var k=ix[r],s=k,e=k+1;
+      if(own[r]>1){if(seen[r])s=k+.5;else e=k+.5}      // 가운데 로우를 두 커버가 나눠 덮음 → 칸 가운데에서 나뉨
+      if(s<lo)lo=s;if(e>hi)hi=e});
+    a.forEach(function(r){if(own[r]>1)seen[r]=1});S.push([lo,hi])});
+  return S}
+function coverBar(cls,S,n){   // 갑판과 홀드 사이 해치커버 줄
+  if(!S)return '<div class="'+cls+'"></div>';
+  return '<div class="'+cls+' sg">'+S.map(function(x){return '<i style="left:'+(x[0]/n*100).toFixed(2)+'%;width:'+((x[1]-x[0])/n*100).toFixed(2)+'%"></i>'}).join("")+'</div>'}
 var pad=function(n){return (n<10?"0":"")+n}, ton=function(kg){return (kg/1000).toFixed(1)};
 function keyOf(b){return st.color==="podpol"?b.pod:st.color==="line"?(b.line||"-"):st.color==="pol"?b.pol:b.pod}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -1834,7 +1866,7 @@ function render(){
     return (b.hc?'<i class="mh">H</i>':'')+(d?'<i class="md">'+esc(d)+'</i>':'')+
       (b.tk||b.fe==="E"?'<i class="me">'+(b.tk?"T":"")+(b.fe==="E"?"E":"")+'</i>':'')+(b.rf?'<i class="mrr">R</i>':'')+ckMini(b)}
   var GSH=[];
-  hatches(B,sh).forEach(function(H){GSH.push(H.h);
+  hatches(B,sh).forEach(function(H){GSH.push(H);
     var X=panels(H,sh), rs=X.rs, T=X.T, hk=0,teu=0, OG=oogHatch(H,rs);
     function dead(p2,r,t){var y=p2.kind==="f"?p2.f:p2.a,a2=OG.dead[y+"_"+r+"_"+t],a4=OG.dead[p2.h+"_"+r+"_"+t],s2=OG.sh[y+"_"+r+"_"+t]||(p2.kind!=="f"&&OG.sh[p2.h+"_"+r+"_"+t])||null;return a2?{c:" dd",t:a2,s:s2}:(a4&&p2.kind!=="f"?{c:" dd4",t:a4,s:s2}:null)}
     H.boxes.forEach(function(b){if(isOog(b))OGN.n++;if(OG.bad[b.i])OGN.bad++;else if(OG.warn[b.i])OGN.wn++});
@@ -1848,7 +1880,7 @@ function render(){
         return c.x?'<div class="m">×</div>':'<div class="m'+(c.slot?'':' n')+(dz?dz.c:'')+'"'+(c.slot?' data-s="'+r+'_'+t+'"':'')+'></div>'}).join("")+'<div class="mt">'+pad(t)+'</div>'}).join("")}
       var mrow=rs.map(function(r){return '<div class="mr">'+pad(r)+'</div>'}).join("")+'<div class="mr"></div>';
       return '<button type="button" class="mini'+(p.id===st.open?' cur':'')+'" data-go="'+p.id+'" aria-label="BAY '+p.name+'"><span>BAY '+p.name+'</span><div class="mg" style="--n:'+rs.length+'">'+
-        mrow+line(T.D)+(T.D.length&&T.H.length?'<div class="mbar"></div>':'')+line(T.H)+mrow+'</div></button>'}).join("")+'</div>');
+        mrow+line(T.D)+(T.D.length&&T.H.length?coverBar("mbar",coverSegs(sh,p.kind==="f"?[p.f,p.h]:[p.a,p.h],rs),rs.length):'')+line(T.H)+mrow+'</div></button>'}).join("")+'</div>');
     // Bay Plan (창에 띄울 큰 그림)
     X.P.forEach(function(p){
       var rowL=rs.map(function(r){return '<div class="rl">'+pad(r)+'</div>'}).join("")+'<div class="rl"></div>';
@@ -1869,7 +1901,7 @@ function render(){
       }).join("")+'<div class="tl">'+pad(t)+'</div>'}).join("")}
       var g='<div class="bay" id="'+p.id+'" style="--w:'+(rs.length*48+24)+'px"><div class="g" style="--n:'+rs.length+'">';
       if(T.D.length)g+=rowL+sums(T.D)+tierRows(T.D);
-      if(T.D.length&&T.H.length)g+='<div class="hbar"></div>';
+      if(T.D.length&&T.H.length)g+=coverBar("hbar",coverSegs(sh,p.kind==="f"?[p.f,p.h]:[p.a,p.h],rs),rs.length);
       if(T.H.length)g+=tierRows(T.H)+sums(T.H)+rowL;
       BP[p.id]={name:p.name,sub:p.n+'개 · '+ton(p.kg)+' t',w:rs.length*52+60,html:g+'</div><div class="side"><span>◀ PORT</span><span>STBD ▶</span></div></div>'};
       ORD.push(p.id); PANELS[p.id]={p:p,rs:rs,T:T};
@@ -2544,7 +2576,10 @@ function codOpen(on){var v=$("codV");if(on==null)on=v.hidden;if(on&&!st.plan)ret
 var GS={on:false,raf:0};   // General Plan 선체 윤곽 모드는 없앰 (사용자 지시) — 버튼(gsBtn)도 없음. 그리는 코드는 남겨 둠
 function gsHouseAt(HS,sh){   // 거주구 칸이 들어갈 자리(해치 차례에서 몇 번째 뒤) — [자리, 자료가 있나]
   var da=sh&&sh.g?+sh.g[3]:-1,at=HS.length;if(da===0)return [0,true];if(!(da>0))return [at,false];
-  at=0;HS.forEach(function(h,k){if(h-1<=da)at=k+1});return [at,true]}
+  at=0;
+  if(sh.k&&sh.dk>=0){var fw={};sh.k.slice(0,sh.dk).forEach(function(G){G.forEach(function(y){fw[y]=1})});   // DEFINE: 거주구는 앞에서 dk 번째 해치 뒤
+    HS.forEach(function(H,k){if(H.bays.some(function(y){return fw[y]}))at=k+1});return [at,true]}
+  HS.forEach(function(H,k){if(H.h-1<=da)at=k+1});return [at,true]}
 function gsBalance(){   // 여러 줄로 접힐 때: 줄마다 같은 수의 베이가 놓이게 폭을 묶음 (베이 하나만 다음 줄로 떨어져 배가 끊겨 보이지 않게). 선박 모양을 켠 여러 줄 배열에서만
   var g=$("gp");if(!g)return;g.style.maxWidth="";if(!g.classList.contains("gson")||LAYOUT!=="wrap")return;
   var cols=[].slice.call(g.querySelectorAll(".gh")),tops=[],w=0;cols.forEach(function(e){var t=Math.round(e.getBoundingClientRect().top);if(tops.indexOf(t)<0)tops.push(t);w=Math.max(w,e.offsetWidth)});
@@ -5549,7 +5584,7 @@ function setTheme(t,keep){t=t==="dark"?"dark":"light";if(t==="dark")document.doc
     var o30=$("mlD")&&$("mlD").querySelector('option[value="30"]');if(o30)o30.remove()}   // 회사 PC 도우미는 최근 14일까지만 읽음
 })();
 // ---------- VESSEL VIEW (예전 이름 3D VIEW — 코드 안 이름은 v3 그대로) ----------
-// 선박 모양은 도면이 아니라 cCASP 구조에서 만든 것: 전장·폭·깊이, 베이·로우·티어 칸, 거주구가 어느 베이 뒤에 있는지(ships.js 의 g).
+// 선박 모양은 도면이 아니라 구 CASP DEFINE(1순위) · cCASP 구조(2순위)에서 만든 것: 전장·폭·깊이, 베이·로우·티어 칸, 거주구가 어느 베이 뒤에 있는지(ships.js 의 g).
 // 그리기는 캔버스 하나로 직접(외부 라이브러리 없음): 모든 것을 같은 크기의 상자 칸으로 쪼개서, 먼 것부터 덧칠.
 // GA 도면(스캔 그림)을 보고 읽어 넣은 선박별 값: nav = 항해 갑판(브리지 바닥) 높이, eye = 조타 위치 눈높이, lv = 상갑판 위 층수 (모두 용골 기준 m)
 // d = 도면에 적힌 선체 깊이(전산 값이 틀린 배만). 자매선은 같은 값. 높이가 인쇄된 도면은 그대로, 없는 도면은 그림에서 잰 값(±0.5 m).
@@ -5692,7 +5727,7 @@ function v3Model(){
   if(sh)for(k in sh.b)for(var t in sh.b[k]){var rs=sh.b[k][t];for(var i=0;i<rs.length;i+=2)seen(+k,+rs.substr(i,2),+t)}
   B.forEach(function(b){seen(b.bay,b.row,b.tier)});
   for(k in evn){if(!odd[+k-1])odd[+k-1]=1;if(!odd[+k+1])odd[+k+1]=1}
-  var bays=Object.keys(odd).map(Number).sort(function(a,b){return a-b}),nR=0;for(k in rows)nR=Math.max(nR,Math.ceil(+k/2));
+  var bays=bayOrder(sh,Object.keys(odd).map(Number)),nR=0;for(k in rows)nR=Math.max(nR,Math.ceil(+k/2));
   var ga=GA[st.ship]||null;if(ga&&ga.d){g=g.slice();g[2]=ga.d}
   var half=!rows[0],CW=2.5,CL=6.1,CH=2.6;                    // half: 가운데 로우(00)가 없는 배 — 반 칸씩 밀림
   var W=g[1]>5&&g[1]<70?g[1]:(2*nR+(half?0:1))*CW+3,D=g[2]>3&&g[2]<40?g[2]:Math.max(8,holdT*CH+2.5);
@@ -5701,7 +5736,7 @@ function v3Model(){
   function house(){dh=[x-dhL,x-1.2];x-=dhL+1.2}
   if(da===0)house();
   bays.forEach(function(b,i){X[b]=[x-CL,x];x-=CL;
-    var nx=bays[i+1];if(b===da||(da>0&&b<da&&(nx===undefined||nx>da)))house();
+    var nx=bays[i+1];if(!dh&&(b===da||(da>0&&b<da&&(nx===undefined||nx>da))))house();
     else if(nx!==undefined)x-=(nx-b===2&&evn[b+1])?0.25:1.6});
   if(!dh){x-=1.2;house()}                                      // 거주구 위치를 모르면 맨 뒤에
   var cargoBow=0,cargoAft=x,L=g[0]>50&&g[0]<450?g[0]:0,need=(cargoBow-cargoAft),bowL=Math.max(9,need*0.1),stL=Math.max(6,need*0.06);

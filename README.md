@@ -59,7 +59,7 @@ General Plan이 메인이고, 베이를 더블클릭하면 Bay Plan 창이 떠�
 |---|---|
 | `viewer.src.html` | 뷰어 본체 (본문만 있는 한 장짜리) |
 | `index.html` | 웹용. `python tools/build_site.py`로 `viewer.src.html`에서 만들어요 (직접 고치지 않기) |
-| `ships.js` | 선박 구조(SKR · HAS 운용 컨테이너선). `tools/build_ships.py`로 만들어요 |
+| `ships.js` | 선박 구조(SKR · HAS 운용 컨테이너선). `tools/build_ships.py`로 만들어요 — 구 CASP DEFINE(.def, `tools/casp_def.py`)이 1순위, cCASP 구조가 2순위(빠진 칸 보충). 베이 차례 · 해치커버 분할도 구 CASP 그대로 |
 | `open-asc.ps1` | ASC 파일을 임시 HTML로 만들어 브라우저로 여는 실행 파일 |
 | `asc-mail-watch.ps1` | (선택) `.asc` 메일이 오면 폰에서 보기 좋은 그림 전용 파일을 만들어 본인에게 보내 줘요 |
 | `phone-server.py` | (선택 · 서버 PC) 폰용 서버. 로그인 뒤에 뷰어를 내어 주고, 메일함 요청을 그 사람 대기열에 맡겨요 (127.0.0.1 에서만 들어요) |
