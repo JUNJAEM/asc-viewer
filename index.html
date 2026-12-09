@@ -102,6 +102,8 @@ body.rzing{user-select:none;-webkit-user-select:none}
 .mbar.sg i,.hbar.sg i{position:absolute;top:0;bottom:0;background:var(--edge);box-sizing:border-box;border:solid transparent;border-width:0 1px;background-clip:padding-box;border-radius:1px}
 .hbar.sg i{border-width:0 2px}
 .mbar.sg i+i{border-left-width:3px}.hbar.sg i+i{border-left-width:5px}
+.hbar.sq i,.hbar.sq i+i{border-width:0;border-radius:0}
+.hbar.sq b{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;box-sizing:border-box;border:1px solid var(--edge);background:var(--win);color:var(--fg);font:700 9px/11px var(--sans);text-align:center;z-index:1;pointer-events:none}
 .mr,.mt{font-family:Arial,sans-serif;font-size:calc(var(--ms,15px) * .56);color:var(--num);line-height:1;display:flex;align-items:center;justify-content:center;letter-spacing:-.03em}
 .mr{height:calc(var(--ms,15px) * .8)}
 .mt{padding-left:3px}
@@ -1309,7 +1311,7 @@ body.pane #spBtn,body.pane #preOut,body.pane #instBtn,body.pane #heroInst,body.p
 </style>
 
 <div class="wrap">
-  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-09 09:02 판</small></div>
+  <header class="win"><div class="tb"><span id="homeBtn" role="button" tabindex="0" title="시작 화면으로 (열어 둔 플랜은 그대로 남아요)">PLAN VIEWER</span> <small style="opacity:.85">MADE BY JUNJAE</small> <small id="voyT"></small><span class="sp"></span><small style="font-weight:400;opacity:.8">12-09 15:20 판</small></div>
     <div class="body">
       <img id="logo" alt="" hidden>
       <div class="file" id="fname"></div>
@@ -1722,8 +1724,8 @@ function bayOrder(sh,bays){   // 20' 베이 번호들을 선수 → 선미 차�
   a.forEach(function(y){if(qi[y]!==undefined)pv=o[y]=qi[y];else o[y]=pv+.5});
   return a.sort(function(x,y){return o[x]-o[y]||x-y})}
 function coverSegs(sh,bays,rs){   // 해치커버 조각: [[시작 칸, 끝 칸], …] (칸 단위, 좌현부터). 자료가 없으면 null, 커버가 없는 베이면 []
-  if(!sh||!sh.c)return null;var C=null,i;
-  for(i=0;i<bays.length&&!C;i++)C=sh.c[bays[i]]||null;
+  if(!sh||!sh.c)return null;var C=null,i,cb;
+  for(i=0;i<bays.length&&!C;i++){C=sh.c[bays[i]]||null;if(C)cb=bays[i]}
   if(!C)return [];
   var ix={},own={},S=[];rs.forEach(function(r,k){ix[r]=k});
   var L=C.map(function(cv){var a=[];for(var k=0;k<cv[0].length;k+=2){var r=+cv[0].substr(k,2);if(ix[r]!==undefined){a.push(r);own[r]=(own[r]||0)+1}}return a});
@@ -1733,10 +1735,27 @@ function coverSegs(sh,bays,rs){   // 해치커버 조각: [[시작 칸, 끝 칸]
       if(own[r]>1){if(seen[r])s=k+.5;else e=k+.5}      // 가운데 로우를 두 커버가 나눠 덮음 → 칸 가운데에서 나뉨
       if(s<lo)lo=s;if(e>hi)hi=e});
     a.forEach(function(r){if(own[r]>1)seen[r]=1});S.push([lo,hi])});
+  var o=sh.cs&&sh.cs[cb];if(o&&S.length===C.length&&o.length===S.length-1)S.o=o;   // 여는 순서 (이음마다 1 = 좌현 쪽 판 먼저, 2 = 우현 쪽 판 먼저)
   return S}
+function coverRank(o){   // 이음의 순서 → 판마다 몇 번째로 여는지
+  var n=o.length+1,r=[],k,g,ch=1;for(k=0;k<n;k++)r[k]=1;
+  for(g=0;g<n&&ch;g++){ch=0;for(k=0;k<o.length;k++){
+    if(o[k]===1&&r[k+1]<r[k]+1){r[k+1]=r[k]+1;ch=1}
+    if(o[k]===2&&r[k]<r[k+1]+1){r[k]=r[k+1]+1;ch=1}}}
+  return r}
 function coverBar(cls,S,n){   // 갑판과 홀드 사이 해치커버 줄
   if(!S)return '<div class="'+cls+'"></div>';
-  return '<div class="'+cls+' sg">'+S.map(function(x){return '<i style="left:'+(x[0]/n*100).toFixed(2)+'%;width:'+((x[1]-x[0])/n*100).toFixed(2)+'%"></i>'}).join("")+'</div>'}
+  var o=cls==="hbar"&&S.o||null,pc=function(v){return (v/n*100).toFixed(2)+'%'};
+  if(!o)return '<div class="'+cls+' sg">'+S.map(function(x){return '<i style="left:'+pc(x[0])+';width:'+pc(x[1]-x[0])+'"></i>'}).join("")+'</div>';
+  // 여는 순서가 있는 커버: 구 CASP 처럼 이음을 비스듬히 — 먼저 여는 판의 윗변이 옆 판 위로 나감. 번호 = 여는 순서
+  var D=7,G=1.5,rk=coverRank(o),h='<div class="'+cls+' sg sq" title="해치커버 여는 순서: 번호 순 (앞 번호 판을 먼저 들어야 다음 판이 열림)">';
+  S.forEach(function(x,k){
+    var L=k>0?o[k-1]:-1,R=k<o.length?o[k]:-1,el=L>0?D/2:0,er=R>0?D/2:0;   // 순서가 있는 이음 쪽은 반 칸만큼 넓혀 비스듬히 자름
+    var lt=L<0?0:L===1?D+G:L===2?G:2.5,lb=L<0?0:L===1?G:L===2?D+G:2.5;
+    var rt=R<0?0:R===1?G:R===2?D+G:2.5,rb=R<0?0:R===1?D+G:R===2?G:2.5;
+    h+='<i style="left:calc('+pc(x[0])+' - '+el+'px);width:calc('+pc(x[1]-x[0])+' + '+(el+er)+'px);clip-path:polygon('+lt+'px 0,calc(100% - '+rt+'px) 0,calc(100% - '+rb+'px) 100%,'+lb+'px 100%)"></i>';
+    if(L>0||R>0)h+='<b style="left:'+(L>0&&R>0?pc((x[0]+x[1])/2):R>0?'calc('+pc(x[1])+' - 15px)':'calc('+pc(x[0])+' + 15px)')+'">'+rk[k]+'</b>'});
+  return h+'</div>'}
 var pad=function(n){return (n<10?"0":"")+n}, ton=function(kg){return (kg/1000).toFixed(1)};
 function keyOf(b){return st.color==="podpol"?b.pod:st.color==="line"?(b.line||"-"):st.color==="pol"?b.pol:b.pod}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}

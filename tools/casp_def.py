@@ -11,7 +11,9 @@
     arr    General plan 배치 [(첫 베이 차례, 끝 베이 차례, x, y, 종류)] — 선수부터. 종류 5 = 20'·40' 해치(베이 3 개), 2 = 20' 한 베이, 3 = 40' 한 베이
     bays   DEFINE 에 적힌 차례(시퀀스)대로 [{seq, bay, hatch, covers, hold_cols, deck_cols, slots}]
              slots   [(로우, 티어, 값, 열 자리)]  값은 비트 합: 1 칸 · 2 리퍼 플러그 · 4 40' 전용
-             covers  해치커버 판마다 {deck:(열 자리 시작, 끝), hold:(시작, 끝), x:(그림 시작, 끝)}
+             covers  해치커버 판마다 {deck:(열 자리 시작, 끝), hold:(시작, 끝), x:(그림 시작, 끝), x2:(그림 시작, 끝 — 둘째 값)}
+                     DEFINE 은 자리마다 값을 둘 적는다(cCASP 이름: hatchCoverPosition 의 아래 · 위 바이트). 거의 모든 배는 두 값이 같고,
+                     여는 순서가 있는 배만 이음 쪽 값이 달라 덮개가 비스듬히 겹쳐 그려진다 → cover_order()
              hold_cols / deck_cols   {열 자리: 로우 번호}
     warn   읽으면서 이상했던 것
 
@@ -102,7 +104,7 @@ def ship(code_or_path):
             p = r[f["pos"] + 4 * k: f["pos"] + 4 * k + 4]
             a = r[f["hold"] + 4 * k: f["hold"] + 4 * k + 4]
             b = r[f["deck"] + 4 * k: f["deck"] + 4 * k + 4]
-            covers.append(dict(deck=(b[0], b[2]), hold=(a[0], a[2]), x=(p[0], p[2])))
+            covers.append(dict(deck=(b[0], b[2]), hold=(a[0], a[2]), x=(p[0], p[2]), x2=(p[1], p[3])))
         slots = []
         for T in range(W):
             for R in range(W):
@@ -136,6 +138,18 @@ def cover_rows(b):
     return out
 
 
+def cover_order(b):
+    """해치커버 여는 순서 — 이웃한 두 판의 이음마다 1 = 좌현 쪽 판 먼저, 2 = 우현 쪽 판 먼저, 0 = 순서 없음(따로 들림).
+    이음이 비스듬한 배: 둘째 값(윗변)이 첫째 값(아랫변)보다 옆 판 쪽으로 더 나간 판이 옆 판의 가장자리를 덮고 있어 먼저 들어야 한다.
+    어느 값이 윗변인지는 SKNT 로 맞춤: DEFINE 은 좌현 판의 둘째 값이 더 길고, 팀 매뉴얼 그림은 좌현 판 윗입술이 우현 판 위 · "PORT FIRST"."""
+    sg = lambda v: (v > 0) - (v < 0)
+    out = []
+    for a, c in zip(b["covers"], b["covers"][1:]):
+        s = sg(a["x2"][1] - a["x"][1]) + sg(c["x2"][0] - c["x"][0])
+        out.append(1 if s > 0 else 2 if s < 0 else 0)
+    return out
+
+
 if __name__ == "__main__":
     import sys
     sys.stdout.reconfigure(encoding="utf-8")
@@ -145,6 +159,7 @@ if __name__ == "__main__":
     for b in s["bays"]:
         print("  seq %2d  BAY %02d  hatch %2d  slots %3d  covers %s" % (
             b["seq"], b["bay"], b["hatch"], len(b["slots"]),
-            " | ".join("deck %s / hold %s" % (" ".join("%02d" % x for x in dk), " ".join("%02d" % x for x in hd)) for dk, hd in cover_rows(b))))
+            " | ".join("deck %s / hold %s" % (" ".join("%02d" % x for x in dk), " ".join("%02d" % x for x in hd)) for dk, hd in cover_rows(b))
+            + ("   order %s" % cover_order(b) if any(cover_order(b)) else "")))
     if s["warn"]:
         print("warn:", s["warn"][:10])

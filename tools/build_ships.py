@@ -85,20 +85,23 @@ def casp(code):
     except FileNotFoundError:
         return None
     seq = {b["seq"]: b for b in s["bays"]}
-    out, covers = {}, {}
+    out, covers, cseq = {}, {}, {}
     for b in s["bays"]:
         out[str(b["bay"])] = [[r, t, v] for r, t, v, R in b["slots"]]
         cv = [c for c in casp_def.cover_rows(b) if c[0] or c[1]]
         if cv: covers[b["bay"]] = cv
+        od = casp_def.cover_order(b)
+        if any(od) and len(cv) == len(b["covers"]): cseq[b["bay"]] = od     # 여는 순서가 있는 베이만
     order = [b["bay"] for b in s["bays"]]
     groups = [[seq[i]["bay"] for i in range(a, e + 1) if i in seq] for a, e, x, y, kind in s["arr"]]
-    return {"slots": out, "name": s["name"], "order": order, "groups": groups, "dk": s["dh"], "covers": covers, "warn": s["warn"], "ver": s["ver"]}
+    return {"slots": out, "name": s["name"], "order": order, "groups": groups, "dk": s["dh"], "covers": covers, "cseq": cseq, "warn": s["warn"], "ver": s["ver"]}
 
 
 def merge(df, cc, use_cc=()):
     """구 CASP 가 바탕, cCASP 는 빠진 칸 · 빠진 베이를 보탠다. -> (합친 것, cCASP 에서 보탠 칸 수, .def 에만 있던 칸 수)"""
     if not df: return dict(cc, src="cc"), 0, 0
     if not cc: return dict(df, src="def", g=None), 0, 0
+    cseq = df.get("cseq", {})
     slots = {bay: [list(x) for x in (cc["slots"][bay] if bay in use_cc and bay in cc["slots"] else v)] for bay, v in df["slots"].items()}
     add = only = 0
     for bay, v in cc["slots"].items():
@@ -121,7 +124,7 @@ def merge(df, cc, use_cc=()):
     if df["groups"] and 0 <= dk <= len(df["groups"]):
         g[3] = 0 if dk == 0 else max(df["groups"][dk - 1])
     return {"slots": slots, "name": cc["name"] or df["name"], "g": g, "order": order, "groups": df["groups"] or cc["groups"],
-            "dk": dk, "covers": covers, "src": "def+cc" if add else "def"}, add, only
+            "dk": dk, "covers": covers, "cseq": cseq, "src": "def+cc" if add else "def"}, add, only
 
 
 def pack(r):
@@ -140,6 +143,9 @@ def pack(r):
     o["k"] = [grp for grp in o["k"] if grp]
     o["dk"] = r.get("dk", -1)
     o["c"] = {str(bay): [[rows(dk), rows(hd)] for dk, hd in cv] for bay, cv in sorted(r.get("covers", {}).items()) if str(bay) in b}
+    # 해치커버 여는 순서(구 CASP DEFINE 의 비스듬한 이음): {베이: [이음마다 1 = 좌현 쪽 판 먼저 · 2 = 우현 쪽 판 먼저 · 0 = 순서 없음]} — 순서가 있는 배만
+    cs = {str(bay): od for bay, od in sorted(r.get("cseq", {}).items()) if str(bay) in o["c"]}
+    if cs: o["cs"] = cs
     o["src"] = r.get("src", "cc")
     return o
 
