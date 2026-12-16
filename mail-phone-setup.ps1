@@ -47,7 +47,7 @@ if (-not (Test-Path $js)) {
 if (-not (Test-Path $js)) { Write-Host 'The mail helper is not running. Open a plan in the viewer once (so the mail helper starts), then run this again.' -ForegroundColor Yellow; exit 1 }
 $txt = Get-Content -LiteralPath $js -Raw
 $port = [regex]::Match($txt, 'port:(\d+)').Groups[1].Value
-$token = [regex]::Match($txt, "token:'([0-9a-fA-F]+)'").Groups[1].Value
+$token = [regex]::Match($txt, "token:\s*'([0-9a-fA-F]+)'").Groups[1].Value
 if (-not $port -or -not $token) { Write-Host 'Could not read the helper port/token. Open a plan in the viewer once and run this again.' -ForegroundColor Yellow; exit 1 }
 
 # expose 127.0.0.1:port on the tailnet over HTTPS (private to your own devices).

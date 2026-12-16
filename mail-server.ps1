@@ -32,7 +32,7 @@ if (-not $Agent) {
     $tokFile = Join-Path $dir 'mailsrv-token.txt'
     if (Test-Path $tokFile) { try { $token = (Get-Content -LiteralPath $tokFile -Raw).Trim() } catch { } }
     if ($token -notmatch '^[0-9a-fA-F]{32,}$') { $token = [Guid]::NewGuid().ToString('N') + [Guid]::NewGuid().ToString('N'); try { [IO.File]::WriteAllText($tokFile, $token, (New-Object Text.UTF8Encoding($false))) } catch { } }
-    [IO.File]::WriteAllText((Join-Path $tmp 'mailsrv.js'), "window.__MAILSRV__={port:$port,token:'$token'};", (New-Object Text.UTF8Encoding($false)))
+    [IO.File]::WriteAllText((Join-Path $tmp 'mailsrv.js'), ("window.__MAILSRV__={port:$port,token:" + "'$token'};"), (New-Object Text.UTF8Encoding($false)))
     Log "listening on $port"
 }
 
